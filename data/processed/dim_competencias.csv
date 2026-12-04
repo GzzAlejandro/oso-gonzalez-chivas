@@ -1,0 +1,6 @@
+﻿torneo_id,competencia,torneo_nombre,tipo_torneo,temporada,era_default,orden_cronologico
+LMX_AP24,Liga MX,Apertura 2024,Liga,2024-25,Pre-Milito,1
+LMX_CL25,Liga MX,Clausura 2025,Liga,2024-25,Pre-Milito,3
+LMX_AP25,Liga MX,Apertura 2025,Liga,2025-26,Era Milito,5
+LMX_CL26,Liga MX,Clausura 2026,Liga,2025-26,Era Milito,7
+LMX_AP26,Liga MX,Apertura 2026,Liga,2026-27,Era Milito,10

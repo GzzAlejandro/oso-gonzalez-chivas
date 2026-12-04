@@ -1,0 +1,29 @@
+﻿alcance,pilar,metrica,oso_valor,mediana_top50,mediana_top10,brecha_vs_top50,percentil_liga,percentil_en_top50,diagnostico
+Era Milito (Ap25-Ap26),Trabajo Físico,Entradas / 90,2.32,1.98,2.09,0.34,86.4,82.0,Fortaleza Élite
+Era Milito (Ap25-Ap26),Trabajo Físico,Intercepciones / 90,1.38,1.04,1.19,0.33,85.7,80.0,Fortaleza Élite
+Era Milito (Ap25-Ap26),Trabajo Físico,Entradas + Interc. / 90,3.7,3.16,3.38,0.54,85.7,78.0,Fortaleza Élite
+Era Milito (Ap25-Ap26),Trabajo Físico,Acciones Defensivas / 90,5.66,5.18,5.82,0.48,77.9,66.0,Fortaleza Élite
+Era Milito (Ap25-Ap26),Trabajo Físico,Recuperaciones / 90,4.1,4.55,5.34,-0.46,31.8,26.0,Punto Débil / Área de Mejora
+Era Milito (Ap25-Ap26),Equilibrio y Pase,% Precisión de Pase,87.28,87.4,89.3,-0.12,64.9,46.0,Sólido / Sobre Mediana
+Era Milito (Ap25-Ap26),Equilibrio y Pase,Pases Precisos / 90,51.26,42.07,48.48,9.19,89.6,84.0,Fortaleza Élite
+Era Milito (Ap25-Ap26),Equilibrio y Pase,% Efectividad Pase Largo,47.04,59.33,66.09,-12.29,7.8,4.0,Punto Débil / Área de Mejora
+Era Milito (Ap25-Ap26),Disciplina,Faltas Cometidas / 90 (menor=mejor),1.61,1.18,0.99,0.43,24.7,30.0,Punto Débil / Área de Mejora
+Era Milito (Ap25-Ap26),Progresión / Ataque,Ocasiones Creadas / 90,0.85,0.65,0.71,0.2,48.1,58.0,Competitivo / Promedio
+Era Milito (Ap25-Ap26),Progresión / Ataque,xA (Asist. Esperadas) / 90,0.1,0.05,0.04,0.05,64.3,72.0,Sólido / Sobre Mediana
+Era Milito (Ap25-Ap26),Progresión / Ataque,Regates Exitosos / 90,0.14,0.41,0.43,-0.27,12.3,18.0,Punto Débil / Área de Mejora
+Era Milito (Ap25-Ap26),Presión Alta,Recup. Último Tercio / 90,0.24,0.3,0.3,-0.06,29.9,40.0,Punto Débil / Área de Mejora
+Era Milito (Ap25-Ap26),Rendimiento Global,Rating FotMob,7.03,6.98,7.07,0.05,61.8,58.0,Sólido / Sobre Mediana
+Global (Ap24-Ap26),Trabajo Físico,Entradas / 90,2.57,2.08,2.31,0.48,88.9,84.0,Fortaleza Élite
+Global (Ap24-Ap26),Trabajo Físico,Intercepciones / 90,1.35,1.08,1.11,0.27,85.2,78.0,Fortaleza Élite
+Global (Ap24-Ap26),Trabajo Físico,Entradas + Interc. / 90,3.92,3.24,3.75,0.68,89.5,84.0,Fortaleza Élite
+Global (Ap24-Ap26),Trabajo Físico,Acciones Defensivas / 90,5.89,5.42,5.84,0.47,75.3,64.0,Fortaleza Élite
+Global (Ap24-Ap26),Trabajo Físico,Recuperaciones / 90,5.2,4.86,5.22,0.34,70.4,70.0,Sólido / Sobre Mediana
+Global (Ap24-Ap26),Equilibrio y Pase,% Precisión de Pase,86.36,87.31,89.32,-0.95,54.3,30.0,Sólido / Sobre Mediana
+Global (Ap24-Ap26),Equilibrio y Pase,Pases Precisos / 90,48.84,43.48,47.09,5.37,87.7,82.0,Fortaleza Élite
+Global (Ap24-Ap26),Equilibrio y Pase,% Efectividad Pase Largo,52.89,59.98,65.85,-7.09,21.0,16.0,Punto Débil / Área de Mejora
+Global (Ap24-Ap26),Disciplina,Faltas Cometidas / 90 (menor=mejor),1.45,1.27,1.17,0.18,33.3,32.0,Punto Débil / Área de Mejora
+Global (Ap24-Ap26),Progresión / Ataque,Ocasiones Creadas / 90,0.75,0.71,0.72,0.04,43.2,58.0,Competitivo / Promedio
+Global (Ap24-Ap26),Progresión / Ataque,xA (Asist. Esperadas) / 90,0.08,0.05,0.04,0.03,56.8,72.0,Sólido / Sobre Mediana
+Global (Ap24-Ap26),Progresión / Ataque,Regates Exitosos / 90,0.19,0.44,0.44,-0.25,11.7,14.0,Punto Débil / Área de Mejora
+Global (Ap24-Ap26),Presión Alta,Recup. Último Tercio / 90,0.2,0.29,0.31,-0.09,22.2,32.0,Punto Débil / Área de Mejora
+Global (Ap24-Ap26),Rendimiento Global,Rating FotMob,7.06,6.97,7.05,0.08,67.9,66.0,Sólido / Sobre Mediana

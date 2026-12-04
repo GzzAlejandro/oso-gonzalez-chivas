@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 68 52.5" width="1700" height="1313" font-family="Segoe UI, Arial, sans-serif">
+  <!-- Franjas de césped claro (idénticas a cancha_chivas_clara) -->
+  <rect x="0" y="0.0" width="68" height="10.5" fill="#F8FAFC"/>
+  <rect x="0" y="10.5" width="68" height="10.5" fill="#F1F5F9"/>
+  <rect x="0" y="21.0" width="68" height="10.5" fill="#F8FAFC"/>
+  <rect x="0" y="31.5" width="68" height="10.5" fill="#F1F5F9"/>
+  <rect x="0" y="42.0" width="68" height="10.5" fill="#F8FAFC"/>
+
+  <!-- Zona 14 (Frontal: x Opta 70..88.5 => sy 16.5..35.0; y Opta 20..48 => sx 20..48) -->
+  <rect x="20" y="16.5" width="28" height="18.5" fill="#FACC15" fill-opacity="0.16" stroke="#C8102E" stroke-width="0.22" stroke-dasharray="1.1,0.65"/>
+  <text x="21.0" y="33.7" fill="#C8102E" fill-opacity="0.88" font-size="1.65" font-weight="bold" letter-spacing="0.06">ZONA 14 · FRONTAL</text>
+
+  <!-- Líneas reglamentarias de media cancha (portería de Chivas arriba) -->
+  <g fill="none" stroke="#00205B" stroke-width="0.22" stroke-opacity="0.80">
+    <!-- Perímetro exterior de media cancha -->
+    <rect x="0.11" y="0.11" width="67.78" height="52.28"/>
+    <!-- Semicírculo central inferior -->
+    <path d="M 24.85 52.39 A 9.15 9.15 0 0 1 43.15 52.39"/>
+    <!-- Área grande y área chica arriba -->
+    <rect x="13.84" y="0.11" width="40.32" height="16.39"/>
+    <rect x="24.84" y="0.11" width="18.32" height="5.39"/>
+    <!-- Media luna penal (abajo de y=16.5) -->
+    <path d="M 26.69 16.50 A 9.15 9.15 0 0 0 41.31 16.50"/>
+    <!-- Esquinas de córner superiores -->
+    <path d="M 1.11 0.11 A 1 1 0 0 1 0.11 1.11"/>
+    <path d="M 66.89 0.11 A 1 1 0 0 0 67.89 1.11"/>
+  </g>
+
+  <!-- Portería resaltada arriba (7.32 m centrada en 34) -->
+  <line x1="30.34" y1="0.28" x2="37.66" y2="0.28" stroke="#00205B" stroke-width="0.55" stroke-linecap="round"/>
+
+  <!-- Puntos de penal y centro -->
+  <circle cx="34" cy="11.0" r="0.35" fill="#00205B" fill-opacity="0.82"/>
+  <circle cx="34" cy="52.2" r="0.40" fill="#00205B" fill-opacity="0.82"/>
+
+  <!-- Etiqueta discreta Portería Chivas -->
+  <text x="34" y="3.35" fill="#00205B" fill-opacity="0.65" font-size="1.55" font-weight="bold" text-anchor="middle" letter-spacing="0.08">PORTER&#xCD;A CHIVAS</text>
+</svg>

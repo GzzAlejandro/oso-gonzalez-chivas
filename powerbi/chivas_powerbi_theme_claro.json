@@ -1,0 +1,258 @@
+{
+  "name": "Chivas de Guadalajara - Scouting Editorial Blanco (Rojo Azul Amarillo Blanco)",
+  "dataColors": [
+    "#C8102E",
+    "#2563EB",
+    "#D97706",
+    "#00205B",
+    "#E63946",
+    "#3B82F6",
+    "#FACC15",
+    "#1D4ED8",
+    "#93C5FD",
+    "#F8FAFC"
+  ],
+  "background": "#F8FAFC",
+  "backgroundLight": "#FFFFFF",
+  "backgroundNeutral": "#DBEAFE",
+  "foreground": "#00205B",
+  "foregroundNeutralSecondary": "#1E3A8A",
+  "foregroundNeutralTertiary": "#3B82F6",
+  "tableAccent": "#C8102E",
+  "good": "#2563EB",
+  "neutral": "#D97706",
+  "bad": "#C8102E",
+  "maximum": "#C8102E",
+  "center": "#D97706",
+  "minimum": "#DBEAFE",
+  "textClasses": {
+    "title": {
+      "color": "#00205B",
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 13
+    },
+    "header": {
+      "color": "#00205B",
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 11
+    },
+    "label": {
+      "color": "#1E3A8A",
+      "fontFace": "Segoe UI",
+      "fontSize": 10
+    },
+    "callout": {
+      "color": "#00205B",
+      "fontFace": "DIN",
+      "fontSize": 28
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [
+          {
+            "show": false
+          }
+        ],
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": false
+          }
+        ],
+        "outspacePane": [
+          {
+            "backgroundColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "foregroundColor": {
+              "solid": {
+                "color": "#00205B"
+              }
+            },
+            "checkboxAndApplyColor": {
+              "solid": {
+                "color": "#C8102E"
+              }
+            },
+            "transparency": 0,
+            "titleSize": 13,
+            "headerSize": 10,
+            "fontFamily": "Segoe UI",
+            "border": true,
+            "borderColor": {
+              "solid": {
+                "color": "#BFDBFE"
+              }
+            },
+            "width": 240
+          }
+        ],
+        "filterCard": [
+          {
+            "$id": "Available",
+            "transparency": 0,
+            "backgroundColor": {
+              "solid": {
+                "color": "#F8FAFC"
+              }
+            },
+            "foregroundColor": {
+              "solid": {
+                "color": "#00205B"
+              }
+            },
+            "textSize": 10,
+            "fontFamily": "Segoe UI",
+            "border": true,
+            "borderColor": {
+              "solid": {
+                "color": "#BFDBFE"
+              }
+            },
+            "inputBoxColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            }
+          },
+          {
+            "$id": "Applied",
+            "transparency": 0,
+            "backgroundColor": {
+              "solid": {
+                "color": "#DBEAFE"
+              }
+            },
+            "foregroundColor": {
+              "solid": {
+                "color": "#00205B"
+              }
+            },
+            "textSize": 10,
+            "fontFamily": "Segoe UI",
+            "border": true,
+            "borderColor": {
+              "solid": {
+                "color": "#C8102E"
+              }
+            },
+            "inputBoxColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "basicShape": {
+      "*": {
+        "title": [
+          {
+            "show": false
+          }
+        ],
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "shape": {
+      "*": {
+        "title": [
+          {
+            "show": false
+          }
+        ],
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "image": {
+      "*": {
+        "title": [
+          {
+            "show": false
+          }
+        ],
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F8FAFC"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#EFF6FF"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}
