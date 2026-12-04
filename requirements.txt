@@ -1,0 +1,9 @@
+# Dependencias de terceros verificadas en scripts/01_*.py .. 12_*.py y powerbi_mcp_server.py
+cloudscraper>=1.2.71
+urllib3>=2.0.0
+numpy>=1.26.0
+pandas>=2.1.0
+scipy>=1.11.0
+statsmodels>=0.14.0
+Pillow>=10.0.0
+psutil>=5.9.0

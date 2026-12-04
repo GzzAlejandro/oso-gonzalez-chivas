@@ -1,0 +1,76 @@
+# ==============================================================================
+# .gitignore — Proyecto 01-osogonzalez (GitHub Public Governance)
+# IMPORTANTE: Ejecutar `git init` EXCLUSIVAMENTE dentro de `01-osogonzalez/`.
+# NUNCA inicializar Git en `projects/` ni en `sports-analytics-portfolio/`.
+# ==============================================================================
+
+# --- 1. Secretos, credenciales y configuraciones privadas ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+*secret*
+*credentials*
+.mcp.json
+mcp_config.json
+docs/AUDIT_GITHUB_SEGURIDAD.md
+
+# --- 2. Datos crudos, bases SQLite locales y copias redundantes ---
+# Los scrapes JSON crudos se regeneran con scripts/01_extract_chivas.py y 02_extract_ligamx.py
+data/raw/*
+!data/raw/.gitkeep
+
+# Base de datos SQLite reconstruible mediante scripts/03_etl_star_schema.py
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/*.sqlite
+data/*.sqlite3
+
+# Copia redundante de CSVs para Power BI (la fuente única de verdad es data/processed/)
+powerbi/csv_para_powerbi/
+
+# --- 3. Power BI Desktop (.pbip) — artefactos locales y cifrado DPAPI ---
+# Contiene securityBindingsSignature (blob Windows DPAPI) y estado local de usuario
+**/.pbi/localSettings.json
+**/.pbi/cache*
+**/.pbi/*.abf
+*.pbix.bak
+
+# --- 4. Activos visuales locales (decisión del usuario: NO publicar en GitHub) ---
+# Se conservan intactos en local para uso exclusivo en Power BI Desktop.
+# Se mantienen rastreables únicamente los temas .json en RegisteredResources/
+# y los diagramas geométricos propios de canchas (docs/assets/cancha_*).
+docs/assets/candidatos/
+docs/assets/chivas_7807.png
+docs/assets/oso_430764.png
+powerbi/oso_milito_report.Report/StaticResources/RegisteredResources/*.png
+powerbi/oso_milito_report.Report/StaticResources/RegisteredResources/*.jpg
+powerbi/oso_milito_report.Report/StaticResources/RegisteredResources/*.jpeg
+
+# --- 5. Entornos y artefactos de Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# --- 6. Multimedia, logs y archivos temporales de sistema ---
+*.mp4
+*.mov
+*.avi
+*.log
+*.tmp
+*.bak
+~$*
+.DS_Store
+Thumbs.db
+desktop.ini
