@@ -125,14 +125,14 @@ def calcular_blindaje_zona14(df_partidos: pd.DataFrame, df_tiros: pd.DataFrame) 
 
 
 def interpolar_color_calor(norm: float) -> str:
-    """Mapea un valor normalizado [0, 1] a una paleta térmica tipo Inferno."""
+    """Mapea un valor normalizado [0, 1] a una paleta térmica institucional Chivas (Marino -> Rojo -> Dorado -> Blanco)."""
     paleta = [
-        (0.00, (15, 23, 42)),
-        (0.20, (59, 15, 112)),
-        (0.45, (140, 41, 129)),
-        (0.70, (222, 73, 104)),
-        (0.88, (254, 159, 109)),
-        (1.00, (252, 253, 191)),
+        (0.00, (0, 27, 77)),
+        (0.22, (0, 47, 122)),
+        (0.46, (122, 11, 32)),
+        (0.70, (200, 16, 46)),
+        (0.88, (250, 204, 21)),
+        (1.00, (255, 255, 255)),
     ]
     v = max(0.0, min(1.0, norm))
     for i in range(len(paleta) - 1):
@@ -144,7 +144,7 @@ def interpolar_color_calor(norm: float) -> str:
             g = int(c0[1] + f * (c1[1] - c0[1]))
             b = int(c0[2] + f * (c1[2] - c0[2]))
             return f"rgb({r},{g},{b})"
-    return "rgb(252,253,191)"
+    return "rgb(255,255,255)"
 
 
 def calcular_densidad_suavizada(xs: np.ndarray, ys: np.ndarray, nx: int = 35, ny: int = 23) -> np.ndarray:
@@ -169,28 +169,28 @@ def svg_cancha_completa_elementos(ox: float, oy: float, escala: float) -> list[s
     w = 105.0 * escala
     h = 68.0 * escala
     el = [
-        f'<rect x="{ox:.1f}" y="{oy:.1f}" width="{w:.1f}" height="{h:.1f}" fill="#0F172A" stroke="#64748B" stroke-width="1.5"/>',
-        f'<line x1="{ox + 52.5*escala:.1f}" y1="{oy:.1f}" x2="{ox + 52.5*escala:.1f}" y2="{oy + h:.1f}" stroke="#64748B" stroke-width="1.1"/>',
-        f'<circle cx="{ox + 52.5*escala:.1f}" cy="{oy + 34*escala:.1f}" r="{9.15*escala:.1f}" fill="none" stroke="#64748B" stroke-width="1.1"/>',
-        f'<circle cx="{ox + 52.5*escala:.1f}" cy="{oy + 34*escala:.1f}" r="2.2" fill="#64748B"/>',
+        f'<rect x="{ox:.1f}" y="{oy:.1f}" width="{w:.1f}" height="{h:.1f}" fill="none" stroke="#94A3B8" stroke-width="1.5"/>',
+        f'<line x1="{ox + 52.5*escala:.1f}" y1="{oy:.1f}" x2="{ox + 52.5*escala:.1f}" y2="{oy + h:.1f}" stroke="#94A3B8" stroke-width="1.1"/>',
+        f'<circle cx="{ox + 52.5*escala:.1f}" cy="{oy + 34*escala:.1f}" r="{9.15*escala:.1f}" fill="none" stroke="#94A3B8" stroke-width="1.1"/>',
+        f'<circle cx="{ox + 52.5*escala:.1f}" cy="{oy + 34*escala:.1f}" r="2.2" fill="#94A3B8"/>',
         # Áreas grande y chica
-        f'<rect x="{ox:.1f}" y="{oy + 13.84*escala:.1f}" width="{16.5*escala:.1f}" height="{40.32*escala:.1f}" fill="none" stroke="#64748B" stroke-width="1.1"/>',
-        f'<rect x="{ox:.1f}" y="{oy + 24.84*escala:.1f}" width="{5.5*escala:.1f}" height="{18.32*escala:.1f}" fill="none" stroke="#64748B" stroke-width="1.1"/>',
-        f'<rect x="{ox + 88.5*escala:.1f}" y="{oy + 13.84*escala:.1f}" width="{16.5*escala:.1f}" height="{40.32*escala:.1f}" fill="none" stroke="#64748B" stroke-width="1.1"/>',
-        f'<rect x="{ox + 99.5*escala:.1f}" y="{oy + 24.84*escala:.1f}" width="{5.5*escala:.1f}" height="{18.32*escala:.1f}" fill="none" stroke="#64748B" stroke-width="1.1"/>',
+        f'<rect x="{ox:.1f}" y="{oy + 13.84*escala:.1f}" width="{16.5*escala:.1f}" height="{40.32*escala:.1f}" fill="none" stroke="#94A3B8" stroke-width="1.1"/>',
+        f'<rect x="{ox:.1f}" y="{oy + 24.84*escala:.1f}" width="{5.5*escala:.1f}" height="{18.32*escala:.1f}" fill="none" stroke="#94A3B8" stroke-width="1.1"/>',
+        f'<rect x="{ox + 88.5*escala:.1f}" y="{oy + 13.84*escala:.1f}" width="{16.5*escala:.1f}" height="{40.32*escala:.1f}" fill="none" stroke="#94A3B8" stroke-width="1.1"/>',
+        f'<rect x="{ox + 99.5*escala:.1f}" y="{oy + 24.84*escala:.1f}" width="{5.5*escala:.1f}" height="{18.32*escala:.1f}" fill="none" stroke="#94A3B8" stroke-width="1.1"/>',
         # Divisiones por tercios
-        f'<line x1="{ox + 35*escala:.1f}" y1="{oy:.1f}" x2="{ox + 35*escala:.1f}" y2="{oy + h:.1f}" stroke="#475569" stroke-width="0.9" stroke-dasharray="4,4"/>',
-        f'<line x1="{ox + 70*escala:.1f}" y1="{oy:.1f}" x2="{ox + 70*escala:.1f}" y2="{oy + h:.1f}" stroke="#475569" stroke-width="0.9" stroke-dasharray="4,4"/>',
+        f'<line x1="{ox + 35*escala:.1f}" y1="{oy:.1f}" x2="{ox + 35*escala:.1f}" y2="{oy + h:.1f}" stroke="#64748B" stroke-width="0.9" stroke-dasharray="4,4"/>',
+        f'<line x1="{ox + 70*escala:.1f}" y1="{oy:.1f}" x2="{ox + 70*escala:.1f}" y2="{oy + h:.1f}" stroke="#64748B" stroke-width="0.9" stroke-dasharray="4,4"/>',
     ]
     return el
 
 
 def generar_svg_mapas_calor(df_coords: pd.DataFrame) -> Path:
-    """Genera el SVG comparativo 3 paneles del Oso vs Govea vs Brian Gutiérrez."""
+    """Genera el SVG comparativo 3 paneles del Oso vs Govea vs Brian Gutiérrez en paleta Chivas."""
     perfiles = [
-        ('Fernando "Oso" González', "Ancla DM · Cobertura y Equilibrio", "#EF4444"),
-        ("Omar Govea", "Organizador DM/CM · Salida y Construcción", "#38BDF8"),
-        ("Brian Gutiérrez", "Interior CM/AM · Ruptura Ofensiva", "#F59E0B"),
+        ('Fernando "Oso" González', "Ancla DM · Cobertura y Equilibrio", "#C8102E"),
+        ("Omar Govea", "Organizador DM/CM · Salida y Construcción", "#FFFFFF"),
+        ("Brian Gutiérrez", "Interior CM/AM · Ruptura Ofensiva", "#FACC15"),
     ]
     escala = 3.7
     cw = 105.0 * escala
@@ -201,18 +201,21 @@ def generar_svg_mapas_calor(df_coords: pd.DataFrame) -> Path:
 
     partes: list[str] = [
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 465" font-family="Segoe UI, Arial, sans-serif">',
-        '<rect width="1320" height="465" fill="#0B1120"/>',
-        '<text x="660" y="34" fill="#F8FAFC" font-size="20" font-weight="bold" text-anchor="middle">'
+        '<rect width="1320" height="465" rx="10" fill="#00143D"/>',
+        '<rect x="0" y="0" width="1320" height="4" fill="#C8102E"/>',
+        '<rect x="0" y="4" width="1320" height="2" fill="#FACC15"/>',
+        '<text x="1282" y="24" fill="#FACC15" font-size="10.5" font-weight="bold" letter-spacing="1.4" text-anchor="end">CHIVAS · LIGA MX</text>',
+        '<text x="660" y="38" fill="#FFFFFF" font-size="19.5" font-weight="bold" text-anchor="middle">'
         'Mapa Táctico de Ocupación en Cancha (105 × 68 m) — El Rol del "Oso" Ancla vs. Socios de Chivas</text>',
     ]
 
     for idx, (jug, subtitulo, color) in enumerate(perfiles):
         ox = 38.0 + idx * (cw + 38.0)
         oy = 96.0
-        partes.append(f'<text x="{ox + cw/2:.1f}" y="66" fill="#F8FAFC" font-size="14" font-weight="bold" text-anchor="middle">{html.escape(jug)}</text>')
-        partes.append(f'<text x="{ox + cw/2:.1f}" y="84" fill="#94A3B8" font-size="11.5" text-anchor="middle">{html.escape(subtitulo)}</text>')
+        partes.append(f'<text x="{ox + cw/2:.1f}" y="66" fill="#FFFFFF" font-size="14" font-weight="bold" text-anchor="middle">{html.escape(jug)}</text>')
+        partes.append(f'<text x="{ox + cw/2:.1f}" y="84" fill="#CBD5E1" font-size="11.5" text-anchor="middle">{html.escape(subtitulo)}</text>')
 
-        partes.append(f'<rect x="{ox:.1f}" y="{oy:.1f}" width="{cw:.1f}" height="{ch:.1f}" fill="#0F172A"/>')
+        partes.append(f'<rect x="{ox:.1f}" y="{oy:.1f}" width="{cw:.1f}" height="{ch:.1f}" fill="#00205B"/>')
         sub = df_coords[df_coords["jugador"] == jug]
         if not sub.empty:
             suave = calcular_densidad_suavizada(sub["x"].to_numpy(), sub["y"].to_numpy(), nx=nx, ny=ny)
@@ -223,7 +226,7 @@ def generar_svg_mapas_calor(df_coords: pd.DataFrame) -> Path:
                     if norm < 0.08:
                         continue
                     c_fill = interpolar_color_calor(norm)
-                    op = min(0.88, 0.15 + 0.78 * norm)
+                    op = min(0.90, 0.16 + 0.78 * norm)
                     rx = ox + ix * dx_m * escala
                     ry = oy + iy * dy_m * escala
                     partes.append(
@@ -236,7 +239,7 @@ def generar_svg_mapas_calor(df_coords: pd.DataFrame) -> Path:
         # Zona de Ancla central (25-65m x 18-50m)
         partes.append(
             f'<rect x="{ox + 25*escala:.1f}" y="{oy + 18*escala:.1f}" width="{40*escala:.1f}" height="{32*escala:.1f}" '
-            f'fill="none" stroke="#CBD5E1" stroke-width="1.0" stroke-dasharray="3,3" stroke-opacity="0.7"/>'
+            f'fill="none" stroke="#FACC15" stroke-width="1.0" stroke-dasharray="3,3" stroke-opacity="0.75"/>'
         )
 
         if not sub.empty:
@@ -249,14 +252,15 @@ def generar_svg_mapas_calor(df_coords: pd.DataFrame) -> Path:
             )
             cx_p = ox + mx * escala
             cy_p = oy + my * escala
-            partes.append(f'<circle cx="{cx_p:.1f}" cy="{cy_p:.1f}" r="7" fill="{color}" stroke="#FFFFFF" stroke-width="2"/>')
+            stroke_dot = "#00143D" if color == "#FFFFFF" else "#FFFFFF"
+            partes.append(f'<circle cx="{cx_p:.1f}" cy="{cy_p:.1f}" r="7" fill="{color}" stroke="{stroke_dot}" stroke-width="2"/>')
             partes.append(
-                f'<text x="{ox + cw/2:.1f}" y="{oy + ch + 22:.1f}" fill="#E2E8F0" font-size="11.5" text-anchor="middle">'
+                f'<text x="{ox + cw/2:.1f}" y="{oy + ch + 22:.1f}" fill="#FFFFFF" font-size="11.5" text-anchor="middle">'
                 f'Toques: {len(sub):,} ({sub["match_id"].nunique()} PJ)  |  Centroide: x={mx:.1f}m  |  Zona Ancla: {pct_ancla:.1f}%</text>'
             )
 
     partes.append(
-        '<text x="660" y="444" fill="#94A3B8" font-size="11" text-anchor="middle">'
+        '<text x="660" y="444" fill="#CBD5E1" font-size="11" text-anchor="middle">'
         'Dirección de ataque: Izquierda → Derecha  |  Círculo central: Centroide promedio + Elipse ±1 DE  |  Fuente: FotMob Heatmaps (LMX CL26 + AP26)</text>'
     )
     partes.append("</svg>")
@@ -266,7 +270,7 @@ def generar_svg_mapas_calor(df_coords: pd.DataFrame) -> Path:
 
 
 def generar_svg_blindaje_zona14(df_tiros: pd.DataFrame, tabla_z14: pd.DataFrame) -> Path:
-    """Genera SVG comparativo de tiros concedidos en Era Milito (ON vs OFF)."""
+    """Genera SVG comparativo de tiros concedidos en Era Milito (ON vs OFF) en paleta Chivas."""
     sub = df_tiros[(df_tiros["era_dt"] == "Era Milito") & (df_tiros["tipo_tiro"] == "Concedido (Rival)")].copy()
     escala = 7.4
     x_min = 58.0
@@ -275,26 +279,29 @@ def generar_svg_blindaje_zona14(df_tiros: pd.DataFrame, tabla_z14: pd.DataFrame)
 
     partes: list[str] = [
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 645" font-family="Segoe UI, Arial, sans-serif">',
-        '<rect width="1120" height="645" fill="#0B1120"/>',
-        '<text x="560" y="34" fill="#F8FAFC" font-size="20" font-weight="bold" text-anchor="middle">'
+        '<rect width="1120" height="645" rx="10" fill="#00143D"/>',
+        '<rect x="0" y="0" width="1120" height="4" fill="#C8102E"/>',
+        '<rect x="0" y="4" width="1120" height="2" fill="#FACC15"/>',
+        '<text x="1084" y="23" fill="#FACC15" font-size="10.5" font-weight="bold" letter-spacing="1.4" text-anchor="end">CHIVAS · LIGA MX</text>',
+        '<text x="560" y="38" fill="#FFFFFF" font-size="19.5" font-weight="bold" text-anchor="middle">'
         'Blindaje Defensivo en Era Milito: Tiros Concedidos y Protección de Zona 14 (ON vs. OFF)</text>',
     ]
 
     paneles = [
-        (1, "Con Fernando 'Oso' González en Cancha (ON)", "#38BDF8", 65.0),
-        (0, "Sin Fernando 'Oso' González en Cancha (OFF)", "#FB7185", 660.0),
+        (1, "Con Fernando 'Oso' González en Cancha (ON)", "#CBD5E1", 65.0),
+        (0, "Sin Fernando 'Oso' González en Cancha (OFF)", "#C8102E", 660.0),
     ]
     for flag, titulo, color_tiro, ox in paneles:
-        oy = 76.0
-        partes.append(f'<text x="{ox + pw/2:.1f}" y="62" fill="#F8FAFC" font-size="14" font-weight="bold" text-anchor="middle">{html.escape(titulo)}</text>')
+        oy = 78.0
+        partes.append(f'<text x="{ox + pw/2:.1f}" y="64" fill="#FFFFFF" font-size="14" font-weight="bold" text-anchor="middle">{html.escape(titulo)}</text>')
         # Medio campo
-        partes.append(f'<rect x="{ox:.1f}" y="{oy:.1f}" width="{pw:.1f}" height="{ph:.1f}" fill="#0F172A" stroke="#64748B" stroke-width="1.5"/>')
+        partes.append(f'<rect x="{ox:.1f}" y="{oy:.1f}" width="{pw:.1f}" height="{ph:.1f}" fill="#00205B" stroke="#94A3B8" stroke-width="1.5"/>')
         # Área grande y chica (derecha = x=105)
         ax_area = ox + (105.0 - 16.5 - x_min) * escala
         ax_chica = ox + (105.0 - 5.5 - x_min) * escala
-        partes.append(f'<rect x="{ax_area:.1f}" y="{oy + 13.84*escala:.1f}" width="{16.5*escala:.1f}" height="{40.32*escala:.1f}" fill="none" stroke="#64748B" stroke-width="1.3"/>')
-        partes.append(f'<rect x="{ax_chica:.1f}" y="{oy + 24.84*escala:.1f}" width="{5.5*escala:.1f}" height="{18.32*escala:.1f}" fill="none" stroke="#64748B" stroke-width="1.3"/>')
-        partes.append(f'<circle cx="{ox + (94.0 - x_min)*escala:.1f}" cy="{oy + 34.0*escala:.1f}" r="3" fill="#64748B"/>')
+        partes.append(f'<rect x="{ax_area:.1f}" y="{oy + 13.84*escala:.1f}" width="{16.5*escala:.1f}" height="{40.32*escala:.1f}" fill="none" stroke="#94A3B8" stroke-width="1.3"/>')
+        partes.append(f'<rect x="{ax_chica:.1f}" y="{oy + 24.84*escala:.1f}" width="{5.5*escala:.1f}" height="{18.32*escala:.1f}" fill="none" stroke="#94A3B8" stroke-width="1.3"/>')
+        partes.append(f'<circle cx="{ox + (94.0 - x_min)*escala:.1f}" cy="{oy + 34.0*escala:.1f}" r="3" fill="#94A3B8"/>')
 
         # Zona 14 (x in [70, 88.5], y in [20, 48])
         z14_x = ox + (70.0 - x_min) * escala
@@ -303,9 +310,9 @@ def generar_svg_blindaje_zona14(df_tiros: pd.DataFrame, tabla_z14: pd.DataFrame)
         z14_h = 28.0 * escala
         partes.append(
             f'<rect x="{z14_x:.1f}" y="{z14_y:.1f}" width="{z14_w:.1f}" height="{z14_h:.1f}" '
-            f'fill="#F59E0B" fill-opacity="0.10" stroke="#F59E0B" stroke-width="1.6" stroke-dasharray="6,4"/>'
+            f'fill="#C8102E" fill-opacity="0.16" stroke="#FACC15" stroke-width="1.7" stroke-dasharray="6,4"/>'
         )
-        partes.append(f'<text x="{z14_x + z14_w/2:.1f}" y="{z14_y + 18:.1f}" fill="#FBBF24" font-size="11.5" font-weight="bold" text-anchor="middle">ZONA 14</text>')
+        partes.append(f'<text x="{z14_x + z14_w/2:.1f}" y="{z14_y + 18:.1f}" fill="#FACC15" font-size="11.5" font-weight="bold" text-anchor="middle">ZONA 14</text>')
 
         grp = sub[(sub["oso_en_cancha_flag"] == flag) & (sub["x"] >= x_min)]
         for _, s_row in grp.sort_values("es_gol").iterrows():
@@ -313,23 +320,24 @@ def generar_svg_blindaje_zona14(df_tiros: pd.DataFrame, tabla_z14: pd.DataFrame)
             sy = oy + float(s_row["y"]) * escala
             r_px = max(3.5, min(14.0, 3.0 + float(s_row["xg"]) * 24.0))
             if int(s_row["es_gol"]) == 1:
-                partes.append(f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="{r_px + 1.2:.1f}" fill="#FACC15" fill-opacity="0.92" stroke="#0B1120" stroke-width="1.3"/>')
+                partes.append(f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="{r_px + 1.2:.1f}" fill="#FACC15" fill-opacity="0.95" stroke="#00143D" stroke-width="1.4"/>')
             else:
-                partes.append(f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="{r_px:.1f}" fill="{color_tiro}" fill-opacity="0.45" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="0.7"/>')
+                op_dot = "0.48" if flag == 1 else "0.62"
+                partes.append(f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="{r_px:.1f}" fill="{color_tiro}" fill-opacity="{op_dot}" stroke="#FFFFFF" stroke-opacity="0.60" stroke-width="0.7"/>')
 
         fila = tabla_z14[(tabla_z14["alcance"] == "Era Milito (Ap25-Ap26)") & (tabla_z14["estado_cancha"].str.contains("ON" if flag == 1 else "OFF"))].iloc[0]
         partes.append(
-            f'<text x="{ox + pw/2:.1f}" y="{oy + ph + 24:.1f}" fill="#E2E8F0" font-size="12" text-anchor="middle">'
+            f'<text x="{ox + pw/2:.1f}" y="{oy + ph + 24:.1f}" fill="#FFFFFF" font-size="12" text-anchor="middle">'
             f'{fila["nineties"]} partidos eq. (90m)  |  Tiros/90: {fila["tiros_conc_p90"]}  |  xGA/90: {fila["xga_p90"]}</text>'
         )
         partes.append(
-            f'<text x="{ox + pw/2:.1f}" y="{oy + ph + 44:.1f}" fill="#FBBF24" font-size="12" font-weight="bold" text-anchor="middle">'
+            f'<text x="{ox + pw/2:.1f}" y="{oy + ph + 44:.1f}" fill="#FACC15" font-size="12" font-weight="bold" text-anchor="middle">'
             f'Zona 14: {fila["tiros_z14_p90"]} tiros/90 ({fila["xga_z14_p90"]} xGA/90)  |  xG/Tiro: {fila["xg_por_tiro"]}</text>'
         )
 
     partes.append(
-        '<text x="560" y="630" fill="#94A3B8" font-size="11" text-anchor="middle">'
-        'Círculos amarillos = Goles concedidos  |  Tamaño proporcional al xG del disparo  |  Fuente: FotMob Shotmaps Liga MX (57 partidos Era Milito)</text>'
+        '<text x="560" y="630" fill="#CBD5E1" font-size="11" text-anchor="middle">'
+        'Círculos dorados = Goles concedidos  |  Tamaño proporcional al xG del disparo  |  Fuente: FotMob Shotmaps Liga MX (57 partidos Era Milito)</text>'
     )
     partes.append("</svg>")
     out = FIGURES_DIR / "02_mapa_blindaje_zona14_on_off.svg"
@@ -338,7 +346,7 @@ def generar_svg_blindaje_zona14(df_tiros: pd.DataFrame, tabla_z14: pd.DataFrame)
 
 
 def generar_svg_cuadrante_top50(df_agg: pd.DataFrame) -> Path:
-    """Genera SVG de cuadrantes Trabajo Físico vs Equilibrio para 77 mediocentros de Liga MX."""
+    """Genera SVG de cuadrantes Trabajo Físico vs Equilibrio para 77 mediocentros de Liga MX en paleta Chivas."""
     sub = df_agg[df_agg["alcance"] == "Era Milito (Ap25-Ap26)"].copy()
     x0, y0, gw, gh = 95.0, 68.0, 830.0, 560.0
 
@@ -350,26 +358,29 @@ def generar_svg_cuadrante_top50(df_agg: pd.DataFrame) -> Path:
 
     partes: list[str] = [
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 710" font-family="Segoe UI, Arial, sans-serif">',
-        '<rect width="1000" height="710" fill="#0B1120"/>',
-        '<text x="500" y="34" fill="#F8FAFC" font-size="19" font-weight="bold" text-anchor="middle">'
+        '<rect width="1000" height="710" rx="10" fill="#00143D"/>',
+        '<rect x="0" y="0" width="1000" height="4" fill="#C8102E"/>',
+        '<rect x="0" y="4" width="1000" height="2" fill="#FACC15"/>',
+        '<text x="965" y="23" fill="#FACC15" font-size="10.5" font-weight="bold" letter-spacing="1.4" text-anchor="end">CHIVAS · LIGA MX</text>',
+        '<text x="500" y="38" fill="#FFFFFF" font-size="18.5" font-weight="bold" text-anchor="middle">'
         'Benchmarking Liga MX (Era Milito, N=77 ≥ 900 min): Trabajo Físico vs. Equilibrio con Balón</text>',
-        f'<rect x="{x0}" y="{y0}" width="{gw}" height="{gh}" fill="#0F172A" stroke="#475569" stroke-width="1.4"/>',
+        f'<rect x="{x0}" y="{y0}" width="{gw}" height="{gh}" fill="#00205B" stroke="#64748B" stroke-width="1.4"/>',
     ]
 
     # Líneas de referencia (25, 50, 75)
     for g in (25, 50, 75):
-        dash = 'stroke-dasharray="5,5"' if g == 50 else 'stroke-opacity="0.35"'
+        dash = 'stroke-dasharray="5,5"' if g == 50 else 'stroke-opacity="0.40"'
         sw = "1.4" if g == 50 else "0.9"
-        col = "#64748B" if g == 50 else "#334155"
+        col = "#94A3B8" if g == 50 else "#1E3A5F"
         partes.append(f'<line x1="{px(g):.1f}" y1="{y0}" x2="{px(g):.1f}" y2="{y0+gh}" stroke="{col}" stroke-width="{sw}" {dash}/>')
         partes.append(f'<line x1="{x0}" y1="{py(g):.1f}" x2="{x0+gw}" y2="{py(g):.1f}" stroke="{col}" stroke-width="{sw}" {dash}/>')
-        partes.append(f'<text x="{px(g):.1f}" y="{y0+gh+20}" fill="#94A3B8" font-size="11" text-anchor="middle">{g}</text>')
-        partes.append(f'<text x="{x0-10}" y="{py(g)+4:.1f}" fill="#94A3B8" font-size="11" text-anchor="end">{g}</text>')
+        partes.append(f'<text x="{px(g):.1f}" y="{y0+gh+20}" fill="#CBD5E1" font-size="11" text-anchor="middle">{g}</text>')
+        partes.append(f'<text x="{x0-10}" y="{py(g)+4:.1f}" fill="#CBD5E1" font-size="11" text-anchor="end">{g}</text>')
 
-    # Etiquetas de cuadrantes
-    partes.append(f'<text x="{x0+gw-14}" y="{y0+24}" fill="#34D399" font-size="12" font-weight="bold" text-anchor="end">ANCLAS ÉLITE (Físico + Equilibrio)</text>')
-    partes.append(f'<text x="{x0+14}" y="{y0+24}" fill="#FBBF24" font-size="11.5" font-weight="bold" text-anchor="start">RECUPERADORES PUROS</text>')
-    partes.append(f'<text x="{x0+gw-14}" y="{y0+gh-14}" fill="#60A5FA" font-size="11.5" font-weight="bold" text-anchor="end">ORGANIZADORES / REGISTAS</text>')
+    # Etiquetas de cuadrantes en paleta Chivas
+    partes.append(f'<text x="{x0+gw-14}" y="{y0+24}" fill="#FACC15" font-size="12" font-weight="bold" text-anchor="end">ANCLAS ÉLITE (Físico + Equilibrio)</text>')
+    partes.append(f'<text x="{x0+14}" y="{y0+24}" fill="#FCA5A5" font-size="11.5" font-weight="bold" text-anchor="start">RECUPERADORES PUROS</text>')
+    partes.append(f'<text x="{x0+gw-14}" y="{y0+gh-14}" fill="#CBD5E1" font-size="11.5" font-weight="bold" text-anchor="end">ORGANIZADORES / REGISTAS</text>')
     partes.append(f'<text x="{x0+14}" y="{y0+gh-14}" fill="#94A3B8" font-size="11.5" text-anchor="start">INTERIORES OFENSIVOS</text>')
 
     # Puntos Liga MX, Chivas y Oso
@@ -381,11 +392,11 @@ def generar_svg_cuadrante_top50(df_agg: pd.DataFrame) -> Path:
         es_oso = int(r["es_oso_gonzalez"]) == 1
 
         if es_oso:
-            partes.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="11" fill="#EF4444" stroke="#FACC15" stroke-width="2.6"/>')
+            partes.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="11" fill="#C8102E" stroke="#FACC15" stroke-width="2.8"/>')
         elif es_chv:
-            partes.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{rad+1.5:.1f}" fill="#38BDF8" stroke="#FFFFFF" stroke-width="1.4"/>')
+            partes.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{rad+1.5:.1f}" fill="#FFFFFF" stroke="#C8102E" stroke-width="1.8"/>')
         else:
-            partes.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{rad:.1f}" fill="#64748B" fill-opacity="0.55" stroke="#94A3B8" stroke-width="0.8"/>')
+            partes.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{rad:.1f}" fill="#64748B" fill-opacity="0.50" stroke="#94A3B8" stroke-width="0.8"/>')
 
     # Etiquetas seleccionadas
     destacados = sub[(sub["ranking_ancla"] <= 5) | (sub["ultimo_equipo"] == "Chivas")]
@@ -394,7 +405,7 @@ def generar_svg_cuadrante_top50(df_agg: pd.DataFrame) -> Path:
         cy = py(float(r["score_trabajo_fisico"]))
         es_oso = int(r["es_oso_gonzalez"]) == 1
         es_chv = r["ultimo_equipo"] == "Chivas"
-        col_txt = "#FACC15" if es_oso else ("#7DD3FC" if es_chv else "#CBD5E1")
+        col_txt = "#FACC15" if es_oso else ("#FFFFFF" if es_chv else "#CBD5E1")
         fw = "bold" if (es_oso or es_chv) else "normal"
         dy = -14 if es_oso else (-10 if r["ranking_ancla"] in (1, 2, 10) else 15)
         partes.append(
@@ -402,9 +413,9 @@ def generar_svg_cuadrante_top50(df_agg: pd.DataFrame) -> Path:
             f'{html.escape(r["jugador"])} (#{r["ranking_ancla"]})</text>'
         )
 
-    partes.append(f'<text x="{x0 + gw/2}" y="{y0 + gh + 46}" fill="#E2E8F0" font-size="13" font-weight="bold" text-anchor="middle">Score Equilibrio y Seguridad de Pase (Percentil 0–100)</text>')
+    partes.append(f'<text x="{x0 + gw/2}" y="{y0 + gh + 46}" fill="#FFFFFF" font-size="13" font-weight="bold" text-anchor="middle">Score Equilibrio y Seguridad de Pase (Percentil 0–100)</text>')
     partes.append(
-        f'<text x="32" y="{y0 + gh/2}" fill="#E2E8F0" font-size="13" font-weight="bold" text-anchor="middle" '
+        f'<text x="32" y="{y0 + gh/2}" fill="#FFFFFF" font-size="13" font-weight="bold" text-anchor="middle" '
         f'transform="rotate(-90 32 {y0 + gh/2})">Score Trabajo Físico y Destrucción (Percentil 0–100)</text>'
     )
     partes.append("</svg>")

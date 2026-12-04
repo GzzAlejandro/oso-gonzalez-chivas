@@ -1,12 +1,13 @@
 <div align="center">
-  <img src="docs/assets/readme_banner.svg" alt="El Ancla de Milito: impacto táctico de Fernando Oso González en Chivas" width="100%" />
+  <img src="docs/assets/readme_banner.svg" alt="Club Deportivo Guadalajara · El Ancla de Milito (Fernando Oso González)" width="100%" />
 
   <br /><br />
 
+  <img src="https://img.shields.io/badge/Club%20Deportivo%20Guadalajara-Dossier%20Independiente-C8102E?style=flat-square" alt="Club Deportivo Guadalajara · Dossier Independiente" />
+  <img src="https://img.shields.io/badge/Liga%20MX-92%20partidos-00205B?style=flat-square" alt="Liga MX 92 partidos" />
   <img src="https://img.shields.io/badge/Python-3.11%2B-00205B?style=flat-square&logo=python&logoColor=white" alt="Python 3.11+" />
-  <img src="https://img.shields.io/badge/Power%20BI-TMDL%20%2B%20DAX-D97706?style=flat-square&logo=powerbi&logoColor=white" alt="Power BI TMDL" />
-  <img src="https://img.shields.io/badge/Liga%20MX-92%20partidos-C8102E?style=flat-square" alt="Liga MX 92 partidos" />
-  <img src="https://img.shields.io/badge/Licencia-MIT-475569?style=flat-square" alt="Licencia MIT" />
+  <img src="https://img.shields.io/badge/Power%20BI-TMDL%20%2B%20DAX-D4AF37?style=flat-square&logo=powerbi&logoColor=00143D" alt="Power BI TMDL" />
+  <img src="https://img.shields.io/badge/Licencia-MIT-1E293B?style=flat-square" alt="Licencia MIT" />
 
   <p>
     <a href="#qué-dicen-los-datos">Qué dicen los datos</a> ·
@@ -24,7 +25,7 @@ Armé este proyecto para medir exactamente qué cambia en el Guadalajara cuando 
 
 La fotografía que dejan los datos tiene dos caras claras. Con el Oso en la cancha, Chivas recibe **16.6% menos disparos desde la Zona 14** (el carril central frente al área grande) y su doble pivote con **Omar Govea** lidera toda la Liga MX en pases precisos cada 90 minutos (`106.5`, con `88.9%` de acierto). Al mismo tiempo, las métricas no esconden sus límites: el Oso arriesga poco en el envío largo (`47.0%` de efectividad, percentil `7.8`) y casi no regatea (`0.14` cada 90 minutos, percentil `12.3`). Por eso Govea asume la salida limpia y por eso también, pensando en sus 32 años, cerré el análisis con un laboratorio de scouting sobre **11 mediocentros mexicanos** entre Liga MX, Expansión MX y cantera rojiblanca.
 
----
+<img src="docs/assets/divider_chivas.svg" alt="" width="100%" />
 
 ## Qué dicen los datos
 
@@ -39,7 +40,7 @@ Las cifras salen de los cinco torneos registrados en [`dim_competencias.csv`](da
 | Blindaje de Zona 14 (Ap24 a Ap26) | En los `5,697` minutos con el Oso en campo, Chivas concedió `3.76` tiros/90 en Zona 14. Sin él (`2,493` min), el volumen subió a `4.51` tiros/90, una caída de **`-16.6%`** ([`eda_blindaje_zona14_on_off.csv`](data/processed/eda_blindaje_zona14_on_off.csv)). |
 | Ficha individual del Oso (Era Milito) | En `47` PJ (`3,648` min) alcanza un **Índice Ancla de `66.4`** (`#14` de la liga en la Era Milito; `#11` global con `68.4`). Sus puntos más altos son Pases Precisos/90 (`51.26`, P89.6), Entradas/90 (`2.32`, P86.4) e Intercepciones/90 (`1.38`, P85.7). |
 
----
+<img src="docs/assets/divider_chivas.svg" alt="" width="100%" />
 
 ## Evidencia visual en el campo
 
@@ -63,7 +64,7 @@ En el recorte específico de los `57` partidos de Milito, cuando el Oso sale del
 
 Al cruzar trabajo destructivo (eje horizontal) contra seguridad con balón (eje vertical), el Oso (`#14`) aparece pegado al cuadrante superior derecho. Arriba de él destacan dos perfiles mexicanos jóvenes que reaparecen en el scouting de relevos: **César Garza** (`#2`) y **Fidel Ambríz** (`#18`, muy balanceado en pase).
 
----
+<img src="docs/assets/divider_chivas.svg" alt="" width="100%" />
 
 ## Scouting de relevos: 11 perfiles mexicanos
 
@@ -86,11 +87,12 @@ En vez de armar una lista genérica, dividí la búsqueda del Panel 3 en tres ru
 
 Nota sobre transparencia de datos: para Germán Padilla (Expansión MX) sus estadísticas públicas no reportan `Recuperaciones/90` ni `Ocasiones creadas/90`, así que esos dos ejes quedaron omitidos en su radar (`6` ejes visibles en lugar de `8`) en vez de rellenarlos con estimaciones. El protocolo de recolección y normalización está en [`docs/SCOUTING_SCRAPER_PROTOCOL.md`](docs/SCOUTING_SCRAPER_PROTOCOL.md).
 
----
+<img src="docs/assets/divider_chivas.svg" alt="" width="100%" />
 
 ## Cómo armé el flujo de trabajo
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#00205B', 'primaryTextColor': '#FFFFFF', 'primaryBorderColor': '#C8102E', 'lineColor': '#D4AF37', 'secondaryColor': '#C8102E', 'tertiaryColor': '#F8FAFC'}}}%%
 flowchart LR
     A["FotMob + ESPN<br/>(92 PJ Liga MX + ExpMX)"] --> B["Scripts Python 01–13<br/>Extracción, QA y /90"]
     B --> C["SQLite local<br/>(no versionada)"]
@@ -110,22 +112,22 @@ El modelo semántico corre sobre archivos TMDL y [`docs/dax_measures.md`](docs/d
 | Panel 2 | `02 · Impacto Colectivo & Doble Pivote` | Terminado (`13` visuales) | Cruce Pre-Milito vs. Era Milito, rendimiento por pareja, mapa de tiros en Zona 14 sobre cancha propia (`105x68 m`), nube de `14,380` toques y ranking de duplas de los 19 clubes. |
 | Panel 3 | `03 · Benchmarking Liga MX & Relevos` | Datos y DAX listos | Tabla comparativa de 11 relevos, radar H2H de 102 filas e inyector [`sync_panel3_live.ps1`](scripts/sync_panel3_live.ps1). Falta terminar de acomodar los visuales en el lienzo local antes de subir el `.pbip` definitivo. |
 
----
+<img src="docs/assets/divider_chivas.svg" alt="" width="100%" />
 
 ## Qué se queda en GitHub y qué en mi equipo
 
-Como este repositorio es público, separé en el [`.gitignore`](.gitignore) lo que es ingeniería reutilizable de todo aquello que pueda chocar con derechos de imagen, licencias de marca o rutas de mi computadora:
+Como este repositorio es público, separé en el [`.gitignore`](.gitignore) lo que es ingeniería reutilizable de los retratos personales y archivos pesados de mi computadora:
 
 | Tipo de archivo | En GitHub | Solo en local | Por qué |
 | :--- | :---: | :---: | :--- |
 | Scripts Python `01`–`13`, servidor MCP y sincronizadores `.ps1` | Sí | Sí | Todo el pipeline de datos y modelado (`16` scripts en total). |
 | Tablas limpias (`data/processed/*.csv`) | Sí | Sí | `19` archivos CSV listos para auditar o reutilizar sin volver a scrapear. |
-| Canchas SVG/PNG, TopoJSON y 3 figuras analíticas | Sí | Sí | Gráficos geométricos propios (`docs/assets/` y `docs/figures/`) sin escudos ni fotos. |
-| Retratos de jugadores, escudos y multimedia de Power BI | **No** | **Sí** | Excluidos por derechos de imagen: `docs/assets/candidatos/`, `chivas_7807.png`, `oso_430764.png` y cualquier `.png`/`.jpg`/`.jpeg` en `RegisteredResources/`. |
+| Identidad visual del club, canchas SVG/PNG, TopoJSON y 3 figuras | Sí | Sí | Banner, separadores, pie editorial, escudo `chivas_7807.png` para el dossier independiente y gráficos geométricos propios en paleta Chivas. |
+| Retratos de jugadores y multimedia de Power BI | **No** | **Sí** | Excluidos para no publicar fotos personales ni duplicados: `docs/assets/candidatos/`, `oso_430764.png` y cualquier `.png`/`.jpg`/`.jpeg` en `RegisteredResources/`. |
 | Proyecto `.pbip` abierto y `dim_oso_scout_card.csv` con Base64 | **Pendiente** | **Sí** | Se mantienen fuera temporalmente hasta terminar el Panel 3, limpiar rutas locales en los `.tmdl` y retirar las cadenas Base64 embebidas. |
 | Datos crudos y base SQLite | **No** | **Sí** | `data/raw/*`, `data/*.db*`, `powerbi/csv_para_powerbi/` y `localSettings.json` quedan ignorados para mantener ligero el repo. |
 
----
+<img src="docs/assets/divider_chivas.svg" alt="" width="100%" />
 
 ## Cómo correrlo desde cero
 
@@ -172,7 +174,10 @@ python scripts/13_build_panel3_shortlist.py
 │   ├── SCOUTING_SCRAPER_PROTOCOL.md        # Protocolo de scouting y normalización /90
 │   ├── dax_measures.md                     # Catálogo DAX y referencia del modelo
 │   ├── assets/
-│   │   ├── readme_banner.svg               # Banner vectorial propio del proyecto
+│   │   ├── chivas_7807.png                 # Escudo del club (referencia del dossier)
+│   │   ├── readme_banner.svg               # Banner institucional con KPIs y escudo
+│   │   ├── divider_chivas.svg              # Separador rojiblanco y dorado
+│   │   ├── readme_footer.svg               # Sello editorial de cierre
 │   │   ├── cancha_*.png / .svg             # Fondos de cancha calibrados 105x68 m
 │   │   ├── cancha_synoptic_*.svg           # Grillas Synoptic Panel (15/18/54 zonas)
 │   │   └── cancha_shapemap_*.json          # TopoJSON para Shape Map
@@ -202,10 +207,15 @@ python scripts/13_build_panel3_shortlist.py
 
 </details>
 
----
+<img src="docs/assets/divider_chivas.svg" alt="" width="100%" />
 
 ## Fuentes, seguridad y licencia
 
 Los registros de partidos, eventos espaciales y métricas por 90 minutos provienen de endpoints públicos de **FotMob** y **ESPN** (incluyendo `espn_723396` como respaldo del Play-In AP24). El repositorio tiene `0` credenciales, tokens o rutas locales expuestas en los archivos versionados.
 
 Este es un proyecto personal sin fines de lucro pensado para portafolio profesional; no tiene afiliación ni respaldo de la Liga MX, el Club Deportivo Guadalajara, FotMob o ESPN. El código Python, los scripts PowerShell, las plantillas SVG/TopoJSON propias y el catálogo DAX se distribuyen bajo licencia [MIT](LICENSE).
+
+<div align="center">
+  <br />
+  <img src="docs/assets/readme_footer.svg" alt="El Ancla de Milito · Informe Independiente" width="100%" />
+</div>

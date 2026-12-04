@@ -41,12 +41,11 @@ powerbi/csv_para_powerbi/
 **/.pbi/*.abf
 *.pbix.bak
 
-# --- 4. Activos visuales locales (decisión del usuario: NO publicar en GitHub) ---
-# Se conservan intactos en local para uso exclusivo en Power BI Desktop.
-# Se mantienen rastreables únicamente los temas .json en RegisteredResources/
-# y los diagramas geométricos propios de canchas (docs/assets/cancha_*).
+# --- 4. Activos visuales locales (NO publicar retratos ni multimedia de Power BI) ---
+# Los retratos de jugadores y recursos de Power BI se conservan solo en local.
+# El escudo del club (docs/assets/chivas_7807.png) si se publica como referencia
+# visual del dossier independiente, junto con los temas .json y diagramas propios.
 docs/assets/candidatos/
-docs/assets/chivas_7807.png
 docs/assets/oso_430764.png
 powerbi/oso_milito_report.Report/StaticResources/RegisteredResources/*.png
 powerbi/oso_milito_report.Report/StaticResources/RegisteredResources/*.jpg
