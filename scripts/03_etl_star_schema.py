@@ -999,6 +999,13 @@ def construir_agg_top_mediocentros(df_ligamx: pd.DataFrame) -> pd.DataFrame:
         ("Global (Ap24-Ap26)", df_ligamx, 1350),
     ]
 
+    orden_torneo = {
+        "LMX_AP24": 1,
+        "LMX_CL25": 2,
+        "LMX_AP25": 3,
+        "LMX_CL26": 4,
+        "LMX_AP26": 5,
+    }
     bloques: list[pd.DataFrame] = []
     for nombre_alcance, sub_df, min_umbral in alcances:
         agrupado: list[dict[str, Any]] = []
@@ -1007,7 +1014,7 @@ def construir_agg_top_mediocentros(df_ligamx: pd.DataFrame) -> pd.DataFrame:
             if min_tot < min_umbral:
                 continue
 
-            grp_ord = grp.sort_values("torneo_id")
+            grp_ord = grp.assign(_ord=grp["torneo_id"].map(orden_torneo).fillna(99)).sort_values("_ord")
             fila: dict[str, Any] = {
                 "player_alcance_id": f"{pid}_{nombre_alcance}",
                 "alcance": nombre_alcance,

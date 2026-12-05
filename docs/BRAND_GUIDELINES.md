@@ -2,7 +2,7 @@
 
 > **Identidad de entrega:** `CDG · Inteligencia Deportiva — Dossier Técnico #28`  
 > **Destinatario simulado:** Dirección Deportiva, Secretaría Técnica y Cuerpo Técnico del Club Deportivo Guadalajara (Liga MX).  
-> **Naturaleza del documento:** Estándar editorial y de visualización de datos aplicado a código Python (`mplsoccer` / `matplotlib`), portadas SVG del repositorio y tableros Power BI (`.pbip`). *Proyecto independiente de portafolio sin afiliación institucional oficial con el club.*
+> **Naturaleza del documento:** Estándar editorial y de visualización de datos aplicado a código Python (`mplsoccer` / `matplotlib`), portadas PNG del repositorio y tableros Power BI (`.pbip`). *Proyecto independiente de portafolio sin afiliación institucional oficial con el club.*
 
 ---
 
@@ -13,7 +13,7 @@ Los reportes técnicos de un club profesional de Primera División no se diseña
 1. **El Blanco manda (≥ 70% de superficie):** Inspirado en la mitad blanca de la camiseta histórica de Chivas y en el papel técnico de los informes Opta/StatsBomb de élite. Da aire, legibilidad inmediata en pantalla o PDF y evita la fatiga visual.
 2. **El Rojo Chivas señala acción e identidad (`#C8102E`):** Reservado exclusivamente para **Fernando "Oso" González (#28)**, la franquicia **Chivas**, las zonas de presión ancla y los deltas tácticos críticos. Nunca se usa como fondo chillón sin jerarquía.
 3. **El Azul Marino Institucional aporta autoridad (`#00205B`):** Eje estructural de encabezados, marcos superiores, referencias de **Omar Govea** y métricas de comparativa en **Liga MX**.
-4. **El Oro Escudo Envejecido puntúa lo decisivo (`#B8933F`):** Sustituye al amarillo neón (`#FACC15`). Se usa con moderación quirúrgica para goles concedidos, filigranas de separación, medallas de liderazgo (`#1 LMX`) y marcadores de élite.
+4. **El Oro Escudo Envejecido puntúa lo decisivo (`#B8860B`):** Sustituye al amarillo neón (`#FACC15`). Se usa con moderación quirúrgica para goles concedidos, filigranas de separación, medallas de liderazgo (`#1 LMX`) y marcadores de élite.
 
 ---
 
@@ -28,7 +28,7 @@ Los reportes técnicos de un club profesional de Primera División no se diseña
 | **Rojo Tenue (Tinte KDE)** | `#F3D1D7` | Inicio suave de densidad táctil y sombreado de Zona 14 | Líneas de ejes o texto legible |
 | **Marino Guadalajara** | `#00205B` | Encabezados maestros, Omar Govea, Distribución/Control, Liga MX | Fondo completo de gráficas científicas |
 | **Marino Medio (Tinte)** | `#CBD8EC` | Inicio suave de densidad Govea y referencias comparativas | Competir contra el Rojo en el mismo dato |
-| **Oro Escudo Envejecido** | `#B8933F` | Goles en Shotmap, Brian Gutiérrez / Progresión, filetes y podio | Amarillo neón `#FACC15` sobre fondo claro |
+| **Oro Escudo Envejecido** | `#B8860B` | Goles en Shotmap, Brian Gutiérrez / Progresión, filetes y podio | Amarillo neón `#FACC15` sobre fondo claro |
 | **Tinta Pizarra Principal** | `#0F172A` | Títulos, cifras KPI principales y etiquetas de jugadores clave | Negro puro `#000000` sin suavizado |
 | **Gris Tinta Secundaria** | `#475569` | Subtítulos, unidades métricas, pies de fuente y ejes | Gris claro con contraste < 4.5:1 |
 | **Gris Línea Cancha / Grid** | `#94A3B8` | Demarcaciones `105×68 m`, grillas sutiles (`alpha <= 0.35`) | Bordes gruesos que compitan con datos |
@@ -39,7 +39,7 @@ Los reportes técnicos de un club profesional de Primera División no se diseña
 
 En lugar de adornos genéricos ("tarjetas de cristal", bordes brillantes o líneas de estado fluorescentes), la marca del proyecto se reconoce en tres piezas geométricas sobrias:
 
-1. **Lomo de 5 Franjas Rojiblancas:** Banda vertical asimétrica de 5 franjas alternadas (`#C8102E` / `#FFFFFF` / `#C8102E` / `#FFFFFF` / `#C8102E`) presente en la portada (`docs/assets/readme_banner.svg`) y en el sello de cierre (`docs/assets/readme_footer.svg`).
+1. **Lomo de 5 Franjas Rojiblancas:** Banda vertical asimétrica de 5 franjas alternadas (`#C8102E` / `#FFFFFF` / `#C8102E` / `#FFFFFF` / `#C8102E`) presente en la portada (`docs/assets/readme_banner.png`), en las 5 láminas de análisis y en el sello de cierre (`docs/assets/readme_footer.png`).
 2. **Encabezado Editorial con `highlight_text`:** Toda lámina analítica en Python abre con:
    - Título afirmativo que responde una pregunta táctica (nunca solo un nombre de tabla), con palabras clave coloreadas semánticamente,
    - Subtítulo técnico debajo con contexto muestral y alcance (`Liga MX · 92 partidos · Corte J17 Ap26`),

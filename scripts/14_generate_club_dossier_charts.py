@@ -924,9 +924,166 @@ def generar_lamina_05_sucesion() -> Path:
     return out
 
 
+# ===========================================================================
+# PORTADA Y SELLO EDITORIAL PNG (README / GitHub Retina 200 DPI)
+# ===========================================================================
+def generar_portada_editorial() -> Path:
+    """Genera docs/assets/readme_banner.png fiel al manual editorial de Chivas."""
+    fig = plt.figure(figsize=(15.0, 4.1), dpi=200)
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_axis_off()
+    ax.set_xlim(0, 15.0)
+    ax.set_ylim(0, 4.1)
+
+    # Lienzo papel editorial + borde sutil
+    ax.add_patch(plt.Rectangle((0, 0), 15.0, 4.1, facecolor=BG_PAPER, edgecolor="#CBD5E1", linewidth=1.2))
+    # Banda superior institucional marino + filete oro escudo
+    ax.add_patch(plt.Rectangle((0, 4.01), 15.0, 0.09, facecolor=CHIVAS_NAVY, edgecolor="none"))
+    ax.add_patch(plt.Rectangle((0, 3.985), 15.0, 0.025, facecolor=CHIVAS_GOLD, edgecolor="none"))
+
+    # Lomo izquierdo con 5 franjas verticales rojiblancas
+    stripe_w = 0.115
+    for i in range(5):
+        col = CHIVAS_RED if i % 2 == 0 else BG_WHITE
+        ax.add_patch(plt.Rectangle((i * stripe_w, 0.0), stripe_w, 3.985, facecolor=col, edgecolor="none"))
+
+    # Escudo oficial nitido sin aros artificiales
+    crest_path = ASSETS_DIR / "chivas_7807.png"
+    if crest_path.exists():
+        img = Image.open(crest_path).convert("RGBA")
+        ab = AnnotationBbox(
+            OffsetImage(img, zoom=0.61),
+            (1.52, 2.75),
+            xycoords="data",
+            frameon=False,
+            box_alignment=(0.5, 0.5),
+            zorder=6,
+        )
+        ax.add_artist(ab)
+
+    # Jerarquia tipografica central
+    ax.text(2.42, 3.30, "El Ancla de Milito", fontfamily=FONT_DISPLAY, fontsize=34, color=CHIVAS_NAVY, ha="left", va="top")
+    ax.text(
+        2.44,
+        2.56,
+        'Dossier Técnico #28 · Fernando "Oso" González · Club Deportivo Guadalajara',
+        fontsize=13.5,
+        fontweight="bold",
+        color=CHIVAS_RED,
+        ha="left",
+        va="top",
+    )
+    ax.text(
+        2.44,
+        2.15,
+        "Impacto táctico, blindaje de Zona 14 y plan de sucesión en Liga MX (Ap24–Ap26 · corte J17)",
+        fontsize=11.0,
+        color=INK_SECONDARY,
+        ha="left",
+        va="top",
+    )
+
+    # Media cancha táctica derecha resaltando Zona 14 (mplsoccer.Pitch)
+    ax_p = fig.add_axes([0.725, 0.43, 0.245, 0.47])
+    p_mini = Pitch(
+        pitch_type="custom",
+        pitch_length=105,
+        pitch_width=68,
+        half=True,
+        pitch_color=PITCH_BG,
+        line_color="#8E9AAB",
+        linewidth=1.1,
+        corner_arcs=True,
+        goal_type="box",
+        pad_left=1.5,
+        pad_right=2.5,
+        pad_bottom=2.0,
+        pad_top=2.0,
+    )
+    p_mini.draw(ax=ax_p)
+    p_mini.polygon(
+        [[(70, 20), (88.5, 20), (88.5, 48), (70, 48)]],
+        ax=ax_p,
+        facecolor=CHIVAS_RED,
+        alpha=0.14,
+        edgecolor=CHIVAS_GOLD,
+        linewidth=1.5,
+        linestyle="--",
+        zorder=4,
+    )
+    ax_p.text(79.25, 34, "ZONA 14", fontsize=7.4, fontweight="bold", color=CHIVAS_RED, ha="center", va="center", zorder=5)
+
+    # Regla divisoria antes de cinta de metricas
+    ax.plot([0.92, 14.52], [1.46, 1.46], color="#CBD5E1", linewidth=1.1)
+
+    # Cinta tipografica inferior con 4 cifras clave separadas por filetes verticales
+    metricas = [
+        ("92 PJ", "Solo Liga MX (Ap24–Ap26)", CHIVAS_NAVY),
+        ("#1 LMX", "Pases/90 · Oso + Govea (106.5)", CHIVAS_RED),
+        ("-16.6%", "Tiros concedidos en Zona 14", CHIVAS_NAVY),
+        ("11 Perfiles", "Shortlist de relevos MX", "#8A6208"),
+    ]
+    xs = [0.95, 4.35, 8.05, 11.45]
+    for idx_m, ((val, desc, col), x0) in enumerate(zip(metricas, xs)):
+        ax.text(x0, 1.08, val, fontfamily=FONT_DISPLAY, fontsize=23, color=col, ha="left", va="center")
+        ax.text(x0, 0.56, desc, fontsize=10.2, fontweight="semibold", color=INK_SECONDARY, ha="left", va="center")
+        if idx_m < len(metricas) - 1:
+            sep_x = xs[idx_m + 1] - 0.34
+            ax.plot([sep_x, sep_x], [0.40, 1.24], color=GRID_LINE, linewidth=1.2)
+
+    out = ASSETS_DIR / "readme_banner.png"
+    fig.savefig(out, dpi=200)
+    plt.close(fig)
+    return out
+
+
+def generar_sello_cierre() -> Path:
+    """Genera docs/assets/readme_footer.png acorde al branding editorial Chivas."""
+    fig = plt.figure(figsize=(15.0, 1.35), dpi=200)
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_axis_off()
+    ax.set_xlim(0, 15.0)
+    ax.set_ylim(0, 1.35)
+
+    ax.add_patch(plt.Rectangle((0, 0), 15.0, 1.35, facecolor=BG_PAPER, edgecolor="#CBD5E1", linewidth=1.2))
+    ax.add_patch(plt.Rectangle((0, 1.29), 15.0, 0.06, facecolor=CHIVAS_NAVY, edgecolor="none"))
+    ax.add_patch(plt.Rectangle((0, 1.27), 15.0, 0.02, facecolor=CHIVAS_GOLD, edgecolor="none"))
+
+    stripe_w = 0.095
+    for i in range(3):
+        col = CHIVAS_RED if i % 2 == 0 else BG_WHITE
+        ax.add_patch(plt.Rectangle((i * stripe_w, 0.0), stripe_w, 1.27, facecolor=col, edgecolor="none"))
+
+    crest_path = ASSETS_DIR / "chivas_7807.png"
+    if crest_path.exists():
+        img = Image.open(crest_path).convert("RGBA")
+        ab = AnnotationBbox(
+            OffsetImage(img, zoom=0.35),
+            (0.84, 0.635),
+            xycoords="data",
+            frameon=False,
+            box_alignment=(0.5, 0.5),
+            zorder=6,
+        )
+        ax.add_artist(ab)
+
+    ax.text(1.42, 0.78, "El Ancla de Milito · CDG Inteligencia Deportiva (Dossier #28)", fontfamily=FONT_DISPLAY, fontsize=13.5, color=CHIVAS_NAVY, ha="left", va="center")
+    ax.text(1.42, 0.43, 'Fernando "Oso" González (#28) · Liga MX Ap24–Ap26 (92 partidos oficiales)', fontsize=10.5, color=INK_SECONDARY, ha="left", va="center")
+
+    ax.text(14.60, 0.78, "Estudio técnico independiente sin afiliación oficial al C.D. Guadalajara", fontsize=10.5, fontweight="bold", color=CHIVAS_RED, ha="right", va="center")
+    ax.text(14.60, 0.43, "Código Python, PowerShell y plantillas propias bajo Licencia MIT · Datos FotMob & ESPN", fontsize=9.8, color=INK_SECONDARY, ha="right", va="center")
+
+    out = ASSETS_DIR / "readme_footer.png"
+    fig.savefig(out, dpi=200)
+    plt.close(fig)
+    return out
+
+
 def main() -> None:
     configurar_estilo_global()
     salidas = [
+        generar_portada_editorial(),
+        generar_sello_cierre(),
         generar_lamina_01_ocupacion(),
         generar_lamina_02_zona14(),
         generar_lamina_03_pypizza(),

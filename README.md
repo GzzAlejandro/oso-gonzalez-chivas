@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/assets/readme_banner.svg" alt="Club Deportivo Guadalajara · Dossier Técnico #28: El Ancla de Milito (Fernando Oso González)" width="100%" />
+  <img src="docs/assets/readme_banner.png" alt="Club Deportivo Guadalajara · Dossier Técnico #28: El Ancla de Milito (Fernando Oso González)" width="100%" />
 
   <p>
     <a href="#resumen-ejecutivo-para-dirección-deportiva">Resumen ejecutivo</a> ·
@@ -133,6 +133,20 @@ flowchart LR
     F --> H["3 Paneles Ejecutivos<br/>docs/screenshots/"]
 ```
 
+### Exploración rápida por carpeta
+
+Cada directorio incluye un `README.md` sencillo con el detalle de sus archivos:
+
+| Carpeta | Qué encuentras dentro |
+| :--- | :--- |
+| [`data/`](data/) y [`data/processed/`](data/processed/) | `20` CSVs auditados (`92` PJ Liga MX, `14,380` toques, `2,348` tiros, `77` MC y `11` relevos). |
+| [`docs/`](docs/) | Manual de marca Rojiblanco, diccionario de `119` medidas DAX y protocolo de scouting. |
+| [`docs/figures/`](docs/figures/) | Las `5` láminas editoriales PNG a `300 DPI` generadas en Python (`mplsoccer`). |
+| [`docs/screenshots/`](docs/screenshots/) | Capturas reales de los `3` paneles terminados en Power BI Desktop. |
+| [`docs/assets/`](docs/assets/) | Portada y sello PNG, escudo de referencia, fondos de cancha `105×68 m` y TopoJSON. |
+| [`powerbi/`](powerbi/) | Proyecto `.pbip` en TMDL (`DataFolderPath` parametrizado) y temas JSON de Chivas. |
+| [`scripts/`](scripts/) | `17` scripts ordenados desde la extracción hasta `14_generate_club_dossier_charts.py`. |
+
 ### Política de publicación en GitHub vs. entorno local
 
 | Tipo de artefacto | En GitHub | Solo local | Justificación |
@@ -154,22 +168,26 @@ flowchart LR
 ├── README.md
 ├── requirements.txt
 ├── data/
+│   ├── README.md
 │   ├── raw/.gitkeep
-│   └── processed/                          # 20 CSVs del Star Schema, EDA y Panel 3
+│   └── processed/                          # README.md + 20 CSVs del Star Schema, EDA y Panel 3
 ├── docs/
+│   ├── README.md
 │   ├── BRAND_GUIDELINES.md                 # Manual de identidad visual Rojiblanca (CDG #28)
 │   ├── SCOUTING_SCRAPER_PROTOCOL.md        # Protocolo de scouting y normalización /90
-│   ├── dax_measures.md                     # Catálogo DAX y referencia del modelo
+│   ├── dax_measures.md                     # Catálogo de 119 medidas DAX y servidor MCP
 │   ├── assets/
+│   │   ├── README.md
 │   │   ├── chivas_7807.png                 # Escudo oficial para dossier independiente
-│   │   ├── readme_banner.svg               # Portada editorial blanco-rojiblanca
-│   │   ├── readme_footer.svg               # Sello editorial de cierre
+│   │   ├── readme_banner.png               # Portada editorial blanco-rojiblanca (PNG)
+│   │   ├── readme_footer.png               # Sello editorial de cierre (PNG)
 │   │   ├── cancha_*.png / .svg             # Fondos de cancha calibrados 105x68 m
 │   │   ├── cancha_synoptic_*.svg           # Grillas Synoptic Panel (15/18/54 zonas)
 │   │   └── cancha_shapemap_*.json          # TopoJSON para Shape Map
-│   ├── figures/                            # 5 láminas PNG a 300 DPI (mplsoccer)
-│   └── screenshots/                        # Capturas aprobadas de los 3 paneles Power BI
+│   ├── figures/                            # README.md + 5 láminas PNG a 300 DPI (mplsoccer)
+│   └── screenshots/                        # README.md + capturas de los 3 paneles Power BI
 ├── powerbi/
+│   ├── README.md
 │   ├── .gitignore
 │   ├── chivas_paleta_pura.json             # Paleta de colores oficiales
 │   ├── chivas_powerbi_theme.json
@@ -178,6 +196,7 @@ flowchart LR
 │   ├── oso_milito_report.Report/           # Páginas y tema (multimedia local ignorada)
 │   └── oso_milito_report.SemanticModel/    # Modelo TMDL, parámetro DataFolderPath y DAX
 └── scripts/
+    ├── README.md
     ├── 01_extract_chivas.py                # Partidos de Chivas (FotMob + respaldo ESPN)
     ├── 02_extract_ligamx.py                # Mediocentros DM/CM por torneo Liga MX
     ├── 03_etl_star_schema.py               # Limpieza, QA, SQLite y Star Schema
@@ -241,5 +260,5 @@ Este dossier es un proyecto personal de portafolio en analítica deportiva sin a
 
 <div align="center">
   <br />
-  <img src="docs/assets/readme_footer.svg" alt="El Ancla de Milito · CDG Inteligencia Deportiva (Dossier #28)" width="100%" />
+  <img src="docs/assets/readme_footer.png" alt="El Ancla de Milito · CDG Inteligencia Deportiva (Dossier #28)" width="100%" />
 </div>
