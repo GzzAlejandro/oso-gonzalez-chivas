@@ -46,6 +46,7 @@ EJES_ORDEN: list[tuple[int, str, str]] = [
 CANDIDATOS_LIGAMX_META: list[dict[str, Any]] = [
     {
         "player_id": "1572849",
+        "club_override": "Monterrey",
         "foto_archivo": "1572849_cesar_garza.jpg",
         "categoria_panel3": "1. Mexicano Sub-23 (Liga MX)",
         "dictamen": "Techo defensivo #1 Sub-21 de México (#2 Índice Ancla LMX · 4.76 Tkl+Int/90)",
@@ -282,7 +283,7 @@ def main() -> None:
                 "player_id": pid,
                 "jugador": s["jugador"],
                 "es_oso": es_oso,
-                "club": s["ultimo_equipo"],
+                "club": meta.get("club_override") or s["ultimo_equipo"],
                 "liga_origen": "Liga MX",
                 "categoria_scouting": meta["categoria_panel3"],
                 "edad": int(float(s["edad"])),

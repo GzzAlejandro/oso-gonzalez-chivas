@@ -73,7 +73,7 @@ En vez de armar una lista genérica, dividí la búsqueda del Panel 3 en tres ru
 | Jugador | Club | Edad | Grupo | Índice Ancla | Tkl+Int/90 | % Pase | Lectura rápida |
 | :--- | :--- | :---: | :--- | :---: | :---: | :---: | :--- |
 | **Fernando "Oso" González** | Chivas | 32 | Base | `66.4` | `3.70` | `87.3%` | Referencia titular (`#14` LMX) |
-| **César Garza** | Pumas | 21 | Sub-23 LMX | `79.6` | `4.76` | `89.0%` | Techo defensivo `#1` Sub-21 (`#2` LMX) |
+| **César Garza** | Monterrey | 21 | Sub-23 LMX | `79.6` | `4.76` | `89.0%` | Techo defensivo `#1` Sub-21 (`#2` LMX) |
 | **Salvador Mariscal** | Santos Laguna | 23 | Sub-23 LMX | `65.0` | `3.97` | `87.5%` | Ancla puro casi calcado en choque (`57.6%` largo) |
 | **Fidel Ambríz** | Monterrey | 23 | Sub-23 LMX | `64.6` | `3.13` | `89.2%` | Clon Sub-23 más probado (`2,535'`, `55.1%` similitud) |
 | **Víctor Ríos** | Atlas | 22 | Sub-23 LMX | `53.8` | `3.75` | `84.2%` | Recuperador físico rodado (`2,030'`) |
@@ -101,7 +101,7 @@ flowchart LR
     D --> F["Modelo Power BI TMDL<br/>+ scripts PS1"]
     F --> G["Panel 1 · Scout Oso<br/>(Terminado)"]
     F --> H["Panel 2 · Doble Pivote<br/>(Terminado)"]
-    F --> I["Panel 3 · Scouting 11<br/>(Datos y DAX listos)"]
+    F --> I["Panel 3 · Scouting 11<br/>(Terminado)"]
 ```
 
 El modelo semántico corre sobre archivos TMDL y [`docs/dax_measures.md`](docs/dax_measures.md) documenta las medidas repartidas en los tres paneles:
@@ -110,7 +110,7 @@ El modelo semántico corre sobre archivos TMDL y [`docs/dax_measures.md`](docs/d
 | :--- | :--- | :--- | :--- |
 | Panel 1 | `01 · Scout Oso González` | Terminado (`11` visuales) | Ficha individual con silueta táctica, comparativa contra la mediana del Top 50 de Liga MX, radar de 8 ejes y desglose de fortalezas y brechas. |
 | Panel 2 | `02 · Impacto Colectivo & Doble Pivote` | Terminado (`13` visuales) | Cruce Pre-Milito vs. Era Milito, rendimiento por pareja, mapa de tiros en Zona 14 sobre cancha propia (`105x68 m`), nube de `14,380` toques y ranking de duplas de los 19 clubes. |
-| Panel 3 | `03 · Benchmarking Liga MX & Relevos` | Datos y DAX listos | Tabla comparativa de 11 relevos, radar H2H de 102 filas e inyector [`sync_panel3_live.ps1`](scripts/sync_panel3_live.ps1). Falta terminar de acomodar los visuales en el lienzo local antes de subir el `.pbip` definitivo. |
+| Panel 3 | `03 · Benchmarking Liga MX & Relevos` | Terminado | Ficha H2H dinámica con medallón/retratos HD, 4 KPIs comparativos, radar de 8 ejes, barras divergentes, cuadrante de sucesión y shortlist de 11 relevos con [`sync_panel3_live.ps1`](scripts/sync_panel3_live.ps1). |
 
 <img src="docs/assets/divider_chivas.svg" alt="" width="100%" />
 
@@ -124,7 +124,7 @@ Como este repositorio es público, separé en el [`.gitignore`](.gitignore) lo q
 | Tablas limpias (`data/processed/*.csv`) | Sí | Sí | `19` archivos CSV listos para auditar o reutilizar sin volver a scrapear. |
 | Identidad visual del club, canchas SVG/PNG, TopoJSON y 3 figuras | Sí | Sí | Banner, separadores, pie editorial, escudo `chivas_7807.png` para el dossier independiente y gráficos geométricos propios en paleta Chivas. |
 | Retratos de jugadores y multimedia de Power BI | **No** | **Sí** | Excluidos para no publicar fotos personales ni duplicados: `docs/assets/candidatos/`, `oso_430764.png` y cualquier `.png`/`.jpg`/`.jpeg` en `RegisteredResources/`. |
-| Proyecto `.pbip` abierto y `dim_oso_scout_card.csv` con Base64 | **Pendiente** | **Sí** | Se mantienen fuera temporalmente hasta terminar el Panel 3, limpiar rutas locales en los `.tmdl` y retirar las cadenas Base64 embebidas. |
+| Proyecto `.pbip` y `dim_oso_scout_card.csv` con Base64 | **Pendiente** | **Sí** | Se mantienen en local mientras se parametrizan las rutas de los `.tmdl` y se retiran las cadenas Base64 embebidas antes de publicarlos. |
 | Datos crudos y base SQLite | **No** | **Sí** | `data/raw/*`, `data/*.db*`, `powerbi/csv_para_powerbi/` y `localSettings.json` quedan ignorados para mantener ligero el repo. |
 
 <img src="docs/assets/divider_chivas.svg" alt="" width="100%" />
