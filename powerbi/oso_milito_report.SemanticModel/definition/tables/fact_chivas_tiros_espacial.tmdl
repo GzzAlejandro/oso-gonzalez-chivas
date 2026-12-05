@@ -1,0 +1,217 @@
+table fact_chivas_tiros_espacial
+	lineageTag: 5f06cbd8-fa1e-47b8-8a25-d006defcca61
+
+	column shot_id
+		dataType: int64
+		lineageTag: 323df707-16dc-4bfc-b8b4-56cd4db1c768
+		summarizeBy: sum
+		sourceColumn: shot_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column match_id
+		dataType: int64
+		lineageTag: d2138347-0b88-4c74-980a-c22bae589891
+		summarizeBy: none
+		sourceColumn: match_id
+
+	column fecha
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 26301232-0e44-42e5-930a-adf6290072b7
+		summarizeBy: none
+		sourceColumn: fecha
+
+		variation Variation
+			isDefault
+			relationship: fe5d054a-b10d-4a3b-abdf-9c06ae7b4485
+			defaultHierarchy: LocalDateTable_31bae0ae-49c2-48c7-869e-c231f33d9c5f.'Jerarquía de fechas'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column torneo_id
+		dataType: string
+		lineageTag: 95ee4184-2107-4675-8a82-220eed3c8abb
+		summarizeBy: none
+		sourceColumn: torneo_id
+
+	column era_dt
+		dataType: string
+		lineageTag: a3bf7e66-e355-40f9-a322-2a286150197f
+		summarizeBy: none
+		sourceColumn: era_dt
+
+	column tipo_tiro
+		dataType: string
+		lineageTag: 4cdf6d3b-8eef-4396-bb31-1ca1ef62f275
+		summarizeBy: none
+		sourceColumn: tipo_tiro
+
+	column player_id
+		dataType: int64
+		lineageTag: 9adf8410-9aa1-454b-a89c-75b87018e2d0
+		summarizeBy: sum
+		sourceColumn: player_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column jugador
+		dataType: string
+		lineageTag: ce7a05ec-c1b8-4720-9ccd-8332a177050a
+		summarizeBy: none
+		sourceColumn: jugador
+
+	column equipo_tiro
+		dataType: string
+		lineageTag: 7ea6a39a-85b5-4c5b-82e0-f4f7c5abcc2b
+		summarizeBy: none
+		sourceColumn: equipo_tiro
+
+	column minuto
+		dataType: int64
+		lineageTag: b21081e1-1041-45e7-9985-9c1f8c6715a7
+		summarizeBy: sum
+		sourceColumn: minuto
+
+		annotation SummarizationSetBy = Automatic
+
+	column situacion
+		dataType: string
+		lineageTag: f75f588e-f953-4434-bc10-3f64e82732fb
+		summarizeBy: none
+		sourceColumn: situacion
+
+	column resultado_tiro
+		dataType: string
+		lineageTag: 15181a4d-ebd3-4cb2-8f0a-5e19f8f80018
+		summarizeBy: none
+		sourceColumn: resultado_tiro
+
+	column x
+		dataType: double
+		lineageTag: 2d9fbadb-ff6e-4113-b046-52f04d385121
+		summarizeBy: sum
+		sourceColumn: x
+
+		annotation SummarizationSetBy = Automatic
+
+	column y
+		dataType: double
+		lineageTag: 712add8e-f5c9-4f3e-908b-0c80ef1d7c1d
+		summarizeBy: sum
+		sourceColumn: y
+
+		annotation SummarizationSetBy = Automatic
+
+	column blocked_x
+		dataType: double
+		lineageTag: 519408ea-2195-4642-a24e-07468a3f4cb9
+		summarizeBy: sum
+		sourceColumn: blocked_x
+
+		annotation SummarizationSetBy = Automatic
+
+	column blocked_y
+		dataType: double
+		lineageTag: 24267c84-d7f8-4861-94b2-c69d8ed55095
+		summarizeBy: sum
+		sourceColumn: blocked_y
+
+		annotation SummarizationSetBy = Automatic
+
+	column xg
+		dataType: double
+		lineageTag: 80bb6b7e-6d72-405d-8954-816be65c4cac
+		summarizeBy: sum
+		sourceColumn: xg
+
+		annotation SummarizationSetBy = Automatic
+
+	column xgot
+		dataType: double
+		lineageTag: 904a467b-217d-49d7-9f57-a09c0531f868
+		summarizeBy: sum
+		sourceColumn: xgot
+
+		annotation SummarizationSetBy = Automatic
+
+	column es_bloqueado
+		dataType: int64
+		lineageTag: afeaaaf5-baf5-4510-9751-27c133f8c1e0
+		summarizeBy: sum
+		sourceColumn: es_bloqueado
+
+		annotation SummarizationSetBy = Automatic
+
+	column es_a_puerta
+		dataType: int64
+		lineageTag: 11c76096-5254-4fc9-8a27-cd83f2566891
+		summarizeBy: sum
+		sourceColumn: es_a_puerta
+
+		annotation SummarizationSetBy = Automatic
+
+	column es_gol
+		dataType: int64
+		lineageTag: 52d4a0cb-8761-4684-af60-b9598fc06b4d
+		summarizeBy: sum
+		sourceColumn: es_gol
+
+		annotation SummarizationSetBy = Automatic
+
+	column dentro_area
+		dataType: int64
+		lineageTag: dba7690b-f486-4c00-b5f4-114c3afaa51a
+		summarizeBy: sum
+		sourceColumn: dentro_area
+
+		annotation SummarizationSetBy = Automatic
+
+	column es_zona_14
+		dataType: int64
+		lineageTag: aa087d95-61b6-4710-ad89-8688e597811d
+		summarizeBy: sum
+		sourceColumn: es_zona_14
+
+		annotation SummarizationSetBy = Automatic
+
+	column oso_en_cancha_flag
+		dataType: int64
+		lineageTag: 8a860196-0d47-496b-bc63-b4e83e058464
+		summarizeBy: sum
+		sourceColumn: oso_en_cancha_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column oso_estatus_partido
+		dataType: string
+		lineageTag: 141366a5-c88c-4b81-9eb4-83a27982802d
+		summarizeBy: none
+		sourceColumn: oso_estatus_partido
+
+	column pareja_mediocampo
+		dataType: string
+		lineageTag: e86cd606-2584-4184-a4d1-828ce1ae6fcf
+		summarizeBy: none
+		sourceColumn: pareja_mediocampo
+
+	column estado_oso_tiro = IF(fact_chivas_tiros_espacial[oso_en_cancha_flag] = 1, "Con Oso ON", "Sin Oso OFF")
+		dataType: string
+		lineageTag: cc52099b-77db-45f6-90b8-79b74d2bc761
+		summarizeBy: none
+
+	column zona_tiro_etiqueta = IF(fact_chivas_tiros_espacial[es_zona_14] = 1, "Zona 14 (Frontal)", IF(fact_chivas_tiros_espacial[dentro_area] = 1, "Dentro del Área", "Exterior / Otras"))
+		dataType: string
+		lineageTag: a83bdc67-7146-480b-86d4-b1a0551cce63
+		summarizeBy: none
+
+	partition Partition_fact_chivas_tiros_espacial = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(Text.TrimEnd(DataFolderPath, "\") & "\" & "fact_chivas_tiros_espacial.csv"), [Delimiter=",", Columns=26, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"shot_id", Int64.Type}, {"match_id", Int64.Type}, {"fecha", type date}, {"torneo_id", type text}, {"era_dt", type text}, {"tipo_tiro", type text}, {"player_id", Int64.Type}, {"jugador", type text}, {"equipo_tiro", type text}, {"minuto", Int64.Type}, {"situacion", type text}, {"resultado_tiro", type text}, {"x", type number}, {"y", type number}, {"blocked_x", type number}, {"blocked_y", type number}, {"xg", type number}, {"xgot", type number}, {"es_bloqueado", Int64.Type}, {"es_a_puerta", Int64.Type}, {"es_gol", Int64.Type}, {"dentro_area", Int64.Type}, {"es_zona_14", Int64.Type}, {"oso_en_cancha_flag", Int64.Type}, {"oso_estatus_partido", type text}, {"pareja_mediocampo", type text}})
+				in
+				    Tipos
+

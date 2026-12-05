@@ -1,0 +1,187 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "42ebdfcb5e7cbbff9d4c",
+  "position": {
+    "x": 272,
+    "y": 160,
+    "z": 6000,
+    "height": 80,
+    "width": 992,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas_DAX"
+                    }
+                  },
+                  "Property": "P3 KPI · % Similitud con Oso"
+                }
+              },
+              "queryRef": "_Medidas_DAX.P3 KPI · % Similitud con Oso",
+              "nativeQueryRef": "Similitud con Oso",
+              "displayName": "Similitud con Oso"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas_DAX"
+                    }
+                  },
+                  "Property": "P3 KPI · Delta % Pase Largo (vs Oso)"
+                }
+              },
+              "queryRef": "_Medidas_DAX.P3 KPI · Delta % Pase Largo (vs Oso)",
+              "nativeQueryRef": "Delta % Pase Largo (vs Oso)",
+              "displayName": "Delta % Pase Largo (vs Oso)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas_DAX"
+                    }
+                  },
+                  "Property": "P3 KPI · Delta Índice Ancla (vs Oso)"
+                }
+              },
+              "queryRef": "_Medidas_DAX.P3 KPI · Delta Índice Ancla (vs Oso)",
+              "nativeQueryRef": "Delta Índice Ancla (vs Oso)",
+              "displayName": "Delta Índice Ancla (vs Oso)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas_DAX"
+                    }
+                  },
+                  "Property": "P3 KPI · Edad y Proyección"
+                }
+              },
+              "queryRef": "_Medidas_DAX.P3 KPI · Edad y Proyección",
+              "nativeQueryRef": "Edad y Proyección",
+              "displayName": "Edad y Proyección"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "layout": [
+        {
+          "properties": {
+            "style": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Cards'"
+                }
+              }
+            },
+            "orientation": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "showFixedSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "autoGrid": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "columnCount": {
+              "expr": {
+                "Literal": {
+                  "Value": "4L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "referenceLabelLayout": [
+        {
+          "properties": {
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'below'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "trendVisualLibrary": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "value": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "26D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    }
+  }
+}

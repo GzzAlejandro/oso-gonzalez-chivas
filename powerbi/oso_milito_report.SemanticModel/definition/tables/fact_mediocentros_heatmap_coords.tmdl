@@ -1,0 +1,151 @@
+table fact_mediocentros_heatmap_coords
+	lineageTag: edd4d90c-c6fe-49ba-8b45-9b89bbdaee21
+
+	column coord_id
+		dataType: string
+		lineageTag: e6c3f6c7-511b-4adb-9258-a7d23dc0065d
+		summarizeBy: none
+		sourceColumn: coord_id
+
+	column match_id
+		dataType: int64
+		lineageTag: 250f2162-6eae-4c42-80e9-4f4749620b66
+		summarizeBy: none
+		sourceColumn: match_id
+
+	column player_id
+		dataType: int64
+		lineageTag: f2a24c0b-2765-41f4-80ae-a42a938104e5
+		summarizeBy: sum
+		sourceColumn: player_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column opta_id
+		dataType: int64
+		lineageTag: 2aa3a355-3533-4408-9cd7-962fdc460a42
+		summarizeBy: sum
+		sourceColumn: opta_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column jugador
+		dataType: string
+		lineageTag: 07f3fb6d-2b36-499c-be2e-fddb383d211d
+		summarizeBy: none
+		sourceColumn: jugador
+
+	column rol_mediocampo
+		dataType: string
+		lineageTag: d8ab8909-fc28-4bf5-9832-c597f56f6b68
+		summarizeBy: none
+		sourceColumn: rol_mediocampo
+
+	column fecha
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 3245b3bc-49c5-4fe7-a2da-ff5559f05034
+		summarizeBy: none
+		sourceColumn: fecha
+
+		variation Variation
+			isDefault
+			relationship: 2cde2ca7-0d0c-45cb-a13c-15fd4b38933c
+			defaultHierarchy: LocalDateTable_2cbdda99-7331-4ecb-9755-9526f6e5d552.'Jerarquía de fechas'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column torneo_id
+		dataType: string
+		lineageTag: 08fcd4a3-b741-4fb5-8a29-8c873bb780aa
+		summarizeBy: none
+		sourceColumn: torneo_id
+
+	column era_dt
+		dataType: string
+		lineageTag: 8c8c2fb9-970d-4b80-ac2f-300e3c84317f
+		summarizeBy: none
+		sourceColumn: era_dt
+
+	column oso_estatus_partido
+		dataType: string
+		lineageTag: 64b90ae9-ac1b-4dbc-ac4f-0fa3f532b1c6
+		summarizeBy: none
+		sourceColumn: oso_estatus_partido
+
+	column pareja_mediocampo
+		dataType: string
+		lineageTag: 3381c090-d701-4d70-9704-85e85abec7b3
+		summarizeBy: none
+		sourceColumn: pareja_mediocampo
+
+	column x
+		dataType: double
+		lineageTag: 6da2d7f2-46cf-4324-b65b-4d349c39cb5a
+		summarizeBy: sum
+		sourceColumn: x
+
+		annotation SummarizationSetBy = Automatic
+
+	column y
+		dataType: double
+		lineageTag: 14a0cea9-b78b-4e6f-9f5f-520b0c513b0d
+		summarizeBy: sum
+		sourceColumn: y
+
+		annotation SummarizationSetBy = Automatic
+
+	column tercio_campo
+		dataType: string
+		lineageTag: 922102ae-bc7b-4efd-bf38-13e93835ae3f
+		summarizeBy: none
+		sourceColumn: tercio_campo
+
+	column carril_campo
+		dataType: string
+		lineageTag: 6de631d6-da3b-44c9-9459-f883ee3fa163
+		summarizeBy: none
+		sourceColumn: carril_campo
+
+	column zona_tactica_18
+		dataType: string
+		lineageTag: e496fff1-a02c-416c-b3e2-ce23e7094661
+		summarizeBy: none
+		sourceColumn: zona_tactica_18
+
+	column es_zona_ancla
+		dataType: int64
+		lineageTag: 7fc09e87-ac93-49c0-9e5b-9ff8cf2b2663
+		summarizeBy: sum
+		sourceColumn: es_zona_ancla
+
+		annotation SummarizationSetBy = Automatic
+
+	column es_zona_14_ofensiva
+		dataType: int64
+		lineageTag: f81bbdf5-150d-408a-acba-ed87df88dac8
+		summarizeBy: sum
+		sourceColumn: es_zona_14_ofensiva
+
+		annotation SummarizationSetBy = Automatic
+
+	column zona_termica_54 = "H" & MIN(9, MAX(1, INT(fact_mediocentros_heatmap_coords[x] / 11.6667) + 1)) & "_" & MIN(6, MAX(1, INT(fact_mediocentros_heatmap_coords[y] / 11.3334) + 1))
+		dataType: string
+		lineageTag: adfc5ca3-1491-41e0-9b7d-60d4357200e5
+		summarizeBy: none
+
+	column zona_synoptic_15 = "S" & MIN(5, MAX(1, INT(fact_mediocentros_heatmap_coords[x] / 21.0) + 1)) & "_" & IF(fact_mediocentros_heatmap_coords[y] < 22.67, 1, IF(fact_mediocentros_heatmap_coords[y] <= 45.33, 2, 3))
+		dataType: string
+		lineageTag: ceaa974d-f205-4bb9-88b8-540ba71120c5
+		summarizeBy: none
+
+	partition Partition_fact_mediocentros_heatmap_coords = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(Text.TrimEnd(DataFolderPath, "\") & "\" & "fact_mediocentros_heatmap_coords.csv"), [Delimiter=",", Columns=18, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"coord_id", type text}, {"match_id", Int64.Type}, {"player_id", Int64.Type}, {"opta_id", Int64.Type}, {"jugador", type text}, {"rol_mediocampo", type text}, {"fecha", type date}, {"torneo_id", type text}, {"era_dt", type text}, {"oso_estatus_partido", type text}, {"pareja_mediocampo", type text}, {"x", type number}, {"y", type number}, {"tercio_campo", type text}, {"carril_campo", type text}, {"zona_tactica_18", type text}, {"es_zona_ancla", Int64.Type}, {"es_zona_14_ofensiva", Int64.Type}})
+				in
+				    Tipos
+

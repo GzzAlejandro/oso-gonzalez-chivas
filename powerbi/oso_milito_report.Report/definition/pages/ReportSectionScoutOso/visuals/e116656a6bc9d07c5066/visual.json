@@ -1,0 +1,392 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "e116656a6bc9d07c5066",
+  "position": {
+    "x": 272,
+    "y": 352,
+    "z": 8000,
+    "height": 352,
+    "width": 416,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "synopticPanelByOKVIZC365478550CD4DC0A2ED985DC3E23EED",
+    "query": {
+      "queryState": {
+        "category_role": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_mediocentros_heatmap_coords"
+                    }
+                  },
+                  "Property": "zona_synoptic_15"
+                }
+              },
+              "queryRef": "fact_mediocentros_heatmap_coords.zona_synoptic_15",
+              "nativeQueryRef": "zona_synoptic_15",
+              "active": true
+            }
+          ]
+        },
+        "value_role": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas_DAX"
+                    }
+                  },
+                  "Property": "Oso % Toques en Zona (Matriz)"
+                }
+              },
+              "queryRef": "_Medidas_DAX.Oso % Toques en Zona (Matriz)",
+              "nativeQueryRef": "Oso % Toques en Zona (Matriz)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Medidas_DAX"
+                  }
+                },
+                "Property": "Oso % Toques en Zona (Matriz)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "appearance": [
+        {
+          "properties": {
+            "placeholder": {
+              "expr": {
+                "Literal": {
+                  "Value": "'image'"
+                }
+              }
+            },
+            "placeholderImage": {
+              "expr": {
+                "Literal": {
+                  "Value": "'none'"
+                }
+              }
+            },
+            "showPlaceholder": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "lic": [
+        {
+          "properties": {
+            "dialog": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "internal": [
+        {
+          "properties": {
+            "maps": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"maps\":{\"em9uYV9zeW5vcHRpY18xNQ==\":[{\"id\":\"c31d5707-4fb2-a901-3dac-2b358ea3f716\",\"name\":\"cancha_synoptic_15_zonas_free\",\"location\":0,\"source\":\"cancha_synoptic_15_zonas_free.svg\",\"protection\":0,\"created\":\"2026-11-27T19:39:27.692Z\",\"updated\":\"2026-11-27T19:39:27.692Z\",\"size\":4068.5,\"jsvg\":{\"id\":\"c31d5707-4fb2-a901-3dac-2b358ea3f716\",\"name\":\"cancha_synoptic_15_zonas_free\",\"source\":\"cancha_synoptic_15_zonas_free.svg\",\"dataMapping\":{\"areas\":{\"svg1\":{\"id\":\"svg1\"},\"g1\":{\"id\":\"g1\"},\"S1_1\":{\"id\":\"S1_1\"},\"S1_2\":{\"id\":\"S1_2\"},\"S1_3\":{\"id\":\"S1_3\"},\"S2_1\":{\"id\":\"S2_1\"},\"S2_2\":{\"id\":\"S2_2\"},\"S2_3\":{\"id\":\"S2_3\"},\"S3_1\":{\"id\":\"S3_1\"},\"S3_2\":{\"id\":\"S3_2\"},\"S3_3\":{\"id\":\"S3_3\"},\"S4_1\":{\"id\":\"S4_1\"},\"S4_2\":{\"id\":\"S4_2\"},\"S4_3\":{\"id\":\"S4_3\"},\"S5_1\":{\"id\":\"S5_1\"},\"S5_2\":{\"id\":\"S5_2\"},\"S5_3\":{\"id\":\"S5_3\"},\"g2\":{\"id\":\"g2\",\"type\":\"decoration\",\"strong\":2},\"g3\":{\"id\":\"g3\"},\"rect1\":{\"id\":\"rect1\"},\"line1\":{\"id\":\"line1\"},\"circle1\":{\"id\":\"circle1\"},\"rect2\":{\"id\":\"rect2\"},\"rect3\":{\"id\":\"rect3\"},\"rect4\":{\"id\":\"rect4\"},\"rect5\":{\"id\":\"rect5\"},\"path1\":{\"id\":\"path1\"},\"path2\":{\"id\":\"path2\"},\"path3\":{\"id\":\"path3\"},\"path4\":{\"id\":\"path4\"},\"path5\":{\"id\":\"path5\"},\"path6\":{\"id\":\"path6\"},\"circle2\":{\"id\":\"circle2\"},\"circle3\":{\"id\":\"circle3\"},\"circle4\":{\"id\":\"circle4\"},\"text1\":{\"id\":\"text1\"}}},\"meta\":{\"created\":\"2026-11-27T19:39:27.692Z\",\"updated\":\"2026-11-27T19:39:27.692Z\",\"size\":4068.5},\"svg\":\"<svg xmlns=\\\"http://www.w3.org/2000/svg\\\" viewBox=\\\"0 0 105 68\\\" width=\\\"1050\\\" height=\\\"680\\\" id=\\\"svg1\\\" data-okviz-auto-id=\\\"true\\\">\\n  <g id=\\\"g1\\\" data-okviz-auto-id=\\\"true\\\">\\n    <rect id=\\\"S1_1\\\" x=\\\"0.000\\\" y=\\\"0.00\\\" width=\\\"21.000\\\" height=\\\"22.67\\\" fill=\\\"#F8FAFC\\\" stroke=\\\"#CBD5E1\\\" stroke-width=\\\"0.14\\\"/>\\n    <rect id=\\\"S1_2\\\" x=\\\"0.000\\\" y=\\\"22.67\\\" width=\\\"21.000\\\" height=\\\"22.66\\\" fill=\\\"#F8FAFC\\\" stroke=\\\"#CBD5E1\\\" stroke-width=\\\"0.14\\\"/>\\n    <rect id=\\\"S1_3\\\" x=\\\"0.000\\\" y=\\\"45.33\\\" width=\\\"21.000\\\" height=\\\"22.67\\\" fill=\\\"#F8FAFC\\\" stroke=\\\"#CBD5E1\\\" stroke-width=\\\"0.14\\\"/>\\n    <rect id=\\\"S2_1\\\" x=\\\"21.000\\\" y=\\\"0.00\\\" width=\\\"21.000\\\" height=\\\"22.67\\\" fill=\\\"#F8FAFC\\\" stroke=\\\"#CBD5E1\\\" stroke-width=\\\"0.14\\\"/>\\n    <rect id=\\\"S2_2\\\" x=\\\"21.000\\\" y=\\\"22.67\\\" width=\\\"21.000\\\" height=\\\"22.66\\\" fill=\\\"#F8FAFC\\\" stroke=\\\"#CBD5E1\\\" stroke-width=\\\"0.14\\\"/>\\n    <rect id=\\\"S2_3\\\" x=\\\"21.000\\\" y=\\\"45.33\\\" width=\\\"21.000\\\" height=\\\"22.67\\\" fill=\\\"#F8FAFC\\\" stroke=\\\"#CBD5E1\\\" stroke-width=\\\"0.14\\\"/>\\n    <rect id=\\\"S3_1\\\" x=\\\"42.000\\\" y=\\\"0.00\\\" width=\\\"21.000\\\" height=\\\"22.67\\\" fill=\\\"#F8FAFC\\\" stroke=\\\"#CBD5E1\\\" stroke-width=\\\"0.14\\\"/>\\n    <rect id=\\\"S3_2\\\" x=\\\"42.000\\\" y=\\\"22.67\\\" width=\\\"21.000\\\" height=\\\"22.66\\\" fill=\\\"#F8FAFC\\\" stroke=\\\"#CBD5E1\\\" stroke-width=\\\"0.14\\\"/>\\n    <rect id=\\\"S3_3\\\" x=\\\"42.000\\\" y=\\\"45.33\\\" width=\\\"21.000\\\" height=\\\"22.67\\\" fill=\\\"#F8FAFC\\\" stroke=\\\"#CBD5E1\\\" stroke-width=\\\"0.14\\\"/>\\n    <rect id=\\\"S4_1\\\" x=\\\"63.000\\\" y=\\\"0.00\\\" width=\\\"21.000\\\" height=\\\"22.67\\\" fill=\\\"#F8FAFC\\\" stroke=\\\"#CBD5E1\\\" stroke-width=\\\"0.14\\\"/>\\n    <rect id=\\\"S4_2\\\" x=\\\"63.000\\\" y=\\\"22.67\\\" width=\\\"21.000\\\" height=\\\"22.66\\\" fill=\\\"#F8FAFC\\\" stroke=\\\"#CBD5E1\\\" stroke-width=\\\"0.14\\\"/>\\n    <rect id=\\\"S4_3\\\" x=\\\"63.000\\\" y=\\\"45.33\\\" width=\\\"21.000\\\" height=\\\"22.67\\\" fill=\\\"#F8FAFC\\\" stroke=\\\"#CBD5E1\\\" stroke-width=\\\"0.14\\\"/>\\n    <rect id=\\\"S5_1\\\" x=\\\"84.000\\\" y=\\\"0.00\\\" width=\\\"21.000\\\" height=\\\"22.67\\\" fill=\\\"#F8FAFC\\\" stroke=\\\"#CBD5E1\\\" stroke-width=\\\"0.14\\\"/>\\n    <rect id=\\\"S5_2\\\" x=\\\"84.000\\\" y=\\\"22.67\\\" width=\\\"21.000\\\" height=\\\"22.66\\\" fill=\\\"#F8FAFC\\\" stroke=\\\"#CBD5E1\\\" stroke-width=\\\"0.14\\\"/>\\n    <rect id=\\\"S5_3\\\" x=\\\"84.000\\\" y=\\\"45.33\\\" width=\\\"21.000\\\" height=\\\"22.67\\\" fill=\\\"#F8FAFC\\\" stroke=\\\"#CBD5E1\\\" stroke-width=\\\"0.14\\\"/>\\n  </g>\\n  <g data-okviz-area-type=\\\"decoration\\\" data-okviz-unbound=\\\"true\\\" id=\\\"g2\\\" data-okviz-auto-id=\\\"true\\\">\\n    <g fill=\\\"none\\\" stroke=\\\"#00205B\\\" stroke-width=\\\"0.28\\\" stroke-opacity=\\\"0.88\\\" id=\\\"g3\\\" data-okviz-auto-id=\\\"true\\\">\\n      <rect x=\\\"0.14\\\" y=\\\"0.14\\\" width=\\\"104.72\\\" height=\\\"67.72\\\" id=\\\"rect1\\\" data-okviz-auto-id=\\\"true\\\"/>\\n      <line x1=\\\"52.5\\\" y1=\\\"0.14\\\" x2=\\\"52.5\\\" y2=\\\"67.86\\\" id=\\\"line1\\\" data-okviz-auto-id=\\\"true\\\"/>\\n      <circle cx=\\\"52.5\\\" cy=\\\"34\\\" r=\\\"9.15\\\" id=\\\"circle1\\\" data-okviz-auto-id=\\\"true\\\"/>\\n      <rect x=\\\"0.14\\\" y=\\\"13.84\\\" width=\\\"16.36\\\" height=\\\"40.32\\\" id=\\\"rect2\\\" data-okviz-auto-id=\\\"true\\\"/>\\n      <rect x=\\\"0.14\\\" y=\\\"24.84\\\" width=\\\"5.36\\\" height=\\\"18.32\\\" id=\\\"rect3\\\" data-okviz-auto-id=\\\"true\\\"/>\\n      <rect x=\\\"88.5\\\" y=\\\"13.84\\\" width=\\\"16.36\\\" height=\\\"40.32\\\" id=\\\"rect4\\\" data-okviz-auto-id=\\\"true\\\"/>\\n      <rect x=\\\"99.5\\\" y=\\\"24.84\\\" width=\\\"5.36\\\" height=\\\"18.32\\\" id=\\\"rect5\\\" data-okviz-auto-id=\\\"true\\\"/>\\n      <path d=\\\"M 16.50 26.69 A 9.15 9.15 0 0 1 16.50 41.31\\\" id=\\\"path1\\\" data-okviz-auto-id=\\\"true\\\"/>\\n      <path d=\\\"M 88.50 26.69 A 9.15 9.15 0 0 0 88.50 41.31\\\" id=\\\"path2\\\" data-okviz-auto-id=\\\"true\\\"/>\\n      <path d=\\\"M 1.14 0.14 A 1 1 0 0 1 0.14 1.14\\\" id=\\\"path3\\\" data-okviz-auto-id=\\\"true\\\"/>\\n      <path d=\\\"M 104.86 1.14 A 1 1 0 0 1 103.86 0.14\\\" id=\\\"path4\\\" data-okviz-auto-id=\\\"true\\\"/>\\n      <path d=\\\"M 103.86 67.86 A 1 1 0 0 1 104.86 66.86\\\" id=\\\"path5\\\" data-okviz-auto-id=\\\"true\\\"/>\\n      <path d=\\\"M 0.14 66.86 A 1 1 0 0 1 1.14 67.86\\\" id=\\\"path6\\\" data-okviz-auto-id=\\\"true\\\"/>\\n    </g>\\n    <circle cx=\\\"52.5\\\" cy=\\\"34\\\" r=\\\"0.42\\\" fill=\\\"#00205B\\\" fill-opacity=\\\"0.88\\\" id=\\\"circle2\\\" data-okviz-auto-id=\\\"true\\\"/>\\n    <circle cx=\\\"11\\\" cy=\\\"34\\\" r=\\\"0.38\\\" fill=\\\"#00205B\\\" fill-opacity=\\\"0.88\\\" id=\\\"circle3\\\" data-okviz-auto-id=\\\"true\\\"/>\\n    <circle cx=\\\"94\\\" cy=\\\"34\\\" r=\\\"0.38\\\" fill=\\\"#00205B\\\" fill-opacity=\\\"0.88\\\" id=\\\"circle4\\\" data-okviz-auto-id=\\\"true\\\"/>\\n    <text x=\\\"81\\\" y=\\\"64.6\\\" fill=\\\"#00205B\\\" fill-opacity=\\\"0.82\\\" font-family=\\\"Segoe UI, Arial, sans-serif\\\" font-size=\\\"1.75\\\" font-weight=\\\"bold\\\" text-anchor=\\\"middle\\\" id=\\\"text1\\\" data-okviz-auto-id=\\\"true\\\">ATAQUE CHIVAS ➔</text>\\n  </g>\\n</svg>\",\"rects\":{\"svg1\":{\"x\":0,\"y\":0,\"width\":105,\"height\":68},\"g1\":{\"x\":0,\"y\":0,\"width\":105,\"height\":68},\"S1_1\":{\"x\":0,\"y\":0,\"width\":21,\"height\":22.67},\"S1_2\":{\"x\":0,\"y\":22.67,\"width\":21,\"height\":22.66},\"S1_3\":{\"x\":0,\"y\":45.33,\"width\":21,\"height\":22.67},\"S2_1\":{\"x\":21,\"y\":0,\"width\":21,\"height\":22.67},\"S2_2\":{\"x\":21,\"y\":22.67,\"width\":21,\"height\":22.66},\"S2_3\":{\"x\":21,\"y\":45.33,\"width\":21,\"height\":22.67},\"S3_1\":{\"x\":42,\"y\":0,\"width\":21,\"height\":22.67},\"S3_2\":{\"x\":42,\"y\":22.67,\"width\":21,\"height\":22.66},\"S3_3\":{\"x\":42,\"y\":45.33,\"width\":21,\"height\":22.67},\"S4_1\":{\"x\":63,\"y\":0,\"width\":21,\"height\":22.67},\"S4_2\":{\"x\":63,\"y\":22.67,\"width\":21,\"height\":22.66},\"S4_3\":{\"x\":63,\"y\":45.33,\"width\":21,\"height\":22.67},\"S5_1\":{\"x\":84,\"y\":0,\"width\":21,\"height\":22.67},\"S5_2\":{\"x\":84,\"y\":22.67,\"width\":21,\"height\":22.66},\"S5_3\":{\"x\":84,\"y\":45.33,\"width\":21,\"height\":22.67},\"g2\":{\"x\":0.14,\"y\":0.14,\"width\":104.72,\"height\":67.72},\"g3\":{\"x\":0.14,\"y\":0.14,\"width\":104.72,\"height\":67.72},\"rect1\":{\"x\":0.14,\"y\":0.14,\"width\":104.72,\"height\":67.72},\"line1\":{\"x\":52.5,\"y\":0.14,\"width\":0,\"height\":67.72},\"circle1\":{\"x\":43.35,\"y\":24.85,\"width\":18.3,\"height\":18.3},\"rect2\":{\"x\":0.14,\"y\":13.84,\"width\":16.36,\"height\":40.32},\"rect3\":{\"x\":0.14,\"y\":24.84,\"width\":5.36,\"height\":18.32},\"rect4\":{\"x\":88.5,\"y\":13.84,\"width\":16.36,\"height\":40.32},\"rect5\":{\"x\":99.5,\"y\":24.84,\"width\":5.36,\"height\":18.32},\"path1\":{\"x\":16.5,\"y\":26.69,\"width\":3.65,\"height\":14.62},\"path2\":{\"x\":84.85,\"y\":26.69,\"width\":3.65,\"height\":14.62},\"path3\":{\"x\":0.14,\"y\":0.14,\"width\":1,\"height\":1},\"path4\":{\"x\":103.86,\"y\":0.14,\"width\":1,\"height\":1},\"path5\":{\"x\":103.86,\"y\":66.86,\"width\":1,\"height\":1},\"path6\":{\"x\":0.14,\"y\":66.86,\"width\":1,\"height\":1},\"circle2\":{\"x\":52.08,\"y\":33.58,\"width\":0.84,\"height\":0.84},\"circle3\":{\"x\":10.62,\"y\":33.62,\"width\":0.76,\"height\":0.76},\"circle4\":{\"x\":93.62,\"y\":33.62,\"width\":0.76,\"height\":0.76},\"text1\":{\"x\":73.05,\"y\":62.73,\"width\":15.82,\"height\":2.33}}}}]},\"mapsOrder\":{\"em9uYV9zeW5vcHRpY18xNQ==\":[\"c31d5707-4fb2-a901-3dac-2b358ea3f716\"]},\"selectedMaps\":{\"em9uYV9zeW5vcHRpY18xNQ==\":\"c31d5707-4fb2-a901-3dac-2b358ea3f716\"}}'"
+                }
+              }
+            },
+            "update": {
+              "expr": {
+                "Literal": {
+                  "Value": "'1795808378311'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "matchedFill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "FillRule": {
+                      "Input": {
+                        "Aggregation": {
+                          "Expression": {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Entity": "fact_mediocentros_heatmap_coords"
+                                }
+                              },
+                              "Property": "zona_synoptic_15"
+                            }
+                          },
+                          "Function": 5
+                        }
+                      },
+                      "FillRule": {
+                        "linearGradient3": {
+                          "min": {
+                            "color": {
+                              "Literal": {
+                                "Value": "'minColor'"
+                              }
+                            }
+                          },
+                          "mid": {
+                            "color": {
+                              "Literal": {
+                                "Value": "'#FACC15'"
+                              }
+                            }
+                          },
+                          "max": {
+                            "color": {
+                              "Literal": {
+                                "Value": "'maxColor'"
+                              }
+                            }
+                          },
+                          "nullColoringStrategy": {
+                            "strategy": {
+                              "Literal": {
+                                "Value": "'asZero'"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "matchedPriority": {
+              "expr": {
+                "Literal": {
+                  "Value": "'custom'"
+                }
+              }
+            },
+            "includeDataLabel": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "showUnmatched": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "unmatchedPriority": {
+              "expr": {
+                "Literal": {
+                  "Value": "'title'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "precision": {
+              "expr": {
+                "Literal": {
+                  "Value": "2L"
+                }
+              }
+            },
+            "showStroke": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "showBackground": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'% Toques por Zona'"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "2dfd5bd071e7a31e6428",
+        "ordinal": 1,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_mediocentros_heatmap_coords"
+              }
+            },
+            "Property": "jugador"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "f",
+              "Entity": "fact_mediocentros_heatmap_coords",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "f"
+                          }
+                        },
+                        "Property": "jugador"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Fernando \"Oso\" González'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ],
+    "filterSortOrder": "Custom"
+  }
+}

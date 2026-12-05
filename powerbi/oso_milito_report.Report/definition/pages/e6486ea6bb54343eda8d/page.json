@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "e6486ea6bb54343eda8d",
+  "displayName": "02 · Impacto Colectivo & Doble Pivote",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "pageBinding": {
+    "name": "d895724031bd4edfd24e",
+    "type": "Default",
+    "parameters": []
+  }
+}

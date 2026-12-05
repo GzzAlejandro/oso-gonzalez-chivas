@@ -1,0 +1,127 @@
+table fact_scouting_jovenes_chivas
+	lineageTag: 80bdc1a0-8a38-447a-9d6c-e139169c1c43
+
+	column player_id
+		dataType: int64
+		lineageTag: 1b8b996d-530a-43ff-94a4-ea5c52f6d6a1
+		summarizeBy: none
+		sourceColumn: player_id
+
+	column jugador
+		dataType: string
+		lineageTag: 991ad599-0952-40de-bbfe-a90842e21e87
+		summarizeBy: none
+		sourceColumn: jugador
+
+	column edad
+		dataType: int64
+		lineageTag: 3f4131ae-5d9c-4a52-9891-2f417c19957a
+		summarizeBy: none
+		sourceColumn: edad
+
+	column nacionalidad
+		dataType: string
+		lineageTag: 9e094f00-39c4-4440-b6c9-b52d975cb740
+		summarizeBy: none
+		sourceColumn: nacionalidad
+
+	column posicion_fotmob
+		dataType: string
+		lineageTag: 325c2824-33b9-4ed1-88a4-c101f629cc60
+		summarizeBy: none
+		sourceColumn: posicion_fotmob
+
+	column categoria_interna
+		dataType: string
+		lineageTag: 5f946030-21c7-4495-8571-edf3c57c810a
+		summarizeBy: none
+		sourceColumn: categoria_interna
+
+	column convocatorias
+		dataType: int64
+		lineageTag: 8b61debe-77ce-49c5-82f4-03c712eaf04d
+		summarizeBy: none
+		sourceColumn: convocatorias
+
+	column partidos_jugados
+		dataType: int64
+		lineageTag: 56d5a162-049a-483c-a38e-0f9a5f56b528
+		summarizeBy: none
+		sourceColumn: partidos_jugados
+
+	column titularidades
+		dataType: int64
+		lineageTag: 6bc93bab-996d-4a45-97ac-031ff16ec04f
+		summarizeBy: none
+		sourceColumn: titularidades
+
+	column minutos_chivas
+		dataType: int64
+		lineageTag: 0ac5b3ee-75e7-44a9-aa0a-a1eb23ffe9bc
+		summarizeBy: none
+		sourceColumn: minutos_chivas
+
+	column tkl_plus_int_p90_chivas
+		dataType: double
+		lineageTag: f561c042-cf3e-40cd-ac39-f3418d5de8a3
+		summarizeBy: none
+		sourceColumn: tkl_plus_int_p90_chivas
+
+	column acc_def_p90_chivas
+		dataType: double
+		lineageTag: cfd58c76-a780-4389-b555-25fb9b44c4bb
+		summarizeBy: none
+		sourceColumn: acc_def_p90_chivas
+
+	column recup_p90_chivas
+		dataType: double
+		lineageTag: 5a3d27e2-09d1-449c-899b-0cd1ddc913ac
+		summarizeBy: none
+		sourceColumn: recup_p90_chivas
+
+	column pases_cmp_pct_chivas
+		dataType: double
+		lineageTag: 8fa6c84b-5b2d-4d36-a7fe-8f5b65462a33
+		summarizeBy: none
+		sourceColumn: pases_cmp_pct_chivas
+
+	column largos_pct_chivas
+		dataType: double
+		lineageTag: 85cdab21-8b01-4ad9-87e1-b4e2cc7ba235
+		summarizeBy: none
+		sourceColumn: largos_pct_chivas
+
+	column ocasiones_p90_chivas
+		dataType: double
+		lineageTag: 99d09052-5085-4664-9ca3-3a72f4f8b510
+		summarizeBy: none
+		sourceColumn: ocasiones_p90_chivas
+
+	column rating_prom_chivas
+		dataType: double
+		lineageTag: 0318e391-39ee-476f-b67f-5cffaee11a69
+		summarizeBy: none
+		sourceColumn: rating_prom_chivas
+
+	column similitud_oso_ligamx_pct
+		dataType: double
+		lineageTag: 61732c2f-36df-496b-a7fc-72e90f2092ef
+		summarizeBy: none
+		sourceColumn: similitud_oso_ligamx_pct
+
+	column viabilidad_relevo_oso
+		dataType: string
+		lineageTag: fc3b31ec-16ce-4266-91f2-7b9448ac1b23
+		summarizeBy: none
+		sourceColumn: viabilidad_relevo_oso
+
+	partition Partition_fact_scouting_jovenes_chivas = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(Text.TrimEnd(DataFolderPath, "\") & "\" & "fact_scouting_jovenes_chivas.csv"), [Delimiter=",", Columns=19, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"player_id", Int64.Type}, {"jugador", type text}, {"edad", Int64.Type}, {"nacionalidad", type text}, {"posicion_fotmob", type text}, {"categoria_interna", type text}, {"convocatorias", Int64.Type}, {"partidos_jugados", Int64.Type}, {"titularidades", Int64.Type}, {"minutos_chivas", Int64.Type}, {"tkl_plus_int_p90_chivas", type number}, {"acc_def_p90_chivas", type number}, {"recup_p90_chivas", type number}, {"pases_cmp_pct_chivas", type number}, {"largos_pct_chivas", type number}, {"ocasiones_p90_chivas", type number}, {"rating_prom_chivas", type number}, {"similitud_oso_ligamx_pct", type number}, {"viabilidad_relevo_oso", type text}})
+				in
+				    Tipos
+

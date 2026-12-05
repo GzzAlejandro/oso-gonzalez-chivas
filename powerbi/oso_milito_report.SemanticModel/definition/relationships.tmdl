@@ -1,0 +1,58 @@
+relationship rel_partidos_calendario
+	fromColumn: fact_chivas_partidos.fecha
+	toColumn: dim_calendario.fecha
+
+relationship rel_partidos_competencias
+	fromColumn: fact_chivas_partidos.torneo_id
+	toColumn: dim_competencias.torneo_id
+
+relationship rel_oso_logs_partidos
+	fromColumn: fact_oso_match_logs.match_id
+	toColumn: fact_chivas_partidos.match_id
+
+relationship rel_chivas_mids_partidos
+	fromColumn: fact_chivas_mediocentros_logs.match_id
+	toColumn: fact_chivas_partidos.match_id
+
+relationship rel_tiros_partidos
+	fromColumn: fact_chivas_tiros_espacial.match_id
+	toColumn: fact_chivas_partidos.match_id
+
+relationship rel_heatmaps_partidos
+	fromColumn: fact_mediocentros_heatmap_coords.match_id
+	toColumn: fact_chivas_partidos.match_id
+
+relationship rel_ligamx_competencias
+	fromColumn: fact_ligamx_mediocentros.torneo_id
+	toColumn: dim_competencias.torneo_id
+
+relationship 35d65269-0f2d-484e-b643-132c50c1ab00
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_oso_scout_card.fecha_nacimiento
+	toColumn: LocalDateTable_248c6f0e-237e-4b1e-aaf0-ba5e343f664b.Date
+
+relationship fc3d4860-0982-43b0-abd1-1efa6a7041f1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_oso_scout_card.fin_contrato
+	toColumn: LocalDateTable_80bea850-9626-4028-8807-0b3cf9ef8bd8.Date
+
+relationship 65b87882-a459-4278-be30-f86d2184f504
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_oso_match_logs.fecha
+	toColumn: LocalDateTable_abed1578-cd20-4695-8d09-108974d89e32.Date
+
+relationship ea1d872a-5749-42e9-b8d3-73e1018b915b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_chivas_mediocentros_logs.fecha
+	toColumn: LocalDateTable_4515e51f-b163-4184-a8e3-dc7a1c560ee6.Date
+
+relationship 2cde2ca7-0d0c-45cb-a13c-15fd4b38933c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_mediocentros_heatmap_coords.fecha
+	toColumn: LocalDateTable_2cbdda99-7331-4ecb-9755-9526f6e5d552.Date
+
+relationship fe5d054a-b10d-4a3b-abdf-9c06ae7b4485
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_chivas_tiros_espacial.fecha
+	toColumn: LocalDateTable_31bae0ae-49c2-48c7-869e-c231f33d9c5f.Date
+

@@ -1,0 +1,178 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1313.1882776561108,
+            "y": 442.78489899272745
+          },
+          "nodeIndex": "agg_ligamx_top_mediocentros",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1597.1882776561108,
+            "y": 442.78489899272745
+          },
+          "nodeIndex": "agg_scouting_similitud_oso",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 409.477543728304
+          },
+          "nodeIndex": "dim_calendario",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 792.15652245620879,
+            "y": 232.11190892102286
+          },
+          "nodeIndex": "dim_competencias",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1881.1882776561108,
+            "y": 442.78489899272745
+          },
+          "nodeIndex": "dim_oso_scout_card",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 335.59601980749045,
+            "y": 56.045297680745989
+          },
+          "nodeIndex": "fact_chivas_mediocentros_logs",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 505.09671444025304,
+            "y": 481.81404331401762
+          },
+          "nodeIndex": "fact_chivas_partidos",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 543.98752280529766,
+            "y": 835.5697979854549
+          },
+          "nodeIndex": "fact_chivas_tiros_espacial",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1079.1882776561106,
+            "y": -50
+          },
+          "nodeIndex": "fact_ligamx_mediocentros",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 831.01070381316936,
+            "y": 610.26820920449313
+          },
+          "nodeIndex": "fact_mediocentros_heatmap_coords",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 218.06038098723113,
+            "y": 709.99730407096354
+          },
+          "nodeIndex": "fact_oso_match_logs",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2165.1882776561106,
+            "y": 442.78489899272745
+          },
+          "nodeIndex": "fact_scouting_jovenes_chivas",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2399.1882776561106,
+            "y": 442.78489899272745
+          },
+          "nodeIndex": "_Medidas_DAX",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas las tablas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas las tablas",
+  "defaultDiagram": "Todas las tablas"
+}

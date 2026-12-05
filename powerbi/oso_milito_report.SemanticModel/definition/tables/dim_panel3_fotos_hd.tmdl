@@ -1,0 +1,33 @@
+/// Fragmentos Base64 (28k chars) de los 12 PNGs circulares transparentes HD (220x220) del Panel 3.
+table dim_panel3_fotos_hd
+	isHidden
+	lineageTag: 8cba12c3-fdae-446a-8fa5-0e5452f92b1c
+
+	column player_id
+		lineageTag: cf36100f-10e8-4a2a-8c35-dd1cf5457fd5
+		isNameInferred
+		sourceColumn: [player_id]
+
+	column chunk_idx
+		lineageTag: f2754e50-897e-47fe-99f3-56b73576ff5a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [chunk_idx]
+
+	column chunk_text
+		lineageTag: 607fbc5f-08db-48cd-b27d-918fbe98a9ed
+		isNameInferred
+		sourceColumn: [chunk_text]
+
+	partition Partition_Panel3_Fotos_HD = calculated
+		mode: import
+		source =
+				DATATABLE(
+				    "player_id", STRING,
+				    "chunk_idx", INTEGER,
+				    "chunk_text", STRING,
+				    {
+				        { "430764", 1, "" }
+				    }
+				)
+

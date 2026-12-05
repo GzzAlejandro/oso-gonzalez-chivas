@@ -1,0 +1,208 @@
+table fact_chivas_partidos
+	lineageTag: e0767f64-19f0-4e49-a39a-1336914b5000
+
+	column match_id
+		dataType: string
+		lineageTag: 15b62685-0d63-4782-b601-d3f53be11977
+		summarizeBy: none
+		sourceColumn: match_id
+
+	column fecha
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 5ab04b22-8d61-47fb-9ef8-e3b551e40851
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column torneo_id
+		dataType: string
+		lineageTag: ab84e714-70f4-43e0-89c1-4896a57b969e
+		summarizeBy: none
+		sourceColumn: torneo_id
+
+	column fase
+		dataType: string
+		lineageTag: 20b0b57d-8ec5-4ed3-9697-0ea2a52db959
+		summarizeBy: none
+		sourceColumn: fase
+
+	column jornada
+		dataType: string
+		lineageTag: 3c11ac61-5217-4b4c-b967-bd6cffc7d910
+		summarizeBy: none
+		sourceColumn: jornada
+
+	column dt_nombre
+		dataType: string
+		lineageTag: b14aa970-1681-48f1-b4f0-6b9d5a1c6fa7
+		summarizeBy: none
+		sourceColumn: dt_nombre
+
+	column era_dt
+		dataType: string
+		lineageTag: 3468e2c2-9864-480a-9a58-8275a28b3523
+		summarizeBy: none
+		sourceColumn: era_dt
+
+	column condicion
+		dataType: string
+		lineageTag: 66f5cd40-6759-41c7-a59d-192e37fc12d3
+		summarizeBy: none
+		sourceColumn: condicion
+
+	column rival
+		dataType: string
+		lineageTag: 8ff47107-14dc-4b0d-b956-6c375479593d
+		summarizeBy: none
+		sourceColumn: rival
+
+	column formacion_chivas
+		dataType: string
+		lineageTag: 5d16695b-b1aa-4ddb-9387-61171caf4a5a
+		summarizeBy: none
+		sourceColumn: formacion_chivas
+
+	column goles_favor
+		dataType: int64
+		lineageTag: 8a8ec9c5-c8be-4ce8-ae5b-c1d6c3b16d07
+		summarizeBy: none
+		sourceColumn: goles_favor
+
+	column goles_contra
+		dataType: int64
+		lineageTag: c4df4244-bf9d-484e-aa70-09c36ccd0b48
+		summarizeBy: none
+		sourceColumn: goles_contra
+
+	column xg_favor
+		dataType: double
+		lineageTag: 1ddffb85-37ac-4896-990c-c3f82f530a54
+		summarizeBy: none
+		sourceColumn: xg_favor
+
+	column xga_contra
+		dataType: double
+		lineageTag: 2b88ad39-d7a8-48a4-a823-f210c7b6173f
+		summarizeBy: none
+		sourceColumn: xga_contra
+
+	column xg_diff
+		dataType: double
+		lineageTag: c7e80b72-2f11-4d02-95a9-f725bb6d2725
+		summarizeBy: none
+		sourceColumn: xg_diff
+
+	column big_chances_favor
+		dataType: double
+		lineageTag: 6ecc2ac8-e104-4ab5-8160-eabbedf46fd9
+		summarizeBy: none
+		sourceColumn: big_chances_favor
+
+	column big_chances_contra
+		dataType: double
+		lineageTag: 1dcec53a-dcaf-4ec2-b9dc-4d56050f861a
+		summarizeBy: none
+		sourceColumn: big_chances_contra
+
+	column tiros_favor
+		dataType: double
+		lineageTag: eb5ab3ec-b8d5-47ea-a71a-5d488ed5fd66
+		summarizeBy: none
+		sourceColumn: tiros_favor
+
+	column tiros_contra
+		dataType: double
+		lineageTag: 4bc3f570-fd8e-4c02-86b5-5bf849d63e50
+		summarizeBy: none
+		sourceColumn: tiros_contra
+
+	column tiros_contra_area
+		dataType: double
+		lineageTag: adbc691b-65a3-4556-917a-67a393edbf06
+		summarizeBy: none
+		sourceColumn: tiros_contra_area
+
+	column posesion_pct
+		dataType: double
+		lineageTag: 4e8d6702-fe95-4bc3-a281-642436deea0c
+		summarizeBy: none
+		sourceColumn: posesion_pct
+
+	column pases_cmp_pct_equipo
+		dataType: double
+		lineageTag: 0478b61f-06ac-49e0-bec2-887f2967fd69
+		summarizeBy: none
+		sourceColumn: pases_cmp_pct_equipo
+
+	column resultado
+		dataType: string
+		lineageTag: e0242fd4-f8c6-47db-a422-c24caae057e4
+		summarizeBy: none
+		sourceColumn: resultado
+
+	column puntos
+		dataType: int64
+		lineageTag: 6ece3132-e0ec-41cd-986f-570023e6b3bd
+		summarizeBy: none
+		sourceColumn: puntos
+
+	column porteria_cero
+		dataType: int64
+		lineageTag: 65897ca8-1bb1-4a6d-a87e-3546f91116d4
+		summarizeBy: none
+		sourceColumn: porteria_cero
+
+	column definido_penales
+		dataType: int64
+		lineageTag: e9470fed-4415-4ec3-869d-fc615dadc7f8
+		summarizeBy: none
+		sourceColumn: definido_penales
+
+	column ganador_penales
+		dataType: string
+		lineageTag: 13fa3d61-65cb-4e7d-866d-343cabc67c6c
+		summarizeBy: none
+		sourceColumn: ganador_penales
+
+	column oso_estatus
+		dataType: string
+		lineageTag: 168ab1f0-9bcf-4e47-8bdd-065cac024be3
+		summarizeBy: none
+		sourceColumn: oso_estatus
+
+	column oso_on_pitch_flag
+		dataType: int64
+		lineageTag: c5ec91ac-e87b-465f-b0c4-95694d3a555e
+		summarizeBy: none
+		sourceColumn: oso_on_pitch_flag
+
+	column oso_minutos
+		dataType: int64
+		lineageTag: c40e21f6-76de-4a93-92a1-e4d36ecb0b81
+		summarizeBy: none
+		sourceColumn: oso_minutos
+
+	column companero_pivote
+		dataType: string
+		lineageTag: 9e82f7f6-0616-4f60-9703-f838817a4316
+		summarizeBy: none
+		sourceColumn: companero_pivote
+
+	column pareja_mediocampo
+		dataType: string
+		lineageTag: 1a70c601-bdb7-43e7-a9e2-9b031e101340
+		summarizeBy: none
+		sourceColumn: pareja_mediocampo
+
+	partition Partition_fact_chivas_partidos = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(Text.TrimEnd(DataFolderPath, "\") & "\" & "fact_chivas_partidos.csv"), [Delimiter=",", Columns=32, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"match_id", type text}, {"fecha", type date}, {"torneo_id", type text}, {"fase", type text}, {"jornada", type text}, {"dt_nombre", type text}, {"era_dt", type text}, {"condicion", type text}, {"rival", type text}, {"formacion_chivas", type text}, {"goles_favor", Int64.Type}, {"goles_contra", Int64.Type}, {"xg_favor", type number}, {"xga_contra", type number}, {"xg_diff", type number}, {"big_chances_favor", type number}, {"big_chances_contra", type number}, {"tiros_favor", type number}, {"tiros_contra", type number}, {"tiros_contra_area", type number}, {"posesion_pct", type number}, {"pases_cmp_pct_equipo", type number}, {"resultado", type text}, {"puntos", Int64.Type}, {"porteria_cero", Int64.Type}, {"definido_penales", Int64.Type}, {"ganador_penales", type text}, {"oso_estatus", type text}, {"oso_on_pitch_flag", Int64.Type}, {"oso_minutos", Int64.Type}, {"companero_pivote", type text}, {"pareja_mediocampo", type text}})
+				in
+				    Tipos
+

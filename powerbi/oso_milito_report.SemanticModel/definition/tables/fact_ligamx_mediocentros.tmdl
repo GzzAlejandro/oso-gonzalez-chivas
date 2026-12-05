@@ -1,0 +1,385 @@
+table fact_ligamx_mediocentros
+	lineageTag: 97686567-935f-4183-8993-00ee0e19cc1f
+
+	column player_torneo_id
+		dataType: string
+		lineageTag: 3b8d9548-5e3a-4c2e-9b74-d34dd1cb5367
+		summarizeBy: none
+		sourceColumn: player_torneo_id
+
+	column player_id
+		dataType: int64
+		lineageTag: eb081cd2-9105-4c69-ad65-65592497fcb1
+		summarizeBy: none
+		sourceColumn: player_id
+
+	column jugador
+		dataType: string
+		lineageTag: 946c572d-6e49-488a-923c-a0eb776f0cd7
+		summarizeBy: none
+		sourceColumn: jugador
+
+	column equipo
+		dataType: string
+		lineageTag: b2e36bfb-8d43-4a42-9746-76246fb752c2
+		summarizeBy: none
+		sourceColumn: equipo
+
+	column torneo_id
+		dataType: string
+		lineageTag: 8a8ab9dc-74f5-4b3c-bb36-069ca36703c9
+		summarizeBy: none
+		sourceColumn: torneo_id
+
+	column era_dt
+		dataType: string
+		lineageTag: c8ae16f1-0d8c-4b70-a228-ddd3618e1769
+		summarizeBy: none
+		sourceColumn: era_dt
+
+	column posicion_perfil
+		dataType: string
+		lineageTag: 64ce82e3-a0b3-4e5b-a5a2-8bccc5f61836
+		summarizeBy: none
+		sourceColumn: posicion_perfil
+
+	column rol_hibrido
+		dataType: int64
+		lineageTag: f66f25ec-29fc-4092-b3e0-3aa24be30ce4
+		summarizeBy: none
+		sourceColumn: rol_hibrido
+
+	column partidos_jugados
+		dataType: int64
+		lineageTag: bfcd146b-c60d-4f11-a3cb-b02b70c32e31
+		summarizeBy: none
+		sourceColumn: partidos_jugados
+
+	column minutos
+		dataType: int64
+		lineageTag: adb107e8-699d-49ec-a531-b94bea312983
+		summarizeBy: none
+		sourceColumn: minutos
+
+	column nineties
+		dataType: double
+		lineageTag: eca87e22-fc11-4724-82e3-27b0f5d0b1fc
+		summarizeBy: none
+		sourceColumn: nineties
+
+	column cumple_450_min
+		dataType: int64
+		lineageTag: c62becd2-f001-4f6a-9ef8-8f9285c3a739
+		summarizeBy: none
+		sourceColumn: cumple_450_min
+
+	column cumple_900_min
+		dataType: int64
+		lineageTag: bad8acb1-55c0-489d-baaf-67cb12795d08
+		summarizeBy: none
+		sourceColumn: cumple_900_min
+
+	column es_oso_gonzalez
+		dataType: int64
+		lineageTag: 53598ed4-cdd3-4d02-8e77-cc1db50119ed
+		summarizeBy: none
+		sourceColumn: es_oso_gonzalez
+
+	column rating
+		dataType: double
+		lineageTag: 8ab8a705-fa23-4ef5-9348-361763d80664
+		summarizeBy: none
+		sourceColumn: rating
+
+	column pases_precisos_per90
+		dataType: double
+		lineageTag: 47849a63-34aa-4613-9891-9fbf44f06ad5
+		summarizeBy: none
+		sourceColumn: pases_precisos_per90
+
+	column pases_cmp_pct
+		dataType: double
+		lineageTag: f06e601f-430e-471d-814e-05dfa9343782
+		summarizeBy: none
+		sourceColumn: pases_cmp_pct
+
+	column balones_largos_per90
+		dataType: double
+		lineageTag: 28bd3a85-ccf0-4c5f-b232-6b9ca1bc2214
+		summarizeBy: none
+		sourceColumn: balones_largos_per90
+
+	column balones_largos_pct
+		dataType: double
+		lineageTag: 302c23b5-ed43-47d9-88aa-49d26ae7804f
+		summarizeBy: none
+		sourceColumn: balones_largos_pct
+
+	column pases_rompe_lineas_per90
+		dataType: double
+		lineageTag: 252c9c85-ba1b-4b19-94e5-3c549546a642
+		summarizeBy: none
+		sourceColumn: pases_rompe_lineas_per90
+
+	column ocasiones_creadas_total
+		dataType: double
+		lineageTag: 308bc9ab-e2d6-40cf-ae0a-458d62710285
+		summarizeBy: none
+		sourceColumn: ocasiones_creadas_total
+
+	column ocasiones_creadas_per90
+		dataType: double
+		lineageTag: 3b873442-209a-41a3-8eb8-1cd50a811472
+		summarizeBy: none
+		sourceColumn: ocasiones_creadas_per90
+
+	column grandes_ocasiones_creadas
+		dataType: double
+		lineageTag: 65bbb409-795b-4a4f-9751-bf9847f24727
+		summarizeBy: none
+		sourceColumn: grandes_ocasiones_creadas
+
+	column asistencias_total
+		dataType: double
+		lineageTag: d7d280cf-18ca-447b-b609-e940f73512cb
+		summarizeBy: none
+		sourceColumn: asistencias_total
+
+	column xa_per90
+		dataType: double
+		lineageTag: 415d158d-d4e3-42cc-a208-a64eefe8d6e4
+		summarizeBy: none
+		sourceColumn: xa_per90
+
+	column xg_per90
+		dataType: double
+		lineageTag: 863ce17f-1346-4660-8956-8d6e8346ec85
+		summarizeBy: none
+		sourceColumn: xg_per90
+
+	column goles_per90
+		dataType: double
+		lineageTag: ffa1d6d4-d1a4-4b57-8526-4f705f508561
+		summarizeBy: none
+		sourceColumn: goles_per90
+
+	column regates_exitosos_per90
+		dataType: double
+		lineageTag: d904b0a9-6353-42c9-8c18-6f11142de445
+		summarizeBy: none
+		sourceColumn: regates_exitosos_per90
+
+	column regates_pct
+		dataType: double
+		lineageTag: 32395a08-9237-42bf-a7cf-fde165b3b68d
+		summarizeBy: none
+		sourceColumn: regates_pct
+
+	column acciones_defensivas_per90
+		dataType: double
+		lineageTag: 3db4ff46-4cc5-45ef-95f5-d340a9ba86d9
+		summarizeBy: none
+		sourceColumn: acciones_defensivas_per90
+
+	column entradas_per90
+		dataType: double
+		lineageTag: e9b67d28-9a79-4030-be38-b39c73baf7c9
+		summarizeBy: none
+		sourceColumn: entradas_per90
+
+	column intercepciones_per90
+		dataType: double
+		lineageTag: 2c69d76a-db7c-47f3-8330-ec3abdab6a45
+		summarizeBy: none
+		sourceColumn: intercepciones_per90
+
+	column despejes_per90
+		dataType: double
+		lineageTag: ebce4f2c-cf71-4435-a634-e3f3d53e511d
+		summarizeBy: none
+		sourceColumn: despejes_per90
+
+	column bloqueos_per90
+		dataType: double
+		lineageTag: c2472d94-9a2f-4038-b5ac-4ce865f23fdb
+		summarizeBy: none
+		sourceColumn: bloqueos_per90
+
+	column recuperaciones_per90
+		dataType: double
+		lineageTag: 6b119c1c-95cc-4e48-b294-a260d8ebde0e
+		summarizeBy: none
+		sourceColumn: recuperaciones_per90
+
+	column recuperaciones_ultimo_tercio_per90
+		dataType: double
+		lineageTag: 9c935715-be6b-4d68-9d2e-be9cacad830b
+		summarizeBy: none
+		sourceColumn: recuperaciones_ultimo_tercio_per90
+
+	column faltas_cometidas_per90
+		dataType: double
+		lineageTag: d1953621-156a-4337-b820-2da4cf78757b
+		summarizeBy: none
+		sourceColumn: faltas_cometidas_per90
+
+	column tarjetas_amarillas
+		dataType: double
+		lineageTag: d80b1035-48b3-47fc-a9c4-a4d98eb24740
+		summarizeBy: none
+		sourceColumn: tarjetas_amarillas
+
+	column tarjetas_rojas
+		dataType: double
+		lineageTag: df5bb38b-4d59-49f2-b26d-70958fe85448
+		summarizeBy: none
+		sourceColumn: tarjetas_rojas
+
+	column tkl_plus_int_per90
+		dataType: double
+		lineageTag: 2862b7c3-3d0b-4a1f-8c93-b833029732b1
+		summarizeBy: none
+		sourceColumn: tkl_plus_int_per90
+
+	column rating_pct_rank
+		dataType: double
+		lineageTag: 450de02e-2299-4f89-b626-1e999a241be6
+		summarizeBy: none
+		sourceColumn: rating_pct_rank
+
+	column pases_precisos_per90_pct_rank
+		dataType: double
+		lineageTag: 35b793db-cc43-4d0d-8766-bc2832bfd317
+		summarizeBy: none
+		sourceColumn: pases_precisos_per90_pct_rank
+
+	column pases_cmp_pct_pct_rank
+		dataType: double
+		lineageTag: 2d27c0bd-a5b5-48e7-9317-d94c0a30df6b
+		summarizeBy: none
+		sourceColumn: pases_cmp_pct_pct_rank
+
+	column balones_largos_pct_pct_rank
+		dataType: double
+		lineageTag: 25b045db-a5e6-4341-8eab-7aa1140c6f34
+		summarizeBy: none
+		sourceColumn: balones_largos_pct_pct_rank
+
+	column ocasiones_creadas_per90_pct_rank
+		dataType: double
+		lineageTag: e725d408-b406-4846-b6ce-b1069464e2b7
+		summarizeBy: none
+		sourceColumn: ocasiones_creadas_per90_pct_rank
+
+	column xa_per90_pct_rank
+		dataType: double
+		lineageTag: a0c50fe1-9be8-4b11-97e9-d0711e72652c
+		summarizeBy: none
+		sourceColumn: xa_per90_pct_rank
+
+	column regates_exitosos_per90_pct_rank
+		dataType: double
+		lineageTag: 2c1fea93-5cda-44cc-b8aa-ed7783e14509
+		summarizeBy: none
+		sourceColumn: regates_exitosos_per90_pct_rank
+
+	column acciones_defensivas_per90_pct_rank
+		dataType: double
+		lineageTag: 119b0319-11ba-4de6-ac28-4f521260f09b
+		summarizeBy: none
+		sourceColumn: acciones_defensivas_per90_pct_rank
+
+	column entradas_per90_pct_rank
+		dataType: double
+		lineageTag: f2bb5e36-13b5-4a09-ad73-fe61054d5abb
+		summarizeBy: none
+		sourceColumn: entradas_per90_pct_rank
+
+	column intercepciones_per90_pct_rank
+		dataType: double
+		lineageTag: 8e745df1-7f68-43fa-b8ab-d8256170283d
+		summarizeBy: none
+		sourceColumn: intercepciones_per90_pct_rank
+
+	column tkl_plus_int_per90_pct_rank
+		dataType: double
+		lineageTag: d4d002fb-676c-4803-bce9-bdadb6ea2d5d
+		summarizeBy: none
+		sourceColumn: tkl_plus_int_per90_pct_rank
+
+	column recuperaciones_per90_pct_rank
+		dataType: double
+		lineageTag: 3f9f300b-e3a2-4fb4-b148-c9764ce40eca
+		summarizeBy: none
+		sourceColumn: recuperaciones_per90_pct_rank
+
+	column recuperaciones_ultimo_tercio_per90_pct_rank
+		dataType: double
+		lineageTag: e30a0710-68e6-4a38-84e3-4f620f3d84c0
+		summarizeBy: none
+		sourceColumn: recuperaciones_ultimo_tercio_per90_pct_rank
+
+	column bloqueos_per90_pct_rank
+		dataType: double
+		lineageTag: 8003a620-a067-46e0-b513-034dc849ede6
+		summarizeBy: none
+		sourceColumn: bloqueos_per90_pct_rank
+
+	column despejes_per90_pct_rank
+		dataType: double
+		lineageTag: e9d22f87-bcc7-435a-b251-87233ff0e794
+		summarizeBy: none
+		sourceColumn: despejes_per90_pct_rank
+
+	column faltas_cometidas_per90_pct_rank
+		dataType: double
+		lineageTag: 04af446b-1dcf-423a-a019-0bb6de8e9f66
+		summarizeBy: none
+		sourceColumn: faltas_cometidas_per90_pct_rank
+
+	column score_trabajo_fisico
+		dataType: double
+		lineageTag: 55310930-4887-4c7a-af4d-7a3af325c5fc
+		summarizeBy: none
+		sourceColumn: score_trabajo_fisico
+
+	column score_equilibrio_pase
+		dataType: double
+		lineageTag: c77c5818-bfda-4a67-b2de-74e2b3f18d7e
+		summarizeBy: none
+		sourceColumn: score_equilibrio_pase
+
+	column score_progresion_ofensiva
+		dataType: double
+		lineageTag: e82da6ec-23e0-49b0-bcb4-93b4f26b918d
+		summarizeBy: none
+		sourceColumn: score_progresion_ofensiva
+
+	column indice_ancla_global
+		dataType: double
+		lineageTag: 06cffac7-a162-4714-9f55-61f3c514f7c7
+		summarizeBy: none
+		sourceColumn: indice_ancla_global
+
+	column indice_mediocentro_completo
+		dataType: double
+		lineageTag: 47d3e4cc-a03b-4785-a554-7f780f1e6016
+		summarizeBy: none
+		sourceColumn: indice_mediocentro_completo
+
+	column arquetipo_tactico
+		dataType: string
+		lineageTag: 02be6d79-f625-4534-a400-c20da2b1a110
+		summarizeBy: none
+		sourceColumn: arquetipo_tactico
+
+	partition Partition_fact_ligamx_mediocentros = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(Text.TrimEnd(DataFolderPath, "\") & "\" & "fact_ligamx_mediocentros.csv"), [Delimiter=",", Columns=62, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"player_torneo_id", type text}, {"player_id", Int64.Type}, {"jugador", type text}, {"equipo", type text}, {"torneo_id", type text}, {"era_dt", type text}, {"posicion_perfil", type text}, {"rol_hibrido", Int64.Type}, {"partidos_jugados", Int64.Type}, {"minutos", Int64.Type}, {"nineties", type number}, {"cumple_450_min", Int64.Type}, {"cumple_900_min", Int64.Type}, {"es_oso_gonzalez", Int64.Type}, {"rating", type number}, {"pases_precisos_per90", type number}, {"pases_cmp_pct", type number}, {"balones_largos_per90", type number}, {"balones_largos_pct", type number}, {"pases_rompe_lineas_per90", type number}, {"ocasiones_creadas_total", type number}, {"ocasiones_creadas_per90", type number}, {"grandes_ocasiones_creadas", type number}, {"asistencias_total", type number}, {"xa_per90", type number}, {"xg_per90", type number}, {"goles_per90", type number}, {"regates_exitosos_per90", type number}, {"regates_pct", type number}, {"acciones_defensivas_per90", type number}, {"entradas_per90", type number}, {"intercepciones_per90", type number}, {"despejes_per90", type number}, {"bloqueos_per90", type number}, {"recuperaciones_per90", type number}, {"recuperaciones_ultimo_tercio_per90", type number}, {"faltas_cometidas_per90", type number}, {"tarjetas_amarillas", type number}, {"tarjetas_rojas", type number}, {"tkl_plus_int_per90", type number}, {"rating_pct_rank", type number}, {"pases_precisos_per90_pct_rank", type number}, {"pases_cmp_pct_pct_rank", type number}, {"balones_largos_pct_pct_rank", type number}, {"ocasiones_creadas_per90_pct_rank", type number}, {"xa_per90_pct_rank", type number}, {"regates_exitosos_per90_pct_rank", type number}, {"acciones_defensivas_per90_pct_rank", type number}, {"entradas_per90_pct_rank", type number}, {"intercepciones_per90_pct_rank", type number}, {"tkl_plus_int_per90_pct_rank", type number}, {"recuperaciones_per90_pct_rank", type number}, {"recuperaciones_ultimo_tercio_per90_pct_rank", type number}, {"bloqueos_per90_pct_rank", type number}, {"despejes_per90_pct_rank", type number}, {"faltas_cometidas_per90_pct_rank", type number}, {"score_trabajo_fisico", type number}, {"score_equilibrio_pase", type number}, {"score_progresion_ofensiva", type number}, {"indice_ancla_global", type number}, {"indice_mediocentro_completo", type number}, {"arquetipo_tactico", type text}})
+				in
+				    Tipos
+

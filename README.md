@@ -96,7 +96,7 @@ Nota sobre transparencia de datos: para Germán Padilla (Expansión MX) sus esta
 flowchart LR
     A["FotMob + ESPN<br/>(92 PJ Liga MX + ExpMX)"] --> B["Scripts Python 01–13<br/>Extracción, QA y /90"]
     B --> C["SQLite local<br/>(no versionada)"]
-    B --> D["19 CSVs procesados<br/>data/processed/"]
+    B --> D["20 CSVs procesados<br/>data/processed/"]
     B --> E["Gráficas y canchas SVG<br/>docs/figures & assets"]
     D --> F["Modelo Power BI TMDL<br/>+ scripts PS1"]
     F --> G["Panel 1 · Scout Oso<br/>(Terminado)"]
@@ -121,10 +121,10 @@ Como este repositorio es público, separé en el [`.gitignore`](.gitignore) lo q
 | Tipo de archivo | En GitHub | Solo en local | Por qué |
 | :--- | :---: | :---: | :--- |
 | Scripts Python `01`–`13`, servidor MCP y sincronizadores `.ps1` | Sí | Sí | Todo el pipeline de datos y modelado (`16` scripts en total). |
-| Tablas limpias (`data/processed/*.csv`) | Sí | Sí | `19` archivos CSV listos para auditar o reutilizar sin volver a scrapear. |
+| Tablas limpias (`data/processed/*.csv`) | Sí | Sí | `20` archivos CSV listos para auditar o reutilizar sin volver a scrapear (sin retratos Base64). |
 | Identidad visual del club, canchas SVG/PNG, TopoJSON y 3 figuras | Sí | Sí | Banner, separadores, pie editorial, escudo `chivas_7807.png` para el dossier independiente y gráficos geométricos propios en paleta Chivas. |
 | Retratos de jugadores y multimedia de Power BI | **No** | **Sí** | Excluidos para no publicar fotos personales ni duplicados: `docs/assets/candidatos/`, `oso_430764.png` y cualquier `.png`/`.jpg`/`.jpeg` en `RegisteredResources/`. |
-| Proyecto `.pbip` y `dim_oso_scout_card.csv` con Base64 | **Pendiente** | **Sí** | Se mantienen en local mientras se parametrizan las rutas de los `.tmdl` y se retiran las cadenas Base64 embebidas antes de publicarlos. |
+| Proyecto `.pbip` (`Report/` + `SemanticModel/` TMDL) | **Sí** | **Sí** | Incluye los 3 paneles en TMDL con parámetro `DataFolderPath` en `expressions.tmdl` y sin retratos Base64 embebidos. |
 | Datos crudos y base SQLite | **No** | **Sí** | `data/raw/*`, `data/*.db*`, `powerbi/csv_para_powerbi/` y `localSettings.json` quedan ignorados para mantener ligero el repo. |
 
 <img src="docs/assets/divider_chivas.svg" alt="" width="100%" />
@@ -156,7 +156,7 @@ python scripts/12_build_ligamx_duplas.py
 python scripts/13_build_panel3_shortlist.py
 ```
 
-3. Si estás trabajando en Windows con el reporte abierto en Power BI Desktop, los scripts [`sync_panel2_live.ps1`](scripts/sync_panel2_live.ps1) y [`sync_panel3_live.ps1`](scripts/sync_panel3_live.ps1) sincronizan las medidas y las tablas calculadas directo sobre la instancia local de Analysis Services. (Para el Panel 3, el script toma las fotos que tengas guardadas localmente en `docs/assets/candidatos/` y las comprime al vuelo sin guardar Base64 en el código).
+3. Para abrir el reporte en Power BI Desktop (`powerbi/oso_milito_report.pbip`), entra a **Transformar datos → Editar parámetros** y apunta `DataFolderPath` a tu carpeta local `data/processed/`. Si trabajas en Windows con Power BI Desktop abierto y quieres sincronizar retratos locales o actualizar medidas, puedes correr [`sync_panel2_live.ps1`](scripts/sync_panel2_live.ps1) y [`sync_panel3_live.ps1`](scripts/sync_panel3_live.ps1) sobre la instancia local de Analysis Services.
 
 <details>
 <summary>Ver estructura completa de archivos publicados en el repositorio</summary>
@@ -169,7 +169,7 @@ python scripts/13_build_panel3_shortlist.py
 ├── requirements.txt
 ├── data/
 │   ├── raw/.gitkeep
-│   └── processed/                          # 19 CSVs del Star Schema, EDA y Panel 3
+│   └── processed/                          # 20 CSVs del Star Schema, EDA y Panel 3
 ├── docs/
 │   ├── SCOUTING_SCRAPER_PROTOCOL.md        # Protocolo de scouting y normalización /90
 │   ├── dax_measures.md                     # Catálogo DAX y referencia del modelo
@@ -183,9 +183,13 @@ python scripts/13_build_panel3_shortlist.py
 │   │   └── cancha_shapemap_*.json          # TopoJSON para Shape Map
 │   └── figures/                            # 3 gráficas SVG generadas por script 06
 ├── powerbi/
+│   ├── .gitignore
 │   ├── chivas_paleta_pura.json             # Paleta de 4 colores oficiales
 │   ├── chivas_powerbi_theme.json
-│   └── chivas_powerbi_theme_claro.json
+│   ├── chivas_powerbi_theme_claro.json
+│   ├── oso_milito_report.pbip              # Proyecto Power BI de los 3 paneles
+│   ├── oso_milito_report.Report/           # Páginas y tema (multimedia local ignorada)
+│   └── oso_milito_report.SemanticModel/    # Modelo TMDL, parámetro DataFolderPath y DAX
 └── scripts/
     ├── 01_extract_chivas.py                # Partidos de Chivas (FotMob + respaldo ESPN)
     ├── 02_extract_ligamx.py                # Mediocentros DM/CM por torneo Liga MX

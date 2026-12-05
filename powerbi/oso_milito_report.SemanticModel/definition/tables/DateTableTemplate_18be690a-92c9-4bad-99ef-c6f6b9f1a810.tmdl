@@ -1,0 +1,118 @@
+table DateTableTemplate_18be690a-92c9-4bad-99ef-c6f6b9f1a810
+	isHidden
+	isPrivate
+	lineageTag: ed3b5871-f6ee-41e9-a656-b41cd6240fdf
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: d5d54c01-f44f-44a2-990c-70192375cc66
+		dataCategory: PaddedDateTableDates
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = User
+
+	column Año = YEAR([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e5ba2a44-4a39-4881-8c02-2f3fc0a67a5a
+		dataCategory: Years
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Year
+
+	column NroMes = MONTH([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 40928180-f1df-4216-a116-5242a539d6d9
+		dataCategory: MonthOfYear
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = MonthNumber
+
+	column Mes = FORMAT([Date], "MMMM")
+		dataType: string
+		isHidden
+		lineageTag: c7f2f78c-b1fa-4d94-a849-1eb3a45d32cb
+		dataCategory: Months
+		summarizeBy: none
+		sortByColumn: NroMes
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Month
+
+	column NroTrimestre = INT(([NroMes] + 2) / 3)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c51cf9dd-7d23-415d-887a-8f1f7203a513
+		dataCategory: QuarterOfYear
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = QuarterNumber
+
+	column Trimestre = "Trim. " & [NroTrimestre]
+		dataType: string
+		isHidden
+		lineageTag: 1590211b-4c53-40bd-af30-94bd25dcccaa
+		dataCategory: Quarters
+		summarizeBy: none
+		sortByColumn: NroTrimestre
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Quarter
+
+	column Día = DAY([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a977303e-4334-442b-894e-7335e649c9cc
+		dataCategory: DayOfMonth
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Day
+
+	hierarchy 'Jerarquía de fechas'
+		lineageTag: d9eaccaa-06c2-4251-98ae-53fee8c1e6a7
+
+		level Año
+			lineageTag: edc27a43-a7fc-46d5-96c1-3dca579bcc07
+			column: Año
+
+		level Trimestre
+			lineageTag: af0068c0-4147-4786-b623-4f7bef53dbd3
+			column: Trimestre
+
+		level Mes
+			lineageTag: f0271106-8027-4a2f-a60b-292fd58a580c
+			column: Mes
+
+		level Día
+			lineageTag: 5c1240a0-32d6-423f-a06f-f803292da768
+			column: Día
+
+		annotation TemplateId = DateHierarchy
+
+	partition DateTableTemplate_18be690a-92c9-4bad-99ef-c6f6b9f1a810 = calculated
+		mode: import
+		source = Calendar(Date(2015,1,1), Date(2015,1,1))
+
+	annotation __PBI_TemplateDateTable = true
+
+	annotation DefaultItem = DateHierarchy
+

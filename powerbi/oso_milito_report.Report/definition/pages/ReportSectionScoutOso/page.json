@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "ReportSectionScoutOso",
+  "displayName": "01 · Scout Oso González",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "pageBinding": {
+    "name": "46c9f56b06c1e403b88a",
+    "type": "Default",
+    "parameters": []
+  }
+}

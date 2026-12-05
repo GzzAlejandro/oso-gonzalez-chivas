@@ -1,0 +1,273 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "812d46c9be6a943ba339",
+  "position": {
+    "x": 272,
+    "y": 240,
+    "z": 9000,
+    "height": 224,
+    "width": 480,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "barChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_chivas_partidos"
+                    }
+                  },
+                  "Property": "pareja_mediocampo"
+                }
+              },
+              "queryRef": "fact_chivas_partidos.pareja_mediocampo",
+              "nativeQueryRef": "pareja mediocampo",
+              "active": true,
+              "displayName": "pareja mediocampo"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas_DAX"
+                    }
+                  },
+                  "Property": "Partidos Jugados"
+                }
+              },
+              "queryRef": "_Medidas_DAX.Partidos Jugados",
+              "nativeQueryRef": "Partidos Jugados"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fact_chivas_partidos"
+                        }
+                      },
+                      "Property": "goles_favor"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "CountNonNull(fact_chivas_partidos.goles_favor)",
+              "nativeQueryRef": "Promedio de goles_favor"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas_DAX"
+                    }
+                  },
+                  "Property": "Goles Recibidos / Partido"
+                }
+              },
+              "queryRef": "_Medidas_DAX.Goles Recibidos / Partido",
+              "nativeQueryRef": "Goles Recibidos / Partido"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas_DAX"
+                    }
+                  },
+                  "Property": "xG / Partido (Liga MX)"
+                }
+              },
+              "queryRef": "_Medidas_DAX.xG / Partido (Liga MX)",
+              "nativeQueryRef": "xG / Partido (Liga MX)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas_DAX"
+                    }
+                  },
+                  "Property": "xGA / Partido (Liga MX)"
+                }
+              },
+              "queryRef": "_Medidas_DAX.xGA / Partido (Liga MX)",
+              "nativeQueryRef": "xGA / Partido (Liga MX)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas_DAX"
+                    }
+                  },
+                  "Property": "% Porterías a Cero"
+                }
+              },
+              "queryRef": "_Medidas_DAX.% Porterías a Cero",
+              "nativeQueryRef": "% Porterías a Cero"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas_DAX"
+                    }
+                  },
+                  "Property": "Puntos por Partido (PPP)"
+                }
+              },
+              "queryRef": "_Medidas_DAX.Puntos por Partido (PPP)",
+              "nativeQueryRef": "Puntos por Partido (PPP)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Medidas_DAX"
+                  }
+                },
+                "Property": "Puntos por Partido (PPP)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Medidas_DAX"
+                        }
+                      },
+                      "Property": "Color Barra Pareja Mediocampo"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "labelPosition": {
+              "expr": {
+                "Literal": {
+                  "Value": "'InsideEnd'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "3e1042cc54481d10762b",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas_DAX"
+              }
+            },
+            "Property": "Partidos Jugados"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "_",
+              "Entity": "_Medidas_DAX",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Comparison": {
+                  "ComparisonKind": 2,
+                  "Left": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "_"
+                        }
+                      },
+                      "Property": "Partidos Jugados"
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "3L"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

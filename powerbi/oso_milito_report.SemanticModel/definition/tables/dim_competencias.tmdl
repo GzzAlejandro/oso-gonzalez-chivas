@@ -1,0 +1,55 @@
+table dim_competencias
+	lineageTag: bf0191f0-0afb-4114-96f5-e66dd571b1b1
+
+	column torneo_id
+		dataType: string
+		lineageTag: 9a062cdc-0089-473b-bb79-4c93828abca2
+		summarizeBy: none
+		sourceColumn: torneo_id
+
+	column competencia
+		dataType: string
+		lineageTag: 9daaff2d-eff5-4d01-9d9c-b62c48f012a2
+		summarizeBy: none
+		sourceColumn: competencia
+
+	column torneo_nombre
+		dataType: string
+		lineageTag: 56dfff04-4c18-40d8-9964-01a81caf37c7
+		summarizeBy: none
+		sourceColumn: torneo_nombre
+
+	column tipo_torneo
+		dataType: string
+		lineageTag: 39158c58-1dd6-4673-85b3-c3dfbeba8e6c
+		summarizeBy: none
+		sourceColumn: tipo_torneo
+
+	column temporada
+		dataType: string
+		lineageTag: d4877398-0d1f-4e99-9bd4-740c166aa293
+		summarizeBy: none
+		sourceColumn: temporada
+
+	column era_default
+		dataType: string
+		lineageTag: 4684c469-e440-41a8-ad19-1578f95c7dad
+		summarizeBy: none
+		sourceColumn: era_default
+
+	column orden_cronologico
+		dataType: int64
+		lineageTag: d543ae7e-ce4c-460e-97f4-1c02aa37bc5c
+		summarizeBy: none
+		sourceColumn: orden_cronologico
+
+	partition Partition_dim_competencias = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(Text.TrimEnd(DataFolderPath, "\") & "\" & "dim_competencias.csv"), [Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"torneo_id", type text}, {"competencia", type text}, {"torneo_nombre", type text}, {"tipo_torneo", type text}, {"temporada", type text}, {"era_default", type text}, {"orden_cronologico", Int64.Type}})
+				in
+				    Tipos
+

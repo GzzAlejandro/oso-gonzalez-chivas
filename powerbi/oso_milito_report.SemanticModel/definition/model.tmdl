@@ -1,0 +1,42 @@
+model Model
+	culture: es-MX
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-MX
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["dim_calendario","dim_competencias","dim_oso_scout_card","fact_chivas_partidos","fact_oso_match_logs","fact_chivas_mediocentros_logs","fact_ligamx_mediocentros","agg_ligamx_top_mediocentros","agg_scouting_similitud_oso","fact_scouting_jovenes_chivas","fact_mediocentros_heatmap_coords","fact_chivas_tiros_espacial"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dim_calendario
+ref table dim_competencias
+ref table dim_oso_scout_card
+ref table fact_chivas_partidos
+ref table fact_oso_match_logs
+ref table fact_chivas_mediocentros_logs
+ref table fact_ligamx_mediocentros
+ref table agg_ligamx_top_mediocentros
+ref table agg_scouting_similitud_oso
+ref table fact_scouting_jovenes_chivas
+ref table fact_mediocentros_heatmap_coords
+ref table fact_chivas_tiros_espacial
+ref table DateTableTemplate_18be690a-92c9-4bad-99ef-c6f6b9f1a810
+ref table LocalDateTable_248c6f0e-237e-4b1e-aaf0-ba5e343f664b
+ref table LocalDateTable_80bea850-9626-4028-8807-0b3cf9ef8bd8
+ref table LocalDateTable_abed1578-cd20-4695-8d09-108974d89e32
+ref table LocalDateTable_4515e51f-b163-4184-a8e3-dc7a1c560ee6
+ref table LocalDateTable_2cbdda99-7331-4ecb-9755-9526f6e5d552
+ref table LocalDateTable_31bae0ae-49c2-48c7-869e-c231f33d9c5f
+ref table _Medidas_DAX
+ref table fact_radar_mediocentros
+ref table agg_ligamx_duplas_mediocentros
+ref table agg_panel3_shortlist_11
+ref table fact_panel3_radar_11
+ref table dim_panel3_fotos_hd
+
+ref cultureInfo es-MX
+

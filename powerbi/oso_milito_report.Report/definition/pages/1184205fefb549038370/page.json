@@ -1,0 +1,25 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "1184205fefb549038370",
+  "displayName": "03 · Benchmarking Liga MX & Relevos",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "pageBinding": {
+    "name": "cd38b9053caa6a06b6e1",
+    "type": "Default",
+    "parameters": []
+  },
+  "visualInteractions": [
+    {
+      "source": "1c2da768ab94ff3a2da0",
+      "target": "141165420683423f9e2a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "da79c016399455db59ae",
+      "target": "141165420683423f9e2a",
+      "type": "NoFilter"
+    }
+  ]
+}

@@ -1,0 +1,253 @@
+table dim_oso_scout_card
+	lineageTag: e2fcf8ea-d1ac-4c25-b6e0-e86a2e8be8e7
+
+	column player_id
+		dataType: int64
+		lineageTag: fa414108-e1fe-4abd-bd50-327d39465bd6
+		summarizeBy: sum
+		sourceColumn: player_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column jugador
+		dataType: string
+		lineageTag: 8ed62573-7679-4601-92b8-6889aaa7e910
+		summarizeBy: none
+		sourceColumn: jugador
+
+	column nombre_completo
+		dataType: string
+		lineageTag: 1ab98e5f-531a-460a-8c27-501acde4be0e
+		summarizeBy: none
+		sourceColumn: nombre_completo
+
+	column apodo
+		dataType: string
+		lineageTag: ed1f5e7e-3478-4c30-9aeb-a472fec3e1ff
+		summarizeBy: none
+		sourceColumn: apodo
+
+	column dorsal
+		dataType: string
+		lineageTag: b6976c5e-e01a-460d-8e95-32705af0391a
+		summarizeBy: none
+		sourceColumn: dorsal
+
+	column equipo
+		dataType: string
+		lineageTag: 3eec7bdb-8704-4e2c-a8e2-03f315ee193f
+		summarizeBy: none
+		sourceColumn: equipo
+
+	column logo_equipo_url
+		dataType: string
+		lineageTag: 37c11228-c717-4e74-b5a6-0d5571b992a4
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: logo_equipo_url
+
+	column logo_equipo_base64
+		dataType: string
+		lineageTag: ad85b8ee-56ed-4f54-a48d-f0ddf6a3b104
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: logo_equipo_base64
+
+	column foto_jugador_url
+		dataType: string
+		lineageTag: 3c3ac827-673d-4041-b4dd-d034c55bf69c
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: foto_jugador_url
+
+	column foto_jugador_base64
+		dataType: string
+		lineageTag: 66ecd6ea-ebcb-4d13-8050-513e6b0bf86d
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: foto_jugador_base64
+
+	column fecha_nacimiento
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 8337b022-5019-45e7-84e8-89166e9d39e9
+		summarizeBy: none
+		sourceColumn: fecha_nacimiento
+
+		variation Variation
+			isDefault
+			relationship: 35d65269-0f2d-484e-b643-132c50c1ab00
+			defaultHierarchy: LocalDateTable_248c6f0e-237e-4b1e-aaf0-ba5e343f664b.'Jerarquía de fechas'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column edad
+		dataType: int64
+		lineageTag: 3823fdaa-c11d-4592-a9b0-15a508c48af6
+		summarizeBy: sum
+		sourceColumn: edad
+
+		annotation SummarizationSetBy = Automatic
+
+	column estatura_cm
+		dataType: int64
+		lineageTag: 9eebbefc-d5eb-4971-9157-3a45a36bbdc9
+		summarizeBy: sum
+		sourceColumn: estatura_cm
+
+		annotation SummarizationSetBy = Automatic
+
+	column nacionalidad
+		dataType: string
+		lineageTag: bef1fcd0-a10e-4a04-9212-f291b5d2b056
+		summarizeBy: none
+		sourceColumn: nacionalidad
+
+	column posicion_principal
+		dataType: string
+		lineageTag: 7148762f-d7b3-494b-af53-6c2d762b11ea
+		summarizeBy: none
+		sourceColumn: posicion_principal
+
+	column arquetipo_tactico
+		dataType: string
+		lineageTag: 0de659d2-c9be-4d3a-9b83-91c3ceab5af7
+		summarizeBy: none
+		sourceColumn: arquetipo_tactico
+
+	column valor_mercado
+		dataType: string
+		lineageTag: 2d4a9644-22b3-435c-9633-46e665c4cfd3
+		summarizeBy: none
+		sourceColumn: valor_mercado
+
+	column fin_contrato
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 1838fade-035b-4263-a4b1-259e11d8be86
+		summarizeBy: none
+		sourceColumn: fin_contrato
+
+		variation Variation
+			isDefault
+			relationship: fc3d4860-0982-43b0-abd1-1efa6a7041f1
+			defaultHierarchy: LocalDateTable_80bea850-9626-4028-8807-0b3cf9ef8bd8.'Jerarquía de fechas'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column partidos_era_milito
+		dataType: int64
+		lineageTag: c4b4ac91-2517-4b54-9e66-b473e762725a
+		summarizeBy: sum
+		sourceColumn: partidos_era_milito
+
+		annotation SummarizationSetBy = Automatic
+
+	column titularidades_era_milito
+		dataType: int64
+		lineageTag: d9c3f989-e5e7-4a1d-85de-32c32813dddb
+		summarizeBy: sum
+		sourceColumn: titularidades_era_milito
+
+		annotation SummarizationSetBy = Automatic
+
+	column minutos_era_milito
+		dataType: int64
+		lineageTag: 94232300-8847-48ba-b1f5-7d278de927cf
+		summarizeBy: sum
+		sourceColumn: minutos_era_milito
+
+		annotation SummarizationSetBy = Automatic
+
+	column indice_ancla_milito
+		dataType: double
+		lineageTag: b39853b3-cdf3-405e-80ea-2a627e23525e
+		summarizeBy: sum
+		sourceColumn: indice_ancla_milito
+
+		annotation SummarizationSetBy = Automatic
+
+	column ranking_ancla_milito
+		dataType: int64
+		lineageTag: e3c35ddc-3a7a-4169-9fc9-ad12d76a9ae0
+		summarizeBy: sum
+		sourceColumn: ranking_ancla_milito
+
+		annotation SummarizationSetBy = Automatic
+
+	column indice_ancla_global
+		dataType: double
+		lineageTag: 264a322d-353a-4ee0-93ab-e272fcd7cee0
+		summarizeBy: sum
+		sourceColumn: indice_ancla_global
+
+		annotation SummarizationSetBy = Automatic
+
+	column ranking_ancla_global
+		dataType: int64
+		lineageTag: 7895bb76-191d-49af-8b8c-e0cdf006d4d1
+		summarizeBy: sum
+		sourceColumn: ranking_ancla_global
+
+		annotation SummarizationSetBy = Automatic
+
+	column ppp_con_govea
+		dataType: double
+		lineageTag: 4f37d74d-9ce3-4288-900d-8d92dd9a946f
+		summarizeBy: sum
+		sourceColumn: ppp_con_govea
+
+		annotation SummarizationSetBy = Automatic
+
+	column reduccion_tiros_z14_pct
+		dataType: string
+		lineageTag: 69636621-f80d-4868-99fc-93677fc06abc
+		summarizeBy: none
+		sourceColumn: reduccion_tiros_z14_pct
+
+	column radio_dispersion_m
+		dataType: double
+		lineageTag: d4b497ab-6af7-4f43-addb-88c42d8284f8
+		summarizeBy: sum
+		sourceColumn: radio_dispersion_m
+
+		annotation SummarizationSetBy = Automatic
+
+	column centroide_x_m
+		dataType: double
+		lineageTag: 0ab82666-b99e-44b4-886a-4dc30e2a3f4e
+		summarizeBy: sum
+		sourceColumn: centroide_x_m
+
+		annotation SummarizationSetBy = Automatic
+
+	column centroide_y_m
+		dataType: double
+		lineageTag: 16ba65d8-a6ac-4a64-a9e7-784afa16a9d3
+		summarizeBy: sum
+		sourceColumn: centroide_y_m
+
+		annotation SummarizationSetBy = Automatic
+
+	column fortalezas_clave
+		dataType: string
+		lineageTag: 6bb1c707-53e4-489f-a30b-7b5eef3eae1a
+		summarizeBy: none
+		sourceColumn: fortalezas_clave
+
+	column debilidades_clave
+		dataType: string
+		lineageTag: bd243b4b-9372-480d-be2e-e60c9ea96fca
+		summarizeBy: none
+		sourceColumn: debilidades_clave
+
+	partition Partition_dim_oso_scout_card = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(Text.TrimEnd(DataFolderPath, "\") & "\" & "dim_oso_scout_card.csv"), [Delimiter=",", Columns=32, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"player_id", Int64.Type}, {"jugador", type text}, {"nombre_completo", type text}, {"apodo", type text}, {"dorsal", type text}, {"equipo", type text}, {"logo_equipo_url", type text}, {"logo_equipo_base64", type text}, {"foto_jugador_url", type text}, {"foto_jugador_base64", type text}, {"fecha_nacimiento", type date}, {"edad", Int64.Type}, {"estatura_cm", Int64.Type}, {"nacionalidad", type text}, {"posicion_principal", type text}, {"arquetipo_tactico", type text}, {"valor_mercado", type text}, {"fin_contrato", type date}, {"partidos_era_milito", Int64.Type}, {"titularidades_era_milito", Int64.Type}, {"minutos_era_milito", Int64.Type}, {"indice_ancla_milito", type number}, {"ranking_ancla_milito", Int64.Type}, {"indice_ancla_global", type number}, {"ranking_ancla_global", Int64.Type}, {"ppp_con_govea", type number}, {"reduccion_tiros_z14_pct", type text}, {"radio_dispersion_m", type number}, {"centroide_x_m", type number}, {"centroide_y_m", type number}, {"fortalezas_clave", type text}, {"debilidades_clave", type text}})
+				in
+				    Tipos
+

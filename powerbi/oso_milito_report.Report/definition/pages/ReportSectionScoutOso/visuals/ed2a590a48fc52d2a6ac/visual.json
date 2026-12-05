@@ -1,0 +1,231 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "ed2a590a48fc52d2a6ac",
+  "position": {
+    "x": 272,
+    "y": 176,
+    "z": 7000,
+    "height": 160,
+    "width": 992,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas_DAX"
+                    }
+                  },
+                  "Property": "Oso PJ (Con Minutos)"
+                }
+              },
+              "queryRef": "_Medidas_DAX.Oso PJ (Con Minutos)",
+              "nativeQueryRef": "PJ (Con Minutos)",
+              "displayName": "PJ (Con Minutos)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas_DAX"
+                    }
+                  },
+                  "Property": "Oso % Titularidad"
+                }
+              },
+              "queryRef": "_Medidas_DAX.Oso % Titularidad",
+              "nativeQueryRef": "% Titularidad",
+              "displayName": "% Titularidad"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas_DAX"
+                    }
+                  },
+                  "Property": "Oso Titularidades"
+                }
+              },
+              "queryRef": "_Medidas_DAX.Oso Titularidades",
+              "nativeQueryRef": "Titularidades",
+              "displayName": "Titularidades"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas_DAX"
+                    }
+                  },
+                  "Property": "Oso Rating FotMob"
+                }
+              },
+              "queryRef": "_Medidas_DAX.Oso Rating FotMob",
+              "nativeQueryRef": "Rating FotMob",
+              "displayName": "Rating FotMob"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas_DAX"
+                    }
+                  },
+                  "Property": "Oso Tkl + Int / 90"
+                }
+              },
+              "queryRef": "_Medidas_DAX.Oso Tkl + Int / 90",
+              "nativeQueryRef": "Tkl + Int / 90",
+              "displayName": "Tkl + Int / 90"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas_DAX"
+                    }
+                  },
+                  "Property": "Oso Acciones Defensivas / 90"
+                }
+              },
+              "queryRef": "_Medidas_DAX.Oso Acciones Defensivas / 90",
+              "nativeQueryRef": "Acciones Defensivas / 90",
+              "displayName": "Acciones Defensivas / 90"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas_DAX"
+                    }
+                  },
+                  "Property": "Oso Pases Completados / 90"
+                }
+              },
+              "queryRef": "_Medidas_DAX.Oso Pases Completados / 90",
+              "nativeQueryRef": "Pases Completados / 90",
+              "displayName": "Pases Completados / 90"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas_DAX"
+                    }
+                  },
+                  "Property": "Oso % Precisión de Pase"
+                }
+              },
+              "queryRef": "_Medidas_DAX.Oso % Precisión de Pase",
+              "nativeQueryRef": "% Precisión de Pase",
+              "displayName": "% Precisión de Pase"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "layout": [
+        {
+          "properties": {
+            "style": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Cards'"
+                }
+              }
+            },
+            "orientation": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "showFixedSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "autoGrid": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "columnCount": {
+              "expr": {
+                "Literal": {
+                  "Value": "4L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "referenceLabelLayout": [
+        {
+          "properties": {
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'below'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "trendVisualLibrary": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

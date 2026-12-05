@@ -1,0 +1,1349 @@
+/// Tabla dedicada exclusivamente a medidas DAX del proyecto Oso González.
+table _Medidas_DAX
+	lineageTag: 26cc921a-e756-492b-bc3d-7297a8369ebe
+
+	/// Total de partidos oficiales filtrados en el contexto actual.
+	measure 'Partidos Jugados' = COUNTROWS(fact_chivas_partidos)
+		formatString: #,##0
+		displayFolder: 01. Impacto Colectivo On/Off
+		lineageTag: d5b227af-88f1-4c7d-9115-17c964d4e7af
+
+	/// Promedio de puntos sumados por partido (base 3-1-0).
+	measure 'Puntos por Partido (PPP)' = DIVIDE(SUM(fact_chivas_partidos[puntos]), [Partidos Jugados], BLANK())
+		formatString: 0.00
+		displayFolder: 01. Impacto Colectivo On/Off
+		lineageTag: c44339df-c510-4569-9c30-8f6faf33f733
+
+	/// Promedio de goles concedidos por Chivas.
+	measure 'Goles Recibidos / Partido' = DIVIDE(SUM(fact_chivas_partidos[goles_contra]), [Partidos Jugados], BLANK())
+		formatString: 0.00
+		displayFolder: 01. Impacto Colectivo On/Off
+		lineageTag: aa924b02-0352-456c-a3e9-7778329fed08
+
+	/// Goles esperados concedidos (xGA) ignorando partidos sin tracking xG.
+	measure 'xGA / Partido (Liga MX)' = AVERAGEX(FILTER(fact_chivas_partidos, NOT(ISBLANK(fact_chivas_partidos[xga_contra]))), fact_chivas_partidos[xga_contra])
+		formatString: 0.00
+		displayFolder: 01. Impacto Colectivo On/Off
+		lineageTag: f30f7e6e-a560-42e5-b327-f4fd9394a195
+
+	/// Goles esperados generados a favor en Liga MX.
+	measure 'xG / Partido (Liga MX)' = AVERAGEX(FILTER(fact_chivas_partidos, NOT(ISBLANK(fact_chivas_partidos[xg_favor]))), fact_chivas_partidos[xg_favor])
+		formatString: 0.00
+		displayFolder: 01. Impacto Colectivo On/Off
+		lineageTag: ffc442d4-2b12-49a7-9107-089ba2082b71
+
+	/// Porcentaje de partidos dejando la portería imbatida.
+	measure '% Porterías a Cero' = DIVIDE(SUM(fact_chivas_partidos[porteria_cero]), [Partidos Jugados], BLANK())
+		formatString: 0.0%
+		displayFolder: 01. Impacto Colectivo On/Off
+		lineageTag: 026c2e68-716b-4453-8384-6f79e4d99048
+
+	/// Puntos por partido de Chivas con Fernando González como titular.
+	measure 'PPP con Oso Titular' = CALCULATE([Puntos por Partido (PPP)], fact_chivas_partidos[oso_estatus] = "Titular")
+		formatString: 0.00
+		displayFolder: 01. Impacto Colectivo On/Off
+		lineageTag: 6ac6dbe9-3da5-4969-b8bc-714ab4fc0b90
+
+	/// Puntos por partido cuando el Oso no tuvo minutos.
+	measure 'PPP Sin Oso (Ausente)' = CALCULATE([Puntos por Partido (PPP)], fact_chivas_partidos[oso_estatus] = "Ausente")
+		formatString: 0.00
+		displayFolder: 01. Impacto Colectivo On/Off
+		lineageTag: 7b9399f2-64ad-4d74-8579-ddb61a7826f2
+
+	/// Diferencial neto en puntos por partido entre iniciar con Oso o sin él.
+	measure 'Diferencia PPP (Titular vs Ausente)' = IF(NOT(ISBLANK([PPP con Oso Titular])) && NOT(ISBLANK([PPP Sin Oso (Ausente)])), [PPP con Oso Titular] - [PPP Sin Oso (Ausente)], BLANK())
+		formatString: +0.00;-0.00;0.00
+		displayFolder: 01. Impacto Colectivo On/Off
+		lineageTag: af5d01ec-1e8d-4e11-b9b9-e476b0b649c0
+
+	/// Rendimiento colectivo de Chivas con la dupla titular Oso + Omar Govea.
+	measure 'PPP Doble Pivote Oso + Govea' = CALCULATE([Puntos por Partido (PPP)], fact_chivas_partidos[pareja_mediocampo] = "Oso + Omar Govea")
+		formatString: 0.00
+		displayFolder: 02. Doble Pivote y Sinergias
+		lineageTag: 39372906-f931-46c5-ad4f-c826c4b9d902
+
+	/// Rendimiento cuando el Oso inicia sin acompañante natural en base.
+	measure 'PPP Oso Pivote Único' = CALCULATE([Puntos por Partido (PPP)], fact_chivas_partidos[pareja_mediocampo] = "Oso (Pivote Único)")
+		formatString: 0.00
+		displayFolder: 02. Doble Pivote y Sinergias
+		lineageTag: c123db01-a0f3-48c0-91e0-1db150458ee2
+
+	/// Suma de minutos disputados por Fernando González.
+	measure 'Minutos Totales Oso' = SUM(fact_chivas_partidos[oso_minutos])
+		formatString: #,##0
+		displayFolder: 02. Doble Pivote y Sinergias
+		lineageTag: 75d2ff32-1813-46d9-9c67-a564052724da
+
+	/// Entradas más intercepciones por 90 min reales entre mediocentros de Chivas.
+	measure 'Tkl + Int / 90 (Logs Chivas)' = DIVIDE(SUM(fact_chivas_mediocentros_logs[tkl_plus_int]) * 90, SUM(fact_chivas_mediocentros_logs[minutos]), BLANK())
+		formatString: 0.00
+		displayFolder: 02. Doble Pivote y Sinergias
+		lineageTag: 848f4f1e-060a-43f3-8ab2-a3258409081f
+
+	/// Porcentaje de duelos terrestres ganados.
+	measure '% Duelos Terrestres Ganados' = DIVIDE(SUM(fact_chivas_mediocentros_logs[duelos_terrestres_ganados]), SUM(fact_chivas_mediocentros_logs[duelos_terrestres_totales]), BLANK())
+		formatString: 0.0%
+		displayFolder: 02. Doble Pivote y Sinergias
+		lineageTag: 370b9a6d-acd0-45db-b0e2-2d67f6bcd820
+
+	/// Precisión ponderada de pase por minutos y volumen de pases.
+	measure '% Precisión de Pase (Logs)' = DIVIDE(SUM(fact_chivas_mediocentros_logs[pases_cmp]), SUM(fact_chivas_mediocentros_logs[pases_att]), BLANK())
+		formatString: 0.0%
+		displayFolder: 02. Doble Pivote y Sinergias
+		lineageTag: 41c74222-36dc-47ab-855d-0c79200cab95
+
+	/// Índice Ancla 50/50 (Trabajo Físico + Equilibrio) del Oso en torneos de Liga MX.
+	measure 'Índice Ancla Oso (Liga MX)' = CALCULATE(AVERAGE(fact_ligamx_mediocentros[indice_ancla_global]), fact_ligamx_mediocentros[es_oso_gonzalez] = 1)
+		formatString: 0.0
+		displayFolder: 03. Benchmarking Liga MX
+		lineageTag: 619120b3-6e52-4933-9fb9-8bfa59ee474a
+
+	/// Percentil promedio del Oso en entradas + intercepciones por 90 min.
+	measure 'Percentil Tkl+Int Oso (Liga MX)' = CALCULATE(AVERAGE(fact_ligamx_mediocentros[tkl_plus_int_per90_pct_rank]), fact_ligamx_mediocentros[es_oso_gonzalez] = 1)
+		formatString: 0.0
+		displayFolder: 03. Benchmarking Liga MX
+		lineageTag: 1f685859-6e3b-4c83-b9c4-43844d059cd2
+
+	/// Similitud promedio de los 5 relevos más cercanos al perfil del Oso en Liga MX.
+	measure 'Similitud Promedio Top Clones' = CALCULATE(AVERAGE(agg_scouting_similitud_oso[similitud_con_oso_pct]), agg_scouting_similitud_oso[es_oso_gonzalez] = 0, agg_scouting_similitud_oso[similitud_rank] <= 6)
+		formatString: 0.0
+		displayFolder: 03. Benchmarking Liga MX
+		lineageTag: 5d175856-91e1-471e-ae4c-c8b05575eb98
+
+	/// Similitud promedio de los 5 mediocentros mexicanos elegibles por Chivas más parecidos al Oso.
+	measure 'Similitud Promedio Top 5 Mexicanos' = CALCULATE(AVERAGE(agg_scouting_similitud_oso[similitud_con_oso_pct]), agg_scouting_similitud_oso[es_oso_gonzalez] = 0, agg_scouting_similitud_oso[es_elegible_chivas] = 1, agg_scouting_similitud_oso[similitud_rank_mexicanos] <= 6)
+		formatString: 0.0
+		displayFolder: 03. Benchmarking Liga MX
+		lineageTag: 06139a38-3717-4ed6-8452-245f057b3dd5
+
+	/// Cantidad de mediocentros mexicanos Sub-23 calificados en Liga MX (>=900 min).
+	measure 'Candidatos Mexicanos Sub-23' = CALCULATE(COUNTROWS(agg_scouting_similitud_oso), agg_scouting_similitud_oso[es_elegible_chivas] = 1, agg_scouting_similitud_oso[es_sub23] = 1, agg_scouting_similitud_oso[es_oso_gonzalez] = 0)
+		formatString: #,##0
+		displayFolder: 03. Benchmarking Liga MX
+		lineageTag: d956f619-bb58-4bb0-b06e-875d4441d49b
+
+	/// Disparos rivales originados frente al área (Zona 14).
+	measure 'Tiros Concedidos en Zona 14' = CALCULATE(COUNTROWS(fact_chivas_tiros_espacial), fact_chivas_tiros_espacial[tipo_tiro] = "Concedido (Rival)", fact_chivas_tiros_espacial[es_zona_14] = 1)
+		formatString: #,##0
+		displayFolder: 04. Blindaje Espacial y Zona 14
+		lineageTag: 9c0c1079-e738-4fba-9c28-75834ef3d786
+
+	/// Tasa de tiros concedidos desde Zona 14 por cada 90 minutos reales del Oso en cancha (partidos con shotmap).
+	measure 'Tiros Zona 14 / 90 (Con Oso ON)' = VAR MinOn = SUMX(FILTER(fact_chivas_partidos, NOT(ISBLANK(fact_chivas_partidos[xg_favor]))), MIN(fact_chivas_partidos[oso_minutos], 90)) VAR TirosZ14On = CALCULATE([Tiros Concedidos en Zona 14], fact_chivas_tiros_espacial[oso_en_cancha_flag] = 1) RETURN DIVIDE(TirosZ14On * 90, MinOn, BLANK())
+		formatString: 0.00
+		displayFolder: 04. Blindaje Espacial y Zona 14
+		lineageTag: 00a4dd59-dd91-44c4-9f4a-41236be68795
+
+	/// Peligrosidad promedio (xG) por disparo concedido al rival.
+	measure 'xGA por Tiro Concedido' = DIVIDE(CALCULATE(SUM(fact_chivas_tiros_espacial[xg]), fact_chivas_tiros_espacial[tipo_tiro] = "Concedido (Rival)"), CALCULATE(COUNTROWS(fact_chivas_tiros_espacial), fact_chivas_tiros_espacial[tipo_tiro] = "Concedido (Rival)"), BLANK())
+		formatString: 0.000
+		displayFolder: 04. Blindaje Espacial y Zona 14
+		lineageTag: 5a141644-fa71-48de-be2d-d9f35ce5c6b5
+
+	/// Centroide longitudinal promedio (0-105m) de los toques filtrados.
+	measure 'Altura Promedio en Cancha (m)' = AVERAGE(fact_mediocentros_heatmap_coords[x])
+		formatString: 0.0
+		displayFolder: 04. Blindaje Espacial y Zona 14
+		lineageTag: 6b2ca232-8566-4d41-982a-de644e2879b2
+
+	/// Tarjeta ejecutiva SVG para incrustar en visual de Imagen/Tabla del panel Scout.
+	measure 'SVG Tarjeta Scout Oso' = VAR Nombre = SELECTEDVALUE(dim_oso_scout_card[jugador], "Fernando ""Oso"" González") VAR Dorsal = SELECTEDVALUE(dim_oso_scout_card[dorsal], "#28") VAR Arq = SELECTEDVALUE(dim_oso_scout_card[arquetipo_tactico], "Ancla Puro") VAR IndiceM = FORMAT(SELECTEDVALUE(dim_oso_scout_card[indice_ancla_milito], 66.4), "0.0") VAR RankM = SELECTEDVALUE(dim_oso_scout_card[ranking_ancla_milito], 14) VAR Edad = SELECTEDVALUE(dim_oso_scout_card[edad], 32) VAR Est = SELECTEDVALUE(dim_oso_scout_card[estatura_cm], 175) RETURN "data:image/svg+xml;utf8," & "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 180'>" & "<rect width='320' height='180' rx='12' fill='#0F172A' stroke='#334155'/>" & "<text x='16' y='28' fill='#F8FAFC' font-family='Segoe UI' font-size='15' font-weight='bold'>" & Nombre & " " & Dorsal & "</text>" & "<text x='16' y='48' fill='#38BDF8' font-family='Segoe UI' font-size='11'>Perfil: " & Arq & " | " & Edad & " años · " & Est & " cm</text>" & "<rect x='16' y='64' width='136' height='52' rx='8' fill='#1E293B'/>" & "<text x='26' y='84' fill='#94A3B8' font-family='Segoe UI' font-size='10'>ÍNDICE ANCLA (MILITO)</text>" & "<text x='26' y='106' fill='#FACC15' font-family='Segoe UI' font-size='18' font-weight='bold'>" & IndiceM & " (#" & RankM & " LMX)</text>" & "<rect x='164' y='64' width='140' height='52' rx='8' fill='#1E293B'/>" & "<text x='174' y='84' fill='#94A3B8' font-family='Segoe UI' font-size='10'>PPP OSO + GOVEA</text>" & "<text x='174' y='106' fill='#34D399' font-family='Segoe UI' font-size='18' font-weight='bold'>" & FORMAT([PPP Doble Pivote Oso + Govea], "0.00") & "</text>" & "<text x='16' y='146' fill='#CBD5E1' font-family='Segoe UI' font-size='10'>Blindaje Zona 14: -16.6% tiros | Dispersión: 24.6 m</text>" & "<text x='16' y='164' fill='#FB7185' font-family='Segoe UI' font-size='10'>Foco de mejora: Pase largo (47.0%, P7.8)</text>" & "</svg>"
+		displayFolder: 05. Visuales SVG Nativos
+		lineageTag: 51db4405-b3c4-4298-a647-6d3f21380b45
+		dataCategory: ImageUrl
+
+	/// Barra horizontal SVG por jugador para la tabla ranking Top 77 Liga MX.
+	measure 'SVG Barra Indice Ancla' = VAR Val = COALESCE(AVERAGE(agg_ligamx_top_mediocentros[indice_ancla_global]), 0) VAR W = ROUND(Val * 1.4, 0) VAR Col = IF(MAX(agg_ligamx_top_mediocentros[es_oso_gonzalez]) = 1, "#EF4444", "#38BDF8") RETURN "data:image/svg+xml;utf8," & "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 185 22'>" & "<rect x='0' y='4' width='140' height='14' rx='4' fill='#1E293B'/>" & "<rect x='0' y='4' width='" & W & "' height='14' rx='4' fill='" & Col & "'/>" & "<text x='146' y='15' fill='#E2E8F0' font-family='Segoe UI' font-size='11' font-weight='bold'>" & FORMAT(Val, "0.0") & "</text>" & "</svg>"
+		displayFolder: 05. Visuales SVG Nativos
+		lineageTag: 2d69c475-f3d2-49ef-b534-8d1c1c2522d6
+		dataCategory: ImageUrl
+
+	/// Partidos oficiales disputados por Fernando González con minutos jugados.
+	measure 'Oso PJ (Con Minutos)' = CALCULATE(COUNTROWS(fact_oso_match_logs), fact_oso_match_logs[minutos] > 0)
+		formatString: #,##0
+		displayFolder: 00. Estadísticas Individuales Oso
+		lineageTag: 71bcc4b6-7c4c-4581-89b1-dd12e40ecee9
+
+	/// Partidos iniciados en el XI titular por Fernando González.
+	measure 'Oso Titularidades' = CALCULATE(COUNTROWS(fact_oso_match_logs), fact_oso_match_logs[titular] = 1)
+		formatString: #,##0
+		displayFolder: 00. Estadísticas Individuales Oso
+		lineageTag: 66edb8a7-bf5f-469c-a036-03e4fb692c3a
+
+	/// Porcentaje de partidos jugados en los que inició como titular.
+	measure 'Oso % Titularidad' = DIVIDE([Oso Titularidades], [Oso PJ (Con Minutos)], BLANK())
+		formatString: 0.0%
+		displayFolder: 00. Estadísticas Individuales Oso
+		lineageTag: 1fb03f38-412e-4a95-9c12-3cbfc441c0c8
+
+	/// Total acumulado de minutos disputados en el contexto filtrado.
+	measure 'Oso Minutos Jugados' = SUM(fact_oso_match_logs[minutos])
+		formatString: #,##0
+		displayFolder: 00. Estadísticas Individuales Oso
+		lineageTag: b8d38969-b85f-4841-8938-a971c6b6bb6d
+
+	/// Promedio de minutos por partido jugado.
+	measure 'Oso Minutos / Partido' = DIVIDE([Oso Minutos Jugados], [Oso PJ (Con Minutos)], BLANK())
+		formatString: 0.0
+		displayFolder: 00. Estadísticas Individuales Oso
+		lineageTag: e094c1ae-4170-4c79-8d25-a12e25ab71f8
+
+	/// Calificación promedio de rendimiento partido a partido en FotMob.
+	measure 'Oso Rating FotMob' = AVERAGEX(FILTER(fact_oso_match_logs, NOT(ISBLANK(fact_oso_match_logs[rating]))), fact_oso_match_logs[rating])
+		formatString: 0.00
+		displayFolder: 00. Estadísticas Individuales Oso
+		lineageTag: fcba995f-854e-453d-bdcb-02326b74ee27
+
+	/// Entradas totales más intercepciones por cada 90 minutos con tracking Opta.
+	measure 'Oso Tkl + Int / 90' = DIVIDE(SUM(fact_oso_match_logs[tkl_plus_int]) * 90, CALCULATE(SUM(fact_oso_match_logs[minutos]), NOT(ISBLANK(fact_oso_match_logs[tkl_plus_int]))), BLANK())
+		formatString: 0.00
+		displayFolder: 00. Estadísticas Individuales Oso
+		lineageTag: 10bc376c-795c-44d6-8581-c7ec5c0741b3
+
+	/// Entradas realizadas por cada 90 minutos.
+	measure 'Oso Entradas / 90' = DIVIDE(SUM(fact_oso_match_logs[tkl_total]) * 90, CALCULATE(SUM(fact_oso_match_logs[minutos]), NOT(ISBLANK(fact_oso_match_logs[tkl_total]))), BLANK())
+		formatString: 0.00
+		displayFolder: 00. Estadísticas Individuales Oso
+		lineageTag: 647dae59-5c59-4b7b-b9d9-336ff10f724b
+
+	/// Intercepciones por cada 90 minutos.
+	measure 'Oso Intercepciones / 90' = DIVIDE(SUM(fact_oso_match_logs[intercepciones]) * 90, CALCULATE(SUM(fact_oso_match_logs[minutos]), NOT(ISBLANK(fact_oso_match_logs[intercepciones]))), BLANK())
+		formatString: 0.00
+		displayFolder: 00. Estadísticas Individuales Oso
+		lineageTag: db1a5d95-2590-4a00-902f-d926bd9053f0
+
+	/// Acciones defensivas totales (entradas, intercepciones, bloqueos, despejes) por 90 min.
+	measure 'Oso Acciones Defensivas / 90' = DIVIDE(SUM(fact_oso_match_logs[acciones_defensivas]) * 90, CALCULATE(SUM(fact_oso_match_logs[minutos]), NOT(ISBLANK(fact_oso_match_logs[acciones_defensivas]))), BLANK())
+		formatString: 0.00
+		displayFolder: 00. Estadísticas Individuales Oso
+		lineageTag: 588c6e7c-c22a-4e57-a588-95008333670c
+
+	/// Balones recuperados por cada 90 minutos.
+	measure 'Oso Recuperaciones / 90' = DIVIDE(SUM(fact_oso_match_logs[recuperaciones]) * 90, CALCULATE(SUM(fact_oso_match_logs[minutos]), NOT(ISBLANK(fact_oso_match_logs[recuperaciones]))), BLANK())
+		formatString: 0.00
+		displayFolder: 00. Estadísticas Individuales Oso
+		lineageTag: 28ffbea7-fae5-4fe9-9f3b-aad4ced69306
+
+	/// Suma de despejes y bloqueos de remate/pase por cada 90 minutos.
+	measure 'Oso Despejes + Bloqueos / 90' = DIVIDE((SUM(fact_oso_match_logs[despejes]) + SUM(fact_oso_match_logs[bloqueos])) * 90, CALCULATE(SUM(fact_oso_match_logs[minutos]), NOT(ISBLANK(fact_oso_match_logs[despejes]))), BLANK())
+		formatString: 0.00
+		displayFolder: 00. Estadísticas Individuales Oso
+		lineageTag: 5f785443-085c-45f9-90ec-c4f97a9852cb
+
+	/// Efectividad real ponderada en duelos terrestres.
+	measure 'Oso % Duelos Terrestres' = DIVIDE(SUM(fact_oso_match_logs[duelos_terrestres_ganados]), SUM(fact_oso_match_logs[duelos_terrestres_totales]), BLANK())
+		formatString: 0.0%
+		displayFolder: 00. Estadísticas Individuales Oso
+		lineageTag: fd7fe5ea-a7a7-4711-af2f-3aa9f56b6699
+
+	/// Efectividad real ponderada en duelos aéreos.
+	measure 'Oso % Duelos Aéreos' = DIVIDE(SUM(fact_oso_match_logs[duelos_aereos_ganados]), SUM(fact_oso_match_logs[duelos_aereos_totales]), BLANK())
+		formatString: 0.0%
+		displayFolder: 00. Estadísticas Individuales Oso
+		lineageTag: c58149bb-04a0-45de-aaab-41fa94deceec
+
+	/// Efectividad combinada en todos los duelos (terrestres + aéreos).
+	measure 'Oso % Duelos Totales' = DIVIDE(SUM(fact_oso_match_logs[duelos_terrestres_ganados]) + SUM(fact_oso_match_logs[duelos_aereos_ganados]), SUM(fact_oso_match_logs[duelos_terrestres_totales]) + SUM(fact_oso_match_logs[duelos_aereos_totales]), BLANK())
+		formatString: 0.0%
+		displayFolder: 00. Estadísticas Individuales Oso
+		lineageTag: e2fa4451-64a5-4dbc-9ff2-afbd7f87f177
+
+	/// Volumen de intervenciones con balón por cada 90 minutos.
+	measure 'Oso Toques / 90' = DIVIDE(SUM(fact_oso_match_logs[toques]) * 90, CALCULATE(SUM(fact_oso_match_logs[minutos]), NOT(ISBLANK(fact_oso_match_logs[toques]))), BLANK())
+		formatString: 0.0
+		displayFolder: 00. Estadísticas Individuales Oso
+		lineageTag: e98a5175-bfe9-4198-96fd-71d66c06a6eb
+
+	/// Pases precisos completados por cada 90 minutos.
+	measure 'Oso Pases Completados / 90' = DIVIDE(SUM(fact_oso_match_logs[pases_cmp]) * 90, CALCULATE(SUM(fact_oso_match_logs[minutos]), NOT(ISBLANK(fact_oso_match_logs[pases_cmp]))), BLANK())
+		formatString: 0.0
+		displayFolder: 00. Estadísticas Individuales Oso
+		lineageTag: 13c04ece-add6-4fa2-a310-24bb37dacb92
+
+	/// Precisión global de pase ponderada por pases intentados.
+	measure 'Oso % Precisión de Pase' = DIVIDE(SUM(fact_oso_match_logs[pases_cmp]), SUM(fact_oso_match_logs[pases_att]), BLANK())
+		formatString: 0.0%
+		displayFolder: 00. Estadísticas Individuales Oso
+		lineageTag: 15a5724d-af1d-4a2d-a260-b0c367396a8a
+
+	/// Pases enviados hacia el último tercio por cada 90 minutos.
+	measure 'Oso Pases Último Tercio / 90' = DIVIDE(SUM(fact_oso_match_logs[pases_ultimo_tercio]) * 90, CALCULATE(SUM(fact_oso_match_logs[minutos]), NOT(ISBLANK(fact_oso_match_logs[pases_ultimo_tercio]))), BLANK())
+		formatString: 0.0
+		displayFolder: 00. Estadísticas Individuales Oso
+		lineageTag: 39c88cdc-34a0-4798-825d-724734963227
+
+	/// Precisión en envíos largos (cambios de frente / juego directo).
+	measure 'Oso % Pase Largo' = DIVIDE(SUM(fact_oso_match_logs[balones_largos_cmp]), SUM(fact_oso_match_logs[balones_largos_att]), BLANK())
+		formatString: 0.0%
+		displayFolder: 00. Estadísticas Individuales Oso
+		lineageTag: 7fc96364-f2f9-42c3-8f63-f172b6722cc3
+
+	/// Pases largos completados por cada 90 minutos.
+	measure 'Oso Pases Largos Cmp / 90' = DIVIDE(SUM(fact_oso_match_logs[balones_largos_cmp]) * 90, CALCULATE(SUM(fact_oso_match_logs[minutos]), NOT(ISBLANK(fact_oso_match_logs[balones_largos_cmp]))), BLANK())
+		formatString: 0.00
+		displayFolder: 00. Estadísticas Individuales Oso
+		lineageTag: 2718faa7-f4ec-4910-a039-a458801c6cf9
+
+	/// Ocasiones generadas (pases clave) por cada 90 minutos.
+	measure 'Oso Ocasiones Creadas / 90' = DIVIDE(SUM(fact_oso_match_logs[ocasiones_creadas]) * 90, CALCULATE(SUM(fact_oso_match_logs[minutos]), NOT(ISBLANK(fact_oso_match_logs[ocasiones_creadas]))), BLANK())
+		formatString: 0.00
+		displayFolder: 00. Estadísticas Individuales Oso
+		lineageTag: 1272c24e-e57f-427f-bc4a-85a9cd5a5db2
+
+	/// Infracciones cometidas por cada 90 minutos.
+	measure 'Oso Faltas Cometidas / 90' = DIVIDE(SUM(fact_oso_match_logs[faltas_cometidas]) * 90, [Oso Minutos Jugados], BLANK())
+		formatString: 0.00
+		displayFolder: 00. Estadísticas Individuales Oso
+		lineageTag: 60c1b090-d949-45b1-ab8f-3e115fb36cac
+
+	/// Faltas recibidas (desahogo bajo presión) por cada 90 minutos.
+	measure 'Oso Faltas Recibidas / 90' = DIVIDE(SUM(fact_oso_match_logs[faltas_recibidas]) * 90, [Oso Minutos Jugados], BLANK())
+		formatString: 0.00
+		displayFolder: 00. Estadísticas Individuales Oso
+		lineageTag: 23c0f7ab-c504-4cb2-838e-2040164ae3f3
+
+	/// Amonestaciones acumuladas en el contexto filtrado.
+	measure 'Oso Tarjetas Amarillas' = SUM(fact_oso_match_logs[amarillas])
+		formatString: #,##0
+		displayFolder: 00. Estadísticas Individuales Oso
+		lineageTag: 4339490e-3980-47fa-b507-bf436f4790a1
+
+	/// Expulsiones acumuladas en el contexto filtrado.
+	measure 'Oso Tarjetas Rojas' = SUM(fact_oso_match_logs[rojas])
+		formatString: #,##0
+		displayFolder: 00. Estadísticas Individuales Oso
+		lineageTag: fabade32-a7b9-445b-810a-4937d67f18c8
+
+	/// Diferencial neto en puntos por partido entre iniciar con Oso o sin él.
+	measure 'Delta PPP (Titular vs Ausente)' = IF(NOT(ISBLANK([PPP con Oso Titular])) && NOT(ISBLANK([PPP Sin Oso (Ausente)])), [PPP con Oso Titular] - [PPP Sin Oso (Ausente)], BLANK())
+		formatString: +0.00;-0.00;0.00
+		displayFolder: 01. Impacto Colectivo On/Off
+		lineageTag: 09f4f1db-6f90-4a91-bbc2-0d8741c00f83
+
+	/// Conteo de toques del Oso González registrados en la zona filtrada.
+	measure 'Oso Toques en Zona' = CALCULATE(COUNTROWS(fact_mediocentros_heatmap_coords), fact_mediocentros_heatmap_coords[player_id] = 430764)
+		formatString: #,##0
+		displayFolder: 00. Estadísticas Individuales Oso
+		lineageTag: 69351417-b362-4add-91fe-d28f3c68e64a
+
+	/// Porcentaje normalizado de toques del Oso en cada cuadrante respecto a su total en la era/torneo filtrado.
+	measure 'Oso % Toques en Zona (Matriz)' = DIVIDE([Oso Toques en Zona], CALCULATE([Oso Toques en Zona], ALLSELECTED(fact_mediocentros_heatmap_coords[carril_campo], fact_mediocentros_heatmap_coords[tercio_campo], fact_mediocentros_heatmap_coords[zona_tactica_18], fact_mediocentros_heatmap_coords[zona_termica_54], fact_mediocentros_heatmap_coords[zona_synoptic_15])), BLANK())
+		formatString: 0.0%
+		displayFolder: 00. Estadísticas Individuales Oso
+		lineageTag: 3ec15155-7662-405f-bf71-1bbe1bb4ad7a
+
+	/// Pases precisos completados en valor absoluto (evita distorsiones /90 en suplencias muy cortas).
+	measure 'Oso Pases Completados (Partido)' = SUM(fact_oso_match_logs[pases_cmp])
+		formatString: #,##0
+		displayFolder: 00. Estadísticas Individuales Oso
+		lineageTag: 773d598e-c6b1-4eaf-a166-30c39265447b
+
+	/// Cancha completa SVG dinámica (18 zonas con degradado térmico y porcentaje) sin límite de puntos ni licencias externas.
+	measure 'SVG Mapa Calor Cancha Oso' =
+			VAR TotalToques = [Oso Toques en Zona]
+			VAR BaseZonas =
+			    ADDCOLUMNS(
+			        SUMMARIZE(
+			            FILTER(
+			                fact_mediocentros_heatmap_coords,
+			                fact_mediocentros_heatmap_coords[player_id] = 430764
+			            ),
+			            fact_mediocentros_heatmap_coords[zona_tactica_18]
+			        ),
+			        "@Cnt", CALCULATE(COUNTROWS(fact_mediocentros_heatmap_coords), fact_mediocentros_heatmap_coords[player_id] = 430764),
+			        "@ColX", VALUE(MID(fact_mediocentros_heatmap_coords[zona_tactica_18], 2, 1)),
+			        "@RowY", VALUE(MID(fact_mediocentros_heatmap_coords[zona_tactica_18], 4, 1))
+			    )
+			VAR MaxCnt = COALESCE(MAXX(BaseZonas, [@Cnt]), 1)
+			VAR RectsSvg =
+			    CONCATENATEX(
+			        BaseZonas,
+			        VAR Ratio = MIN(1, MAX(0, DIVIDE([@Cnt], MaxCnt, 0)))
+			        VAR PctTxt = SUBSTITUTE(FORMAT(DIVIDE([@Cnt], TotalToques, 0) * 100, "0.0"), ",", ".") & "%25"
+			        VAR R = MIN(255, MAX(0, IF(Ratio <= 0.33, INT(239 + (250 - 239) * (Ratio / 0.33)), IF(Ratio <= 0.66, INT(250 + (249 - 250) * ((Ratio - 0.33) / 0.33)), INT(249 + (200 - 249) * ((Ratio - 0.66) / 0.34))))))
+			        VAR G = MIN(255, MAX(0, IF(Ratio <= 0.33, INT(246 + (204 - 246) * (Ratio / 0.33)), IF(Ratio <= 0.66, INT(204 + (115 - 204) * ((Ratio - 0.33) / 0.33)), INT(115 + (16 - 115) * ((Ratio - 0.66) / 0.34))))))
+			        VAR B = MIN(255, MAX(0, IF(Ratio <= 0.33, INT(255 + (21 - 255) * (Ratio / 0.33)), IF(Ratio <= 0.66, INT(21 + (22 - 21) * ((Ratio - 0.33) / 0.33)), INT(22 + (46 - 22) * ((Ratio - 0.66) / 0.34))))))
+			        VAR X0 = ([@ColX] - 1) * 17.5
+			        VAR Y0 = IF([@RowY] = 1, 0, IF([@RowY] = 2, 22.67, 45.33))
+			        VAR H = IF([@RowY] = 2, 22.66, 22.67)
+			        VAR X0Txt = SUBSTITUTE(FORMAT(X0, "0.00"), ",", ".")
+			        VAR Y0Txt = SUBSTITUTE(FORMAT(Y0, "0.00"), ",", ".")
+			        VAR HTxt = SUBSTITUTE(FORMAT(H, "0.00"), ",", ".")
+			        VAR XMidTxt = SUBSTITUTE(FORMAT(X0 + 8.75, "0.00"), ",", ".")
+			        VAR YMidTxt = SUBSTITUTE(FORMAT(Y0 + H / 2 + 1.3, "0.00"), ",", ".")
+			        VAR TxtCol = IF(Ratio >= 0.68, "rgb(255,255,255)", "rgb(0,32,91)")
+			        VAR FillCol = "rgb(" & R & "," & G & "," & B & ")"
+			        RETURN
+			            "<rect x='" & X0Txt & "' y='" & Y0Txt & "' width='17.5' height='" & HTxt & "' fill='" & FillCol & "' stroke='rgb(203,213,225)' stroke-width='0.14'/>"
+			            & "<text x='" & XMidTxt & "' y='" & YMidTxt & "' fill='" & TxtCol & "' font-family='Segoe UI' font-size='3.5' font-weight='bold' text-anchor='middle'>" & PctTxt & "</text>",
+			        ""
+			    )
+			VAR PitchLines =
+			    "<g fill='none' stroke='rgb(0,32,91)' stroke-width='0.32' stroke-opacity='0.88'>"
+			    & "<rect x='0.16' y='0.16' width='104.68' height='67.68'/>"
+			    & "<line x1='52.5' y1='0.16' x2='52.5' y2='67.84'/>"
+			    & "<circle cx='52.5' cy='34' r='9.15'/>"
+			    & "<rect x='0.16' y='13.84' width='16.34' height='40.32'/>"
+			    & "<rect x='0.16' y='24.84' width='5.34' height='18.32'/>"
+			    & "<rect x='88.5' y='13.84' width='16.34' height='40.32'/>"
+			    & "<rect x='99.5' y='24.84' width='5.34' height='18.32'/>"
+			    & "<path d='M 16.50 26.69 A 9.15 9.15 0 0 1 16.50 41.31'/>"
+			    & "<path d='M 88.50 26.69 A 9.15 9.15 0 0 0 88.50 41.31'/>"
+			    & "</g>"
+			    & "<circle cx='52.5' cy='34' r='0.45' fill='rgb(0,32,91)'/>"
+			    & "<circle cx='11' cy='34' r='0.4' fill='rgb(0,32,91)'/>"
+			    & "<circle cx='94' cy='34' r='0.4' fill='rgb(0,32,91)'/>"
+			RETURN
+			    IF(
+			        ISBLANK(TotalToques) || TotalToques = 0,
+			        BLANK(),
+			        "data:image/svg+xml;utf8,"
+			        & "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 105 68'>"
+			        & "<rect x='0' y='0' width='105' height='68' fill='rgb(248,250,252)'/>"
+			        & RectsSvg
+			        & PitchLines
+			        & "</svg>"
+			    )
+		displayFolder: 05. Visuales SVG Nativos
+		lineageTag: 1dcfcc89-d0e0-4058-8413-4ac1c809d0ea
+		dataCategory: ImageUrl
+
+	/// Encabezado dinámico con la era, torneo de Liga MX, partidos y minutos activos del Oso.
+	measure 'Ficha Subtitulo Contexto' =
+			VAR EraTxt = IF(HASONEVALUE(fact_chivas_partidos[era_dt]), SELECTEDVALUE(fact_chivas_partidos[era_dt]), "Global (Ap24–Ap26)")
+			VAR TornTxt = IF(HASONEVALUE(dim_competencias[torneo_nombre]), SELECTEDVALUE(dim_competencias[torneo_nombre]), "Liga MX")
+			VAR Pj = COALESCE([Oso PJ (Con Minutos)], 0)
+			VAR Tit = COALESCE([Oso Titularidades], 0)
+			VAR Mins = COALESCE([Oso Minutos Jugados], 0)
+			RETURN
+			IF(
+			    Pj = 0,
+			    EraTxt & " · " & TornTxt & UNICHAR(10) & "0 partidos en esta selección.",
+			    EraTxt & " · " & TornTxt & UNICHAR(10) & Pj & " PJ (" & Tit & " tit.) · " & FORMAT(Mins, "#,##0") & " min"
+			)
+		displayFolder: 06. Ficha Dinámica Oso
+		lineageTag: 36bba348-b89e-479d-b678-f15de0cc8561
+
+	/// Bloque dinámico de fortalezas del Oso ajustado al filtro actual de era y competencia.
+	measure 'Ficha Fortalezas Dinamicas' =
+			VAR Pj = COALESCE([Oso PJ (Con Minutos)], 0)
+			VAR Pases90 = FORMAT([Oso Pases Completados / 90], "0.0")
+			VAR PctPase = FORMAT([Oso % Precisión de Pase], "0.0%")
+			VAR Ent90 = FORMAT([Oso Entradas / 90], "0.00")
+			VAR Int90 = FORMAT([Oso Intercepciones / 90], "0.00")
+			VAR AccDef = FORMAT([Oso Acciones Defensivas / 90], "0.00")
+			VAR Duelos = FORMAT([Oso % Duelos Totales], "0.0%")
+			VAR Nl = UNICHAR(10)
+			RETURN
+			IF(
+			    Pj = 0,
+			    "Sin registros en esta selección.",
+			    "• Pases Precisos/90: " & Pases90 & " (" & PctPase & ")" & Nl &
+			    "• Entradas/90: " & Ent90 & " · Interc./90: " & Int90 & Nl &
+			    "• Acc. Defensivas/90: " & AccDef & Nl &
+			    "• Duelos Totales: " & Duelos
+			)
+		displayFolder: 06. Ficha Dinámica Oso
+		lineageTag: a285bfb4-6746-41e7-b5b1-b9327dd79522
+
+	/// Bloque dinámico de áreas de mejora, pase largo y disciplina del Oso.
+	measure 'Ficha Debilidades Dinamicas' =
+			VAR Pj = COALESCE([Oso PJ (Con Minutos)], 0)
+			VAR LargoVal = [Oso % Pase Largo]
+			VAR Faltas90 = FORMAT([Oso Faltas Cometidas / 90], "0.00")
+			VAR Amar = FORMAT(COALESCE([Oso Tarjetas Amarillas], 0), "0")
+			VAR Roj = FORMAT(COALESCE([Oso Tarjetas Rojas], 0), "0")
+			VAR Ocas90 = FORMAT(COALESCE([Oso Ocasiones Creadas / 90], 0), "0.00")
+			VAR Nl = UNICHAR(10)
+			RETURN
+			IF(
+			    Pj = 0,
+			    "—",
+			    IF(ISBLANK(LargoVal), "• % Pase Largo: N/D", "• % Pase Largo: " & FORMAT(LargoVal, "0.0%")) & Nl &
+			    "• Faltas/90: " & Faltas90 & " (" & Amar & " TA · " & Roj & " TR)" & Nl &
+			    "• Ocasiones Creadas/90: " & Ocas90
+			)
+		displayFolder: 06. Ficha Dinámica Oso
+		lineageTag: c6b9e83c-8d8f-4d6d-8e9f-eff6d353cd7b
+
+	/// Calificación y ranking dinámico del Índice Ancla del Oso en Liga MX según la era seleccionada.
+	measure 'Ficha Indice Dinamico' =
+			VAR Pj = COALESCE([Oso PJ (Con Minutos)], 0)
+			VAR EraVal = IF(HASONEVALUE(fact_chivas_partidos[era_dt]), SELECTEDVALUE(fact_chivas_partidos[era_dt]), "Global")
+			VAR AlcObjetivo =
+			    SWITCH(
+			        EraVal,
+			        "Era Milito", "Era Milito (Ap25-Ap26)",
+			        "Pre-Milito", "Pre-Milito (Ap24-Cl25)",
+			        "Global (Ap24-Ap26)"
+			    )
+			VAR IndVal = CALCULATE(MAX(agg_ligamx_top_mediocentros[indice_ancla_global]), REMOVEFILTERS(agg_ligamx_top_mediocentros), agg_ligamx_top_mediocentros[alcance] = AlcObjetivo, agg_ligamx_top_mediocentros[es_oso_gonzalez] = 1)
+			VAR RankVal = CALCULATE(MIN(agg_ligamx_top_mediocentros[ranking_ancla]), REMOVEFILTERS(agg_ligamx_top_mediocentros), agg_ligamx_top_mediocentros[alcance] = AlcObjetivo, agg_ligamx_top_mediocentros[es_oso_gonzalez] = 1)
+			VAR UnivVal = CALCULATE(COUNTROWS(agg_ligamx_top_mediocentros), REMOVEFILTERS(agg_ligamx_top_mediocentros), agg_ligamx_top_mediocentros[alcance] = AlcObjetivo)
+			VAR EtqEra = SWITCH(EraVal, "Era Milito", "Era Milito", "Pre-Milito", "Pre-Milito", "Global LMX")
+			RETURN
+			IF(
+			    Pj = 0 || ISBLANK(IndVal),
+			    "Sin datos calificados en esta selección.",
+			    FORMAT(IndVal, "0.0") & " / 100 · #" & FORMAT(RankVal, "0") & " de " & FORMAT(UnivVal, "0") & " LMX (" & EtqEra & ")"
+			)
+		displayFolder: 06. Ficha Dinámica Oso
+		lineageTag: 4581e223-a6ba-4653-bb1c-eadd89975b5a
+
+	/// Ficha scout integral en un solo texto dinámico multilínea.
+	measure 'Ficha Completa Dinamica' =
+			[Ficha Subtitulo Contexto]
+			& UNICHAR(10) & UNICHAR(10) & "FORTALEZAS" & UNICHAR(10) & [Ficha Fortalezas Dinamicas]
+			& UNICHAR(10) & UNICHAR(10) & "ÁREAS DE ATENCIÓN" & UNICHAR(10) & [Ficha Debilidades Dinamicas]
+			& UNICHAR(10) & UNICHAR(10) & "ÍNDICE ANCLA" & UNICHAR(10) & [Ficha Indice Dinamico]
+		displayFolder: 06. Ficha Dinámica Oso
+		lineageTag: 5165e76b-16d5-40c9-9ecc-98fbb1a4d706
+
+	/// Percentil normalizado (0 a 100) del jugador respecto a mediocentros de Liga MX.
+	measure 'Radar Percentil (0-100)' = AVERAGE(fact_radar_mediocentros[percentil_0_100])
+		formatString: 0.0
+		displayFolder: 07. Gráfico de Radar
+		lineageTag: 62e5200c-6ff4-4bdd-9b47-83ece31c29a9
+
+	/// Valor real en unidades /90 o % para mostrar en el Tooltip del Gráfico de Radar.
+	measure 'Radar Valor Real (Tooltip)' = AVERAGE(fact_radar_mediocentros[valor_real])
+		formatString: 0.00
+		displayFolder: 07. Gráfico de Radar
+		lineageTag: 99b50699-21e0-4688-87d6-83e504a034ae
+
+	/// Serie fija del Oso González (percentil 0-100 por eje) reactiva a la era e inmune al slicer de jugador comparado.
+	measure 'Radar · Oso González' =
+			VAR EraVal = IF(HASONEVALUE(fact_chivas_partidos[era_dt]), SELECTEDVALUE(fact_chivas_partidos[era_dt]), "Global")
+			VAR AlcObjetivo =
+			    SWITCH(
+			        EraVal,
+			        "Era Milito", "Era Milito (Ap25-Ap26)",
+			        "Pre-Milito", "Pre-Milito (Ap24-Cl25)",
+			        "Global (Ap24-Ap26)"
+			    )
+			RETURN
+			IF(
+			    HASONEVALUE(fact_radar_mediocentros[eje_radar]),
+			    VAR EjeSel = SELECTEDVALUE(fact_radar_mediocentros[eje_radar])
+			    RETURN
+			    CALCULATE(
+			        AVERAGE(fact_radar_mediocentros[percentil_0_100]),
+			        ALL(fact_radar_mediocentros),
+			        fact_radar_mediocentros[eje_radar] = EjeSel,
+			        fact_radar_mediocentros[alcance] = AlcObjetivo,
+			        fact_radar_mediocentros[es_oso_gonzalez] = 1
+			    ),
+			    CALCULATE(
+			        AVERAGE(fact_radar_mediocentros[percentil_0_100]),
+			        ALL(fact_radar_mediocentros),
+			        fact_radar_mediocentros[alcance] = AlcObjetivo,
+			        fact_radar_mediocentros[es_oso_gonzalez] = 1
+			    )
+			)
+		formatString: 0.0
+		displayFolder: 07. Gráfico de Radar
+		lineageTag: 6acb5046-65a7-4fc7-9e42-a8891ed76e30
+
+	/// Serie de referencia Mediana Top 50 Liga MX (player_id = 0) reactiva a la era seleccionada.
+	measure 'Radar · Mediana Top 50 Liga MX' =
+			VAR EraVal = IF(HASONEVALUE(fact_chivas_partidos[era_dt]), SELECTEDVALUE(fact_chivas_partidos[era_dt]), "Global")
+			VAR AlcObjetivo =
+			    SWITCH(
+			        EraVal,
+			        "Era Milito", "Era Milito (Ap25-Ap26)",
+			        "Pre-Milito", "Pre-Milito (Ap24-Cl25)",
+			        "Global (Ap24-Ap26)"
+			    )
+			RETURN
+			IF(
+			    HASONEVALUE(fact_radar_mediocentros[eje_radar]),
+			    VAR EjeSel = SELECTEDVALUE(fact_radar_mediocentros[eje_radar])
+			    RETURN
+			    CALCULATE(
+			        AVERAGE(fact_radar_mediocentros[percentil_0_100]),
+			        ALL(fact_radar_mediocentros),
+			        fact_radar_mediocentros[eje_radar] = EjeSel,
+			        fact_radar_mediocentros[alcance] = AlcObjetivo,
+			        fact_radar_mediocentros[player_id] = 0
+			    ),
+			    CALCULATE(
+			        AVERAGE(fact_radar_mediocentros[percentil_0_100]),
+			        ALL(fact_radar_mediocentros),
+			        fact_radar_mediocentros[alcance] = AlcObjetivo,
+			        fact_radar_mediocentros[player_id] = 0
+			    )
+			)
+		formatString: 0.0
+		displayFolder: 07. Gráfico de Radar
+		lineageTag: d0b19106-0688-4460-853a-95d3976321e8
+
+	/// Serie de referencia promedio Élite Top 5 Ancla Liga MX (player_id = -1) reactiva a la era.
+	measure 'Radar · Élite Top 5 Liga MX' =
+			VAR EraVal = IF(HASONEVALUE(fact_chivas_partidos[era_dt]), SELECTEDVALUE(fact_chivas_partidos[era_dt]), "Global")
+			VAR AlcObjetivo =
+			    SWITCH(
+			        EraVal,
+			        "Era Milito", "Era Milito (Ap25-Ap26)",
+			        "Pre-Milito", "Pre-Milito (Ap24-Cl25)",
+			        "Global (Ap24-Ap26)"
+			    )
+			RETURN
+			IF(
+			    HASONEVALUE(fact_radar_mediocentros[eje_radar]),
+			    VAR EjeSel = SELECTEDVALUE(fact_radar_mediocentros[eje_radar])
+			    RETURN
+			    CALCULATE(
+			        AVERAGE(fact_radar_mediocentros[percentil_0_100]),
+			        ALL(fact_radar_mediocentros),
+			        fact_radar_mediocentros[eje_radar] = EjeSel,
+			        fact_radar_mediocentros[alcance] = AlcObjetivo,
+			        fact_radar_mediocentros[player_id] = -1
+			    ),
+			    CALCULATE(
+			        AVERAGE(fact_radar_mediocentros[percentil_0_100]),
+			        ALL(fact_radar_mediocentros),
+			        fact_radar_mediocentros[alcance] = AlcObjetivo,
+			        fact_radar_mediocentros[player_id] = -1
+			    )
+			)
+		formatString: 0.0
+		displayFolder: 07. Gráfico de Radar
+		lineageTag: 0754cc8f-309d-44ce-8473-9a08862904bd
+
+	/// Serie del mediocentro seleccionado en el slicer (default Omar Govea en Era Milito/Global y Érick Gutiérrez en Pre-Milito), con respaldo automático entre alcances.
+	measure 'Radar · Jugador Comparado' =
+			VAR EraVal = IF(HASONEVALUE(fact_chivas_partidos[era_dt]), SELECTEDVALUE(fact_chivas_partidos[era_dt]), "Global")
+			VAR AlcObjetivo =
+			    SWITCH(
+			        EraVal,
+			        "Era Milito", "Era Milito (Ap25-Ap26)",
+			        "Pre-Milito", "Pre-Milito (Ap24-Cl25)",
+			        "Global (Ap24-Ap26)"
+			    )
+			VAR DefaultJug = IF(EraVal = "Pre-Milito", "Érick Gutiérrez", "Omar Govea")
+			VAR JugSel = IF(HASONEVALUE(fact_radar_mediocentros[jugador]), SELECTEDVALUE(fact_radar_mediocentros[jugador]), DefaultJug)
+			RETURN
+			IF(
+			    HASONEVALUE(fact_radar_mediocentros[eje_radar]),
+			    VAR EjeSel = SELECTEDVALUE(fact_radar_mediocentros[eje_radar])
+			    VAR ValEra =
+			        CALCULATE(
+			            AVERAGE(fact_radar_mediocentros[percentil_0_100]),
+			            ALL(fact_radar_mediocentros),
+			            fact_radar_mediocentros[eje_radar] = EjeSel,
+			            fact_radar_mediocentros[alcance] = AlcObjetivo,
+			            fact_radar_mediocentros[jugador] = JugSel
+			        )
+			    VAR ValGlobal =
+			        CALCULATE(
+			            AVERAGE(fact_radar_mediocentros[percentil_0_100]),
+			            ALL(fact_radar_mediocentros),
+			            fact_radar_mediocentros[eje_radar] = EjeSel,
+			            fact_radar_mediocentros[alcance] = "Global (Ap24-Ap26)",
+			            fact_radar_mediocentros[jugador] = JugSel
+			        )
+			    VAR ValAny =
+			        CALCULATE(
+			            AVERAGE(fact_radar_mediocentros[percentil_0_100]),
+			            ALL(fact_radar_mediocentros),
+			            fact_radar_mediocentros[eje_radar] = EjeSel,
+			            fact_radar_mediocentros[jugador] = JugSel
+			        )
+			    RETURN
+			    COALESCE(ValEra, ValGlobal, ValAny),
+			    VAR AvgEra =
+			        CALCULATE(
+			            AVERAGE(fact_radar_mediocentros[percentil_0_100]),
+			            ALL(fact_radar_mediocentros),
+			            fact_radar_mediocentros[alcance] = AlcObjetivo,
+			            fact_radar_mediocentros[jugador] = JugSel
+			        )
+			    VAR AvgGlobal =
+			        CALCULATE(
+			            AVERAGE(fact_radar_mediocentros[percentil_0_100]),
+			            ALL(fact_radar_mediocentros),
+			            fact_radar_mediocentros[alcance] = "Global (Ap24-Ap26)",
+			            fact_radar_mediocentros[jugador] = JugSel
+			        )
+			    VAR AvgAny =
+			        CALCULATE(
+			            AVERAGE(fact_radar_mediocentros[percentil_0_100]),
+			            ALL(fact_radar_mediocentros),
+			            fact_radar_mediocentros[jugador] = JugSel
+			        )
+			    RETURN
+			    COALESCE(AvgEra, AvgGlobal, AvgAny)
+			)
+		formatString: 0.0
+		displayFolder: 07. Gráfico de Radar
+		lineageTag: b5e98348-df89-4724-9177-1ec58ed1db20
+
+	/// Subtítulo dinámico para el título del Gráfico de Radar reflejando la era y jugador comparado.
+	measure 'Radar · Subtitulo Comparacion' =
+			VAR EraVal = IF(HASONEVALUE(fact_chivas_partidos[era_dt]), SELECTEDVALUE(fact_chivas_partidos[era_dt]), "Global")
+			VAR DefaultJug = IF(EraVal = "Pre-Milito", "Érick Gutiérrez", "Omar Govea")
+			VAR JugSel = IF(HASONEVALUE(fact_radar_mediocentros[jugador]), SELECTEDVALUE(fact_radar_mediocentros[jugador]), DefaultJug)
+			VAR EraSel = SWITCH(EraVal, "Era Milito", "Era Milito", "Pre-Milito", "Pre-Milito", "Global Liga MX")
+			RETURN
+			"Oso González vs. Mediana Top 50 vs. " & JugSel & " · " & EraSel & " (Percentil 0–100)"
+		displayFolder: 07. Gráfico de Radar
+		lineageTag: 1abfabce-fb8a-411a-9e69-590a0e9dab68
+
+	/// Minutos totales disputados por cada mediocampista en Liga MX.
+	measure 'Minutos Jugados (Logs Chivas)' = SUM(fact_chivas_mediocentros_logs[minutos])
+		formatString: #,##0
+		displayFolder: 02. Doble Pivote y Sinergias
+		lineageTag: 4485c253-f6d4-4a61-b630-f6fc08fc365f
+
+	/// Acciones defensivas totales por 90 minutos entre mediocentros de Chivas.
+	measure 'Acciones Defensivas / 90 (Logs Chivas)' = DIVIDE(SUM(fact_chivas_mediocentros_logs[acciones_defensivas]) * 90, SUM(fact_chivas_mediocentros_logs[minutos]), BLANK())
+		formatString: 0.00
+		displayFolder: 02. Doble Pivote y Sinergias
+		lineageTag: 58a09dca-708d-4d68-ba70-c237346adacc
+
+	/// Pases progresivos al último tercio por 90 minutos entre mediocentros de Chivas.
+	measure 'Pases Último Tercio / 90 (Logs Chivas)' = DIVIDE(SUM(fact_chivas_mediocentros_logs[pases_ultimo_tercio]) * 90, SUM(fact_chivas_mediocentros_logs[minutos]), BLANK())
+		formatString: 0.00
+		displayFolder: 02. Doble Pivote y Sinergias
+		lineageTag: 7fd2db93-7bdc-451c-9649-ab74608a03e2
+
+	/// Ocasiones de gol generadas por 90 minutos entre mediocentros de Chivas.
+	measure 'Ocasiones Creadas / 90 (Logs Chivas)' = DIVIDE(SUM(fact_chivas_mediocentros_logs[ocasiones_creadas]) * 90, SUM(fact_chivas_mediocentros_logs[minutos]), BLANK())
+		formatString: 0.00
+		displayFolder: 02. Doble Pivote y Sinergias
+		lineageTag: b9cb41b2-1413-4dd5-be8f-b9b73dde9f5b
+
+	/// Calificación FotMob promedio ponderada por partido para mediocentros de Chivas.
+	measure 'Rating Promedio (Logs Chivas)' = AVERAGEX(FILTER(fact_chivas_mediocentros_logs, NOT(ISBLANK(fact_chivas_mediocentros_logs[rating]))), fact_chivas_mediocentros_logs[rating])
+		formatString: 0.00
+		displayFolder: 02. Doble Pivote y Sinergias
+		lineageTag: bd40db70-04a5-426d-b5a1-72fb8c52ba41
+
+	/// Regla hexadecimal para formato condicional fx destacando la dupla Oso + Omar Govea.
+	measure 'Color Barra Pareja Mediocampo' = SWITCH(SELECTEDVALUE(fact_chivas_partidos[pareja_mediocampo]), "Oso + Omar Govea", "#C8102E", "Sin Oso Titular", "#94A3B8", "#00205B")
+		displayFolder: 02. Doble Pivote y Sinergias
+		lineageTag: 4a1ce9a6-570a-48d4-9a7d-4478962ba877
+
+	/// Regla hexadecimal para formato condicional fx en el cuadrante Intra-Chivas.
+	measure 'Color Punto Mediocentro Chivas' = SWITCH(SELECTEDVALUE(fact_chivas_mediocentros_logs[jugador]), "Fernando ""Oso"" González", "#C8102E", "Omar Govea", "#00205B", "Luis Romo", "#D97706", "#64748B")
+		displayFolder: 02. Doble Pivote y Sinergias
+		lineageTag: 06b2396b-05cb-484d-ba72-57023daa5bb1
+
+	/// Tasa de tiros concedidos desde Zona 14 por cada 90 minutos sin el Oso en cancha (partidos con shotmap).
+	measure 'Tiros Zona 14 / 90 (Sin Oso OFF)' = VAR MinOff = SUMX(FILTER(fact_chivas_partidos, NOT(ISBLANK(fact_chivas_partidos[xg_favor]))), 90 - MIN(fact_chivas_partidos[oso_minutos], 90)) VAR TirosZ14Off = CALCULATE([Tiros Concedidos en Zona 14], fact_chivas_tiros_espacial[oso_en_cancha_flag] = 0) RETURN DIVIDE(TirosZ14Off * 90, MinOff, BLANK())
+		formatString: 0.00
+		displayFolder: 04. Blindaje Espacial y Zona 14
+		lineageTag: 3115aa40-171c-4583-a9b6-d9f0f21adadb
+
+	/// Variación porcentual en volumen de disparos concedidos en Zona 14 con el Oso ON vs OFF.
+	measure '% Reducción Tiros Zona 14 (ON vs OFF)' = VAR OnRate = [Tiros Zona 14 / 90 (Con Oso ON)] VAR OffRate = [Tiros Zona 14 / 90 (Sin Oso OFF)] RETURN DIVIDE(OnRate - OffRate, OffRate, BLANK())
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 04. Blindaje Espacial y Zona 14
+		lineageTag: 53113e7a-188b-4885-856d-0ebfcf22aa0f
+
+	/// Goles esperados concedidos (xGA) por cada 90 minutos reales con el Oso en cancha.
+	measure 'xGA / 90 (Con Oso ON)' = VAR MinOn = SUMX(FILTER(fact_chivas_partidos, NOT(ISBLANK(fact_chivas_partidos[xg_favor]))), MIN(fact_chivas_partidos[oso_minutos], 90)) VAR XgaOn = CALCULATE(SUM(fact_chivas_tiros_espacial[xg]), fact_chivas_tiros_espacial[tipo_tiro] = "Concedido (Rival)", fact_chivas_tiros_espacial[oso_en_cancha_flag] = 1) RETURN DIVIDE(XgaOn * 90, MinOn, BLANK())
+		formatString: 0.00
+		displayFolder: 04. Blindaje Espacial y Zona 14
+		lineageTag: acbc0bee-7447-4216-bc4e-87fdef34f06d
+
+	/// Goles esperados concedidos (xGA) por cada 90 minutos reales sin el Oso en cancha.
+	measure 'xGA / 90 (Sin Oso OFF)' = VAR MinOff = SUMX(FILTER(fact_chivas_partidos, NOT(ISBLANK(fact_chivas_partidos[xg_favor]))), 90 - MIN(fact_chivas_partidos[oso_minutos], 90)) VAR XgaOff = CALCULATE(SUM(fact_chivas_tiros_espacial[xg]), fact_chivas_tiros_espacial[tipo_tiro] = "Concedido (Rival)", fact_chivas_tiros_espacial[oso_en_cancha_flag] = 0) RETURN DIVIDE(XgaOff * 90, MinOff, BLANK())
+		formatString: 0.00
+		displayFolder: 04. Blindaje Espacial y Zona 14
+		lineageTag: 287c5954-2818-4f84-a3a3-eb597390c8e1
+
+	/// Total de disparos rivales concedidos por cada 90 minutos reales con el Oso en cancha.
+	measure 'Tiros Concedidos / 90 (Con Oso ON)' = VAR MinOn = SUMX(FILTER(fact_chivas_partidos, NOT(ISBLANK(fact_chivas_partidos[xg_favor]))), MIN(fact_chivas_partidos[oso_minutos], 90)) VAR TirosOn = CALCULATE(COUNTROWS(fact_chivas_tiros_espacial), fact_chivas_tiros_espacial[tipo_tiro] = "Concedido (Rival)", fact_chivas_tiros_espacial[oso_en_cancha_flag] = 1) RETURN DIVIDE(TirosOn * 90, MinOn, BLANK())
+		formatString: 0.00
+		displayFolder: 04. Blindaje Espacial y Zona 14
+		lineageTag: a50ddc2b-2f04-4be4-b97f-36e899f99967
+
+	/// Total de disparos rivales concedidos por cada 90 minutos reales sin el Oso en cancha.
+	measure 'Tiros Concedidos / 90 (Sin Oso OFF)' = VAR MinOff = SUMX(FILTER(fact_chivas_partidos, NOT(ISBLANK(fact_chivas_partidos[xg_favor]))), 90 - MIN(fact_chivas_partidos[oso_minutos], 90)) VAR TirosOff = CALCULATE(COUNTROWS(fact_chivas_tiros_espacial), fact_chivas_tiros_espacial[tipo_tiro] = "Concedido (Rival)", fact_chivas_tiros_espacial[oso_en_cancha_flag] = 0) RETURN DIVIDE(TirosOff * 90, MinOff, BLANK())
+		formatString: 0.00
+		displayFolder: 04. Blindaje Espacial y Zona 14
+		lineageTag: 0af6bcdc-1ae0-47d9-957c-112ea349c11c
+
+	/// Encabezado dinámico de la barra lateral del Panel 2 con era y muestra de partidos.
+	measure 'P2 Subtitulo Colectivo' =
+			VAR EraTxt = IF(HASONEVALUE(fact_chivas_partidos[era_dt]), SELECTEDVALUE(fact_chivas_partidos[era_dt]), "Global (Ap24–Ap26)")
+			VAR PjTot = COALESCE([Partidos Jugados], 0)
+			VAR PjTit = COALESCE(CALCULATE(COUNTROWS(fact_chivas_partidos), fact_chivas_partidos[oso_estatus] = "Titular"), 0)
+			RETURN
+			EraTxt & " · Liga MX" & UNICHAR(10) & PjTot & " PJ (" & PjTit & " con Oso titular)"
+		displayFolder: 08. Ficha Colectiva Panel 2
+		lineageTag: 873f0d5d-fff5-4ea3-bcfa-827a6bcc793b
+
+	/// Bloque dinámico On/Off colectivo de Chivas (4 líneas compactas alineadas al formato del Panel 1).
+	measure 'P2 Bloque Impacto OnOff' =
+			VAR Nl = UNICHAR(10)
+			VAR PjTit = COALESCE(CALCULATE(COUNTROWS(fact_chivas_partidos), fact_chivas_partidos[oso_estatus] = "Titular"), 0)
+			VAR PjAus = COALESCE(CALCULATE(COUNTROWS(fact_chivas_partidos), fact_chivas_partidos[oso_estatus] = "Ausente"), 0)
+			VAR PjSup = COALESCE(CALCULATE(COUNTROWS(fact_chivas_partidos), fact_chivas_partidos[oso_estatus] = "Suplente"), 0)
+			VAR PppTit = [PPP con Oso Titular]
+			VAR PppAus = [PPP Sin Oso (Ausente)]
+			VAR PppSup = CALCULATE([Puntos por Partido (PPP)], fact_chivas_partidos[oso_estatus] = "Suplente")
+			VAR DiffPpp = PppTit - PppAus
+			VAR CsTit = CALCULATE([% Porterías a Cero], fact_chivas_partidos[oso_estatus] = "Titular")
+			VAR CsAus = CALCULATE([% Porterías a Cero], fact_chivas_partidos[oso_estatus] = "Ausente")
+			RETURN
+			"• Titular (" & PjTit & " PJ): " & FORMAT(PppTit, "0.00") & " PPP · " & FORMAT(CsTit, "0.0%") & " CS" & Nl &
+			"• Ausente (" & PjAus & " PJ): " & FORMAT(PppAus, "0.00") & " PPP · " & FORMAT(CsAus, "0.0%") & " CS" & Nl &
+			"• Diferencial Neto: " & FORMAT(DiffPpp, "+0.00;-0.00;0.00") & " PPP" & Nl &
+			"• Suplente (" & PjSup & " PJ): " & FORMAT(PppSup, "0.00") & " PPP (cierre)"
+		displayFolder: 08. Ficha Colectiva Panel 2
+		lineageTag: 51570932-9240-4fe6-9c54-c7ab2c42a845
+
+	/// Bloque dinámico de sinergia del doble pivote y división del trabajo en Chivas (3 líneas compactas).
+	measure 'P2 Bloque Doble Pivote' =
+			VAR Nl = UNICHAR(10)
+			VAR EraVal = IF(HASONEVALUE(fact_chivas_partidos[era_dt]), SELECTEDVALUE(fact_chivas_partidos[era_dt]), "Global")
+			VAR ParejaTop = IF(EraVal = "Pre-Milito", "Oso + Érick Gutiérrez", "Oso + Omar Govea")
+			VAR ParejaCorta = IF(EraVal = "Pre-Milito", "Oso + Guti", "Oso + Govea")
+			VAR SocioNom = IF(EraVal = "Pre-Milito", "Érick Gutiérrez", "Omar Govea")
+			VAR SocioCorto = IF(EraVal = "Pre-Milito", "Guti", "Govea")
+			VAR PjPar = COALESCE(CALCULATE(COUNTROWS(fact_chivas_partidos), fact_chivas_partidos[pareja_mediocampo] = ParejaTop), 0)
+			VAR PppPar = CALCULATE([Puntos por Partido (PPP)], fact_chivas_partidos[pareja_mediocampo] = ParejaTop)
+			VAR OsoDef = CALCULATE([Acciones Defensivas / 90 (Logs Chivas)], fact_chivas_mediocentros_logs[jugador] = "Fernando ""Oso"" González")
+			VAR SocioDef = CALCULATE([Acciones Defensivas / 90 (Logs Chivas)], fact_chivas_mediocentros_logs[jugador] = SocioNom)
+			VAR SocioPase = CALCULATE([% Precisión de Pase (Logs)], fact_chivas_mediocentros_logs[jugador] = SocioNom)
+			RETURN
+			"• " & ParejaCorta & ": " & FORMAT(PppPar, "0.00") & " PPP (" & PjPar & " PJ)" & Nl &
+			"• Oso ancla: " & FORMAT(OsoDef, "0.00") & " Acc.Def/90" & Nl &
+			"• " & SocioCorto & ": " & FORMAT(SocioPase, "0.0%") & " pase · " & FORMAT(SocioDef, "0.00") & " Def/90"
+		displayFolder: 08. Ficha Colectiva Panel 2
+		lineageTag: 694571cd-dd0b-40a3-b450-a966fb3ea71d
+
+	/// Línea única dinámica de cierre del blindaje en Zona 14 equivalente al Índice Ancla del Panel 1.
+	measure 'P2 Bloque Blindaje Zona 14' =
+			VAR Z14On = [Tiros Zona 14 / 90 (Con Oso ON)]
+			VAR Z14Off = [Tiros Zona 14 / 90 (Sin Oso OFF)]
+			VAR RedPct = [% Reducción Tiros Zona 14 (ON vs OFF)]
+			RETURN
+			FORMAT(RedPct, "+0.0%;-0.0%;0.0%") & " tiros Z14 · " & FORMAT(Z14On, "0.00") & " vs " & FORMAT(Z14Off, "0.00") & "/90"
+		displayFolder: 08. Ficha Colectiva Panel 2
+		lineageTag: 992c7652-0b96-4844-9766-95e3134e6553
+
+	/// Ficha colectiva integral del Panel 2 en un solo texto multilínea dinámico (sin sesgos).
+	measure 'P2 Ficha Completa Colectiva' =
+			[P2 Subtitulo Colectivo]
+			& UNICHAR(10) & UNICHAR(10) & "VS. OTROS DÚOS EN CHIVAS" & UNICHAR(10) & [P2 Bloque Duos Chivas]
+			& UNICHAR(10) & UNICHAR(10) & "VS. DOBLES PIVOTES LIGA MX" & UNICHAR(10) & [P2 Bloque Duplas LigaMX]
+			& UNICHAR(10) & UNICHAR(10) & "BLINDAJE EN ZONA 14" & UNICHAR(10) & [P2 Bloque Blindaje Zona 14]
+		displayFolder: 08. Ficha Colectiva Panel 2
+		lineageTag: f92a0aa1-ccd6-4a9e-87ed-aec71d2b56ec
+
+	/// Índice Ancla combinado del doble pivote titular por club en Liga MX, filtrado por la era seleccionada.
+	measure 'Dupla LMX · Índice Ancla' =
+			VAR EraVal = IF(HASONEVALUE(fact_chivas_partidos[era_dt]), SELECTEDVALUE(fact_chivas_partidos[era_dt]), "Global")
+			VAR AlcObjetivo = SWITCH(EraVal, "Era Milito", "Era Milito (Ap25-Ap26)", "Pre-Milito", "Pre-Milito (Ap24-Cl25)", "Global (Ap24-Ap26)")
+			RETURN
+			CALCULATE(AVERAGE(agg_ligamx_duplas_mediocentros[indice_ancla_dupla]), agg_ligamx_duplas_mediocentros[alcance] = AlcObjetivo)
+		formatString: 0.0
+		displayFolder: 02. Doble Pivote y Sinergias
+		lineageTag: 5b19db8a-d0e3-42b7-aeb0-8c9e7e102659
+
+	/// Pases precisos por 90 min combinados de los dos pivotes principales de cada club de Liga MX.
+	measure 'Dupla LMX · Pases Precisos / 90' =
+			VAR EraVal = IF(HASONEVALUE(fact_chivas_partidos[era_dt]), SELECTEDVALUE(fact_chivas_partidos[era_dt]), "Global")
+			VAR AlcObjetivo = SWITCH(EraVal, "Era Milito", "Era Milito (Ap25-Ap26)", "Pre-Milito", "Pre-Milito (Ap24-Cl25)", "Global (Ap24-Ap26)")
+			RETURN
+			CALCULATE(AVERAGE(agg_ligamx_duplas_mediocentros[pases_precisos_90_dupla]), agg_ligamx_duplas_mediocentros[alcance] = AlcObjetivo)
+		formatString: 0.0
+		displayFolder: 02. Doble Pivote y Sinergias
+		lineageTag: ca98acd2-e85d-424d-bb55-2d1ab913af94
+
+	/// Entradas más intercepciones por 90 min combinadas del doble pivote por club en Liga MX.
+	measure 'Dupla LMX · Tkl + Int / 90' =
+			VAR EraVal = IF(HASONEVALUE(fact_chivas_partidos[era_dt]), SELECTEDVALUE(fact_chivas_partidos[era_dt]), "Global")
+			VAR AlcObjetivo = SWITCH(EraVal, "Era Milito", "Era Milito (Ap25-Ap26)", "Pre-Milito", "Pre-Milito (Ap24-Cl25)", "Global (Ap24-Ap26)")
+			RETURN
+			CALCULATE(AVERAGE(agg_ligamx_duplas_mediocentros[tkl_plus_int_90_dupla]), agg_ligamx_duplas_mediocentros[alcance] = AlcObjetivo)
+		formatString: 0.00
+		displayFolder: 02. Doble Pivote y Sinergias
+		lineageTag: 74c5e3d8-2306-4a45-8a87-8f2c85321271
+
+	/// Precisión promedio de pase de la dupla titular de cada club en Liga MX.
+	measure 'Dupla LMX · % Precisión Pase' =
+			VAR EraVal = IF(HASONEVALUE(fact_chivas_partidos[era_dt]), SELECTEDVALUE(fact_chivas_partidos[era_dt]), "Global")
+			VAR AlcObjetivo = SWITCH(EraVal, "Era Milito", "Era Milito (Ap25-Ap26)", "Pre-Milito", "Pre-Milito (Ap24-Cl25)", "Global (Ap24-Ap26)")
+			RETURN
+			DIVIDE(CALCULATE(AVERAGE(agg_ligamx_duplas_mediocentros[pases_cmp_pct_dupla]), agg_ligamx_duplas_mediocentros[alcance] = AlcObjetivo), 100, BLANK())
+		formatString: 0.0%
+		displayFolder: 02. Doble Pivote y Sinergias
+		lineageTag: 3d9ff59a-368b-4a9b-8c56-f8b3afd94600
+
+	/// Minutos totales sumados entre los dos pivotes principales de cada club en el alcance.
+	measure 'Dupla LMX · Minutos Combinados' =
+			VAR EraVal = IF(HASONEVALUE(fact_chivas_partidos[era_dt]), SELECTEDVALUE(fact_chivas_partidos[era_dt]), "Global")
+			VAR AlcObjetivo = SWITCH(EraVal, "Era Milito", "Era Milito (Ap25-Ap26)", "Pre-Milito", "Pre-Milito (Ap24-Cl25)", "Global (Ap24-Ap26)")
+			RETURN
+			CALCULATE(SUM(agg_ligamx_duplas_mediocentros[minutos_combinados]), agg_ligamx_duplas_mediocentros[alcance] = AlcObjetivo)
+		formatString: #,##0
+		displayFolder: 02. Doble Pivote y Sinergias
+		lineageTag: 786d0fc9-284e-4e16-a0b5-41ccb9700619
+
+	/// Jerarquía de color hexadecimal: Chivas en Rojo (#C8102E), rivales Top en Azul Marino (#00205B) y resto de la liga en Gris Pizarra (#CBD5E1).
+	measure 'Color Dupla Liga MX' =
+			VAR ClubSel = SELECTEDVALUE(agg_ligamx_duplas_mediocentros[club])
+			RETURN
+			IF(
+			    MAX(agg_ligamx_duplas_mediocentros[es_chivas]) = 1,
+			    "#C8102E",
+			    IF(ClubSel IN { "Toluca", "Monterrey", "CF América", "Cruz Azul", "Tigres" }, "#00205B", "#CBD5E1")
+			)
+		displayFolder: 02. Doble Pivote y Sinergias
+		lineageTag: 0292aa3d-7982-4754-a01d-ef5cb3aec82e
+
+	/// Posición longitudinal promedio (0-105m) de cada mediocampista para graficar escalonamiento en cancha.
+	measure 'Centroide X Mediocentro (m)' = AVERAGE(fact_mediocentros_heatmap_coords[x])
+		formatString: 0.0
+		displayFolder: 04. Blindaje Espacial y Zona 14
+		lineageTag: afc43091-daaa-4e65-94c4-0d75fc01983c
+
+	/// Posición transversal promedio (0-68m) de cada mediocampista para graficar amplitud en cancha.
+	measure 'Centroide Y Mediocentro (m)' = AVERAGE(fact_mediocentros_heatmap_coords[y])
+		formatString: 0.0
+		displayFolder: 04. Blindaje Espacial y Zona 14
+		lineageTag: d7a8af5f-c2d6-4cbd-9349-330d1dd51b83
+
+	/// Volumen total de toques con balón para dimensionar el tamaño del punto en el mapa posicional.
+	measure 'Toques Mediocentro (Mapa)' = COUNTROWS(fact_mediocentros_heatmap_coords)
+		formatString: #,##0
+		displayFolder: 04. Blindaje Espacial y Zona 14
+		lineageTag: 9fc98023-f10f-4365-9841-61c6c2a0b07c
+
+	/// Regla hexadecimal para distinguir al Oso (Rojo), Govea (Azul) y Romo (Amarillo) sobre la cancha.
+	measure 'Color Mediocentro Mapa' = SWITCH(SELECTEDVALUE(fact_mediocentros_heatmap_coords[jugador]), "Fernando ""Oso"" González", "#C8102E", "Omar Govea", "#00205B", "Luis Romo", "#D97706", "#64748B")
+		displayFolder: 04. Blindaje Espacial y Zona 14
+		lineageTag: 2b7f9cce-d2c0-4e10-922c-bcd05df303ab
+
+	/// Comparativa de dúos reales de Chivas sin sesgo de muestra pequeña ni de Suplente/Ausente (4 líneas).
+	measure 'P2 Bloque Duos Chivas' =
+			VAR Nl = UNICHAR(10)
+			VAR EraVal = IF(HASONEVALUE(fact_chivas_partidos[era_dt]), SELECTEDVALUE(fact_chivas_partidos[era_dt]), "Global")
+			VAR PjGov = COALESCE(CALCULATE(COUNTROWS(fact_chivas_partidos), fact_chivas_partidos[pareja_mediocampo] = "Oso + Omar Govea"), 0)
+			VAR PppGov = CALCULATE([Puntos por Partido (PPP)], fact_chivas_partidos[pareja_mediocampo] = "Oso + Omar Govea")
+			VAR PjOtros = COALESCE(CALCULATE(COUNTROWS(fact_chivas_partidos), fact_chivas_partidos[oso_estatus] = "Titular", fact_chivas_partidos[pareja_mediocampo] <> "Oso + Omar Govea"), 0)
+			VAR PppOtros = CALCULATE([Puntos por Partido (PPP)], fact_chivas_partidos[oso_estatus] = "Titular", fact_chivas_partidos[pareja_mediocampo] <> "Oso + Omar Govea")
+			VAR PjRomo = COALESCE(CALCULATE(COUNTROWS(fact_chivas_partidos), fact_chivas_partidos[pareja_mediocampo] = "Oso + Luis Romo"), 0)
+			VAR PppRomo = CALCULATE([Puntos por Partido (PPP)], fact_chivas_partidos[pareja_mediocampo] = "Oso + Luis Romo")
+			VAR DiffGov = PppGov - PppOtros
+			VAR PjGut = COALESCE(CALCULATE(COUNTROWS(fact_chivas_partidos), fact_chivas_partidos[pareja_mediocampo] = "Oso + Érick Gutiérrez"), 0)
+			VAR PppGut = CALCULATE([Puntos por Partido (PPP)], fact_chivas_partidos[pareja_mediocampo] = "Oso + Érick Gutiérrez")
+			VAR PjBel = COALESCE(CALCULATE(COUNTROWS(fact_chivas_partidos), fact_chivas_partidos[pareja_mediocampo] = "Oso + Fernando Beltrán"), 0)
+			VAR PppBel = CALCULATE([Puntos por Partido (PPP)], fact_chivas_partidos[pareja_mediocampo] = "Oso + Fernando Beltrán")
+			VAR PjTit = COALESCE(CALCULATE(COUNTROWS(fact_chivas_partidos), fact_chivas_partidos[oso_estatus] = "Titular"), 0)
+			VAR PppTit = [PPP con Oso Titular]
+			RETURN
+			IF(
+			    EraVal = "Pre-Milito",
+			    "• Oso + Guti (" & PjGut & " PJ): " & FORMAT(PppGut, "0.00") & " PPP" & Nl &
+			    "• Oso + Beltrán (" & PjBel & " PJ): " & FORMAT(PppBel, "0.00") & " PPP" & Nl &
+			    "• Oso + Govea (" & PjGov & " PJ): " & FORMAT(PppGov, "0.00") & " PPP" & Nl &
+			    "• Base Oso Titular (" & PjTit & " PJ): " & FORMAT(PppTit, "0.00") & " PPP",
+			    "• Oso + Govea (" & PjGov & " PJ): " & FORMAT(PppGov, "0.00") & " PPP" & Nl &
+			    "• Otros socios (" & PjOtros & " PJ): " & FORMAT(PppOtros, "0.00") & " PPP" & Nl &
+			    "• Oso + Romo (" & PjRomo & " PJ): " & FORMAT(PppRomo, "0.00") & " PPP" & Nl &
+			    "• Ventaja Govea: " & FORMAT(DiffGov, "+0.00;-0.00;0.00") & " PPP vs otros"
+			)
+		displayFolder: 08. Ficha Colectiva Panel 2
+		lineageTag: 0314b510-385c-4356-b131-d7d102a204b4
+
+	/// Posicionamiento real del doble pivote de Chivas frente a los 19 clubes de Liga MX (3 líneas).
+	measure 'P2 Bloque Duplas LigaMX' =
+			VAR Nl = UNICHAR(10)
+			VAR EraVal = IF(HASONEVALUE(fact_chivas_partidos[era_dt]), SELECTEDVALUE(fact_chivas_partidos[era_dt]), "Global")
+			VAR AlcObjetivo =
+			    SWITCH(
+			        EraVal,
+			        "Era Milito", "Era Milito (Ap25-Ap26)",
+			        "Pre-Milito", "Pre-Milito (Ap24-Cl25)",
+			        "Global (Ap24-Ap26)"
+			    )
+			VAR NClubes = CALCULATE(COUNTROWS(agg_ligamx_duplas_mediocentros), REMOVEFILTERS(agg_ligamx_duplas_mediocentros), agg_ligamx_duplas_mediocentros[alcance] = AlcObjetivo)
+			VAR AncVal = CALCULATE(MAX(agg_ligamx_duplas_mediocentros[indice_ancla_dupla]), REMOVEFILTERS(agg_ligamx_duplas_mediocentros), agg_ligamx_duplas_mediocentros[alcance] = AlcObjetivo, agg_ligamx_duplas_mediocentros[es_chivas] = 1)
+			VAR RkAnc = CALCULATE(MIN(agg_ligamx_duplas_mediocentros[ranking_ancla_dupla]), REMOVEFILTERS(agg_ligamx_duplas_mediocentros), agg_ligamx_duplas_mediocentros[alcance] = AlcObjetivo, agg_ligamx_duplas_mediocentros[es_chivas] = 1)
+			VAR PasVal = CALCULATE(MAX(agg_ligamx_duplas_mediocentros[pases_precisos_90_dupla]), REMOVEFILTERS(agg_ligamx_duplas_mediocentros), agg_ligamx_duplas_mediocentros[alcance] = AlcObjetivo, agg_ligamx_duplas_mediocentros[es_chivas] = 1)
+			VAR RkPas = CALCULATE(MIN(agg_ligamx_duplas_mediocentros[ranking_pases_dupla]), REMOVEFILTERS(agg_ligamx_duplas_mediocentros), agg_ligamx_duplas_mediocentros[alcance] = AlcObjetivo, agg_ligamx_duplas_mediocentros[es_chivas] = 1)
+			VAR PctVal = CALCULATE(MAX(agg_ligamx_duplas_mediocentros[pases_cmp_pct_dupla]), REMOVEFILTERS(agg_ligamx_duplas_mediocentros), agg_ligamx_duplas_mediocentros[alcance] = AlcObjetivo, agg_ligamx_duplas_mediocentros[es_chivas] = 1)
+			VAR TklVal = CALCULATE(MAX(agg_ligamx_duplas_mediocentros[tkl_plus_int_90_dupla]), REMOVEFILTERS(agg_ligamx_duplas_mediocentros), agg_ligamx_duplas_mediocentros[alcance] = AlcObjetivo, agg_ligamx_duplas_mediocentros[es_chivas] = 1)
+			RETURN
+			"• Índice Ancla: " & FORMAT(AncVal, "0.0") & " (#" & FORMAT(RkAnc, "0") & " de " & FORMAT(NClubes, "0") & " LMX)" & Nl &
+			"• Pases Prec./90: " & FORMAT(PasVal, "0.0") & " (#" & FORMAT(RkPas, "0") & " Liga MX)" & Nl &
+			"• Precisión: " & FORMAT(PctVal, "0.0") & "% · Tkl+Int: " & FORMAT(TklVal, "0.00")
+		displayFolder: 08. Ficha Colectiva Panel 2
+		lineageTag: 62b49b4d-9038-486a-baf8-98ad9087a0de
+
+	/// Nombres completos de los dos pivotes titulares de cada club según la era seleccionada (para Tooltips).
+	measure 'Dupla LMX · Integrantes' =
+			VAR EraVal = IF(HASONEVALUE(fact_chivas_partidos[era_dt]), SELECTEDVALUE(fact_chivas_partidos[era_dt]), "Global")
+			VAR AlcObjetivo = SWITCH(EraVal, "Era Milito", "Era Milito (Ap25-Ap26)", "Pre-Milito", "Pre-Milito (Ap24-Cl25)", "Global (Ap24-Ap26)")
+			RETURN
+			CALCULATE(SELECTEDVALUE(agg_ligamx_duplas_mediocentros[dupla_nombre]), agg_ligamx_duplas_mediocentros[alcance] = AlcObjetivo)
+		displayFolder: 02. Doble Pivote y Sinergias
+		lineageTag: 1cc6a1f1-a4b7-4553-83c7-fc482453ace0
+
+	/// Posición del doble pivote en el Ranking Índice Ancla de Liga MX según la era seleccionada (para Tooltips).
+	measure 'Dupla LMX · Ranking Ancla' =
+			VAR EraVal = IF(HASONEVALUE(fact_chivas_partidos[era_dt]), SELECTEDVALUE(fact_chivas_partidos[era_dt]), "Global")
+			VAR AlcObjetivo = SWITCH(EraVal, "Era Milito", "Era Milito (Ap25-Ap26)", "Pre-Milito", "Pre-Milito (Ap24-Cl25)", "Global (Ap24-Ap26)")
+			RETURN
+			CALCULATE(MIN(agg_ligamx_duplas_mediocentros[ranking_ancla_dupla]), agg_ligamx_duplas_mediocentros[alcance] = AlcObjetivo)
+		formatString: #0
+		displayFolder: 02. Doble Pivote y Sinergias
+		lineageTag: 58cb6445-abfd-42bb-b5b7-b26258c8825e
+
+	/// PNG circular transparente HD (220x220) reensamblado desde dim_panel3_fotos_hd, o medallón de Chivas por defecto sin selección.
+	measure 'P3 Foto Candidato' =
+			VAR JugSel = SELECTEDVALUE(agg_panel3_shortlist_11[jugador])
+			VAR TieneCand = HASONEVALUE(agg_panel3_shortlist_11[jugador]) && JugSel <> "Fernando ""Oso"" González"
+			VAR PidSel =
+			    IF(
+			        TieneCand,
+			        CALCULATE(
+			            MAX(agg_panel3_shortlist_11[player_id]),
+			            REMOVEFILTERS(agg_panel3_shortlist_11),
+			            agg_panel3_shortlist_11[jugador] = JugSel
+			        ),
+			        "430764"
+			    )
+			RETURN
+			"data:image/png;base64," &
+			CONCATENATEX(
+			    FILTER(
+			        ALL(dim_panel3_fotos_hd),
+			        dim_panel3_fotos_hd[player_id] = PidSel
+			    ),
+			    dim_panel3_fotos_hd[chunk_text],
+			    "",
+			    dim_panel3_fotos_hd[chunk_idx],
+			    ASC
+			)
+		displayFolder: 09. Panel 3 · Scouting H2H
+		lineageTag: 6889d3f9-4d25-432d-9c7c-fdc5881d9a08
+		dataCategory: ImageUrl
+
+	/// Encabezado dinámico de ficha biográfica del candidato seleccionado (o resumen Chivas si no hay selección).
+	measure 'P3 Subtitulo Candidato' =
+			VAR JugSel = SELECTEDVALUE(agg_panel3_shortlist_11[jugador])
+			VAR TieneCand = HASONEVALUE(agg_panel3_shortlist_11[jugador]) && JugSel <> "Fernando ""Oso"" González"
+			VAR Club = CALCULATE(MAX(agg_panel3_shortlist_11[club]), REMOVEFILTERS(agg_panel3_shortlist_11), agg_panel3_shortlist_11[jugador] = JugSel)
+			VAR Liga = CALCULATE(MAX(agg_panel3_shortlist_11[liga_origen]), REMOVEFILTERS(agg_panel3_shortlist_11), agg_panel3_shortlist_11[jugador] = JugSel)
+			VAR Edad = CALCULATE(MAX(agg_panel3_shortlist_11[edad]), REMOVEFILTERS(agg_panel3_shortlist_11), agg_panel3_shortlist_11[jugador] = JugSel)
+			VAR Mins = CALCULATE(MAX(agg_panel3_shortlist_11[minutos]), REMOVEFILTERS(agg_panel3_shortlist_11), agg_panel3_shortlist_11[jugador] = JugSel)
+			VAR RankRef = CALCULATE(MAX(agg_panel3_shortlist_11[ranking_ancla_ref]), REMOVEFILTERS(agg_panel3_shortlist_11), agg_panel3_shortlist_11[jugador] = JugSel)
+			RETURN
+			IF(
+			    TieneCand,
+			    UPPER(JugSel) & UNICHAR(10) & Club & " · " & Edad & " años" & UNICHAR(10) & Liga & " · " & FORMAT(Mins, "#,##0") & "' (" & RankRef & ")",
+			    "CHIVAS · SCOUTING SUCESIÓN" & UNICHAR(10) & "11 Relevos Mexicanos (LMX & Cantera)" & UNICHAR(10) & "Base: Oso González (#14 LMX · 3,648')"
+			)
+		displayFolder: 09. Panel 3 · Scouting H2H
+		lineageTag: 4002b3a2-4759-4357-9a15-9b0c8e276bb8
+
+	/// Comparativa directa cara a cara entre el candidato elegido y el Oso (o métricas base del Oso sin selección).
+	measure 'P3 Bloque H2H vs Oso' =
+			VAR JugSel = SELECTEDVALUE(agg_panel3_shortlist_11[jugador])
+			VAR TieneCand = HASONEVALUE(agg_panel3_shortlist_11[jugador]) && JugSel <> "Fernando ""Oso"" González"
+			VAR Nl = UNICHAR(10)
+			VAR CandAnc = CALCULATE(MAX(agg_panel3_shortlist_11[indice_ancla]), REMOVEFILTERS(agg_panel3_shortlist_11), agg_panel3_shortlist_11[jugador] = JugSel)
+			VAR OsoAnc  = CALCULATE(MAX(agg_panel3_shortlist_11[indice_ancla]), REMOVEFILTERS(agg_panel3_shortlist_11), agg_panel3_shortlist_11[es_oso] = 1)
+			VAR CandTkl = CALCULATE(MAX(agg_panel3_shortlist_11[tkl_plus_int_90]), REMOVEFILTERS(agg_panel3_shortlist_11), agg_panel3_shortlist_11[jugador] = JugSel)
+			VAR OsoTkl  = CALCULATE(MAX(agg_panel3_shortlist_11[tkl_plus_int_90]), REMOVEFILTERS(agg_panel3_shortlist_11), agg_panel3_shortlist_11[es_oso] = 1)
+			VAR CandPas = CALCULATE(MAX(agg_panel3_shortlist_11[pases_cmp_pct]), REMOVEFILTERS(agg_panel3_shortlist_11), agg_panel3_shortlist_11[jugador] = JugSel)
+			VAR OsoPas  = CALCULATE(MAX(agg_panel3_shortlist_11[pases_cmp_pct]), REMOVEFILTERS(agg_panel3_shortlist_11), agg_panel3_shortlist_11[es_oso] = 1)
+			VAR CandLrg = CALCULATE(MAX(agg_panel3_shortlist_11[balones_largos_pct]), REMOVEFILTERS(agg_panel3_shortlist_11), agg_panel3_shortlist_11[jugador] = JugSel)
+			VAR OsoLrg  = CALCULATE(MAX(agg_panel3_shortlist_11[balones_largos_pct]), REMOVEFILTERS(agg_panel3_shortlist_11), agg_panel3_shortlist_11[es_oso] = 1)
+			RETURN
+			IF(
+			    TieneCand,
+			    "• Índice Ancla: " & FORMAT(CandAnc, "0.0") & " vs " & FORMAT(OsoAnc, "0.0") & Nl &
+			    "• Tkl + Int / 90: " & FORMAT(CandTkl, "0.00") & " vs " & FORMAT(OsoTkl, "0.00") & Nl &
+			    "• Precisión Pase: " & FORMAT(CandPas, "0.0") & "% vs " & FORMAT(OsoPas, "0.0") & "%" & Nl &
+			    "• Pase Largo: " & FORMAT(CandLrg, "0.0") & "% vs " & FORMAT(OsoLrg, "0.0") & "%",
+			    "• Índice Ancla: " & FORMAT(OsoAnc, "0.0") & " (#14 LMX)" & Nl &
+			    "• Tkl + Int / 90: " & FORMAT(OsoTkl, "0.00") & Nl &
+			    "• Precisión Pase: " & FORMAT(OsoPas, "0.0") & "%" & Nl &
+			    "• Pase Largo: " & FORMAT(OsoLrg, "0.0") & "%"
+			)
+		displayFolder: 09. Panel 3 · Scouting H2H
+		lineageTag: 4b83f6e2-7400-462d-80b7-9aa9e4981117
+
+	/// Arquetipo táctico y dictamen dinámico (o guía general del shortlist si no hay candidato elegido).
+	measure 'P3 Bloque Dictamen Sucesion' =
+			VAR JugSel = SELECTEDVALUE(agg_panel3_shortlist_11[jugador])
+			VAR TieneCand = HASONEVALUE(agg_panel3_shortlist_11[jugador]) && JugSel <> "Fernando ""Oso"" González"
+			VAR Arq = CALCULATE(MAX(agg_panel3_shortlist_11[arquetipo]), REMOVEFILTERS(agg_panel3_shortlist_11), agg_panel3_shortlist_11[jugador] = JugSel)
+			VAR Dic = CALCULATE(MAX(agg_panel3_shortlist_11[dictamen_scouting]), REMOVEFILTERS(agg_panel3_shortlist_11), agg_panel3_shortlist_11[jugador] = JugSel)
+			RETURN
+			IF(
+			    TieneCand,
+			    "Perfil: " & Arq & UNICHAR(10) & Dic,
+			    "Vista General: 11 Candidatos MX" & UNICHAR(10) & "4 Sub-23 LMX · 4 Edad Pico · 3 Cantera/ExpMX. Selecciona un jugador para comparar H2H."
+			)
+		displayFolder: 09. Panel 3 · Scouting H2H
+		lineageTag: 28a54ed3-7945-4428-9c2d-d3349f53e383
+
+	/// Similitud táctica del candidato elegido (o promedio de los 11 relevos cuando no hay selección).
+	measure 'P3 KPI · % Similitud con Oso' =
+			VAR JugSel = SELECTEDVALUE(agg_panel3_shortlist_11[jugador])
+			VAR TieneCand = HASONEVALUE(agg_panel3_shortlist_11[jugador]) && JugSel <> "Fernando ""Oso"" González"
+			VAR CandVal = CALCULATE(MAX(agg_panel3_shortlist_11[similitud_oso_pct]), REMOVEFILTERS(agg_panel3_shortlist_11), agg_panel3_shortlist_11[jugador] = JugSel)
+			VAR AvgGrupo = COALESCE(
+			    CALCULATE(AVERAGE(agg_panel3_shortlist_11[similitud_oso_pct]), agg_panel3_shortlist_11[es_oso] = 0),
+			    CALCULATE(AVERAGE(agg_panel3_shortlist_11[similitud_oso_pct]), REMOVEFILTERS(agg_panel3_shortlist_11), agg_panel3_shortlist_11[es_oso] = 0)
+			)
+			RETURN
+			DIVIDE(IF(TieneCand, CandVal, AvgGrupo), 100, BLANK())
+		formatString: 0.0%
+		displayFolder: 09. Panel 3 · Scouting H2H
+		lineageTag: c542cd82-b6d4-4f25-9008-74b4dd5db8a7
+
+	/// Diferencia neta de Índice Ancla frente al Oso (o diferencia del promedio del shortlist sin selección).
+	measure 'P3 KPI · Delta Índice Ancla (vs Oso)' =
+			VAR JugSel = SELECTEDVALUE(agg_panel3_shortlist_11[jugador])
+			VAR TieneCand = HASONEVALUE(agg_panel3_shortlist_11[jugador]) && JugSel <> "Fernando ""Oso"" González"
+			VAR CandAnc = CALCULATE(MAX(agg_panel3_shortlist_11[indice_ancla]), REMOVEFILTERS(agg_panel3_shortlist_11), agg_panel3_shortlist_11[jugador] = JugSel)
+			VAR AvgAnc = COALESCE(
+			    CALCULATE(AVERAGE(agg_panel3_shortlist_11[indice_ancla]), agg_panel3_shortlist_11[es_oso] = 0),
+			    CALCULATE(AVERAGE(agg_panel3_shortlist_11[indice_ancla]), REMOVEFILTERS(agg_panel3_shortlist_11), agg_panel3_shortlist_11[es_oso] = 0)
+			)
+			VAR OsoAnc = CALCULATE(MAX(agg_panel3_shortlist_11[indice_ancla]), REMOVEFILTERS(agg_panel3_shortlist_11), agg_panel3_shortlist_11[es_oso] = 1)
+			RETURN
+			IF(TieneCand, CandAnc, AvgAnc) - OsoAnc
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 09. Panel 3 · Scouting H2H
+		lineageTag: 1536f8e6-9ccb-405b-9f7b-fd018d792fa2
+
+	/// Edad actual del candidato seleccionado (o edad promedio del shortlist cuando no hay selección).
+	measure 'P3 KPI · Edad y Proyección' =
+			VAR JugSel = SELECTEDVALUE(agg_panel3_shortlist_11[jugador])
+			VAR TieneCand = HASONEVALUE(agg_panel3_shortlist_11[jugador]) && JugSel <> "Fernando ""Oso"" González"
+			VAR CandEdad = CALCULATE(MAX(agg_panel3_shortlist_11[edad]), REMOVEFILTERS(agg_panel3_shortlist_11), agg_panel3_shortlist_11[jugador] = JugSel)
+			VAR AvgEdad = COALESCE(
+			    CALCULATE(AVERAGE(agg_panel3_shortlist_11[edad]), agg_panel3_shortlist_11[es_oso] = 0),
+			    CALCULATE(AVERAGE(agg_panel3_shortlist_11[edad]), REMOVEFILTERS(agg_panel3_shortlist_11), agg_panel3_shortlist_11[es_oso] = 0)
+			)
+			RETURN
+			IF(
+			    TieneCand,
+			    FORMAT(CandEdad, "0") & " años",
+			    FORMAT(AvgEdad, "0.0") & " años"
+			)
+		displayFolder: 09. Panel 3 · Scouting H2H
+		lineageTag: 455060c7-1a36-4e47-91f6-136a070a004c
+
+	/// Mejora porcentual en balón largo vs el Oso (o promedio de los 11 relevos sin selección).
+	measure 'P3 KPI · Delta % Pase Largo (vs Oso)' =
+			VAR JugSel = SELECTEDVALUE(agg_panel3_shortlist_11[jugador])
+			VAR TieneCand = HASONEVALUE(agg_panel3_shortlist_11[jugador]) && JugSel <> "Fernando ""Oso"" González"
+			VAR CandLrg = CALCULATE(MAX(agg_panel3_shortlist_11[balones_largos_pct]), REMOVEFILTERS(agg_panel3_shortlist_11), agg_panel3_shortlist_11[jugador] = JugSel)
+			VAR AvgLrg = COALESCE(
+			    CALCULATE(AVERAGE(agg_panel3_shortlist_11[balones_largos_pct]), agg_panel3_shortlist_11[es_oso] = 0),
+			    CALCULATE(AVERAGE(agg_panel3_shortlist_11[balones_largos_pct]), REMOVEFILTERS(agg_panel3_shortlist_11), agg_panel3_shortlist_11[es_oso] = 0)
+			)
+			VAR OsoLrg = CALCULATE(MAX(agg_panel3_shortlist_11[balones_largos_pct]), REMOVEFILTERS(agg_panel3_shortlist_11), agg_panel3_shortlist_11[es_oso] = 1)
+			RETURN
+			DIVIDE(IF(TieneCand, CandLrg, AvgLrg) - OsoLrg, 100, BLANK())
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 09. Panel 3 · Scouting H2H
+		lineageTag: a6433073-2063-40f3-a317-282c813ee38b
+
+	/// Serie fija del Oso González (percentil 0–100) en los 8 ejes del Radar del Panel 3.
+	measure 'P3 Radar · Oso González' =
+			IF(
+			    HASONEVALUE(fact_panel3_radar_11[eje_radar]),
+			    VAR EjeSel = SELECTEDVALUE(fact_panel3_radar_11[eje_radar])
+			    RETURN
+			    CALCULATE(
+			        AVERAGE(fact_panel3_radar_11[percentil_0_100]),
+			        ALL(fact_panel3_radar_11),
+			        fact_panel3_radar_11[eje_radar] = EjeSel,
+			        fact_panel3_radar_11[player_id] = "430764"
+			    ),
+			    CALCULATE(
+			        AVERAGE(fact_panel3_radar_11[percentil_0_100]),
+			        ALL(fact_panel3_radar_11),
+			        fact_panel3_radar_11[player_id] = "430764"
+			    )
+			)
+		formatString: 0.0
+		displayFolder: 09. Panel 3 · Scouting H2H
+		lineageTag: cb5cd9f9-6e15-48cb-99c2-e6d7cbc33daa
+
+	/// Serie dinámica del candidato elegido en el Radar (devuelve BLANK si no hay candidato seleccionado).
+	measure 'P3 Radar · Candidato Elegido' =
+			VAR JugSel = SELECTEDVALUE(agg_panel3_shortlist_11[jugador])
+			VAR TieneCand = HASONEVALUE(agg_panel3_shortlist_11[jugador]) && JugSel <> "Fernando ""Oso"" González"
+			RETURN
+			IF(
+			    NOT(TieneCand),
+			    BLANK(),
+			    IF(
+			        HASONEVALUE(fact_panel3_radar_11[eje_radar]),
+			        VAR EjeSel = SELECTEDVALUE(fact_panel3_radar_11[eje_radar])
+			        RETURN
+			        CALCULATE(
+			            AVERAGE(fact_panel3_radar_11[percentil_0_100]),
+			            ALL(fact_panel3_radar_11),
+			            fact_panel3_radar_11[eje_radar] = EjeSel,
+			            fact_panel3_radar_11[jugador] = JugSel
+			        ),
+			        CALCULATE(
+			            AVERAGE(fact_panel3_radar_11[percentil_0_100]),
+			            ALL(fact_panel3_radar_11),
+			            fact_panel3_radar_11[jugador] = JugSel
+			        )
+			    )
+			)
+		formatString: 0.0
+		displayFolder: 09. Panel 3 · Scouting H2H
+		lineageTag: 0046f584-5c74-45e2-a7df-a4c6199a03f4
+
+	/// Serie de referencia Mediana Top 50 Liga MX en el Radar del Panel 3.
+	measure 'P3 Radar · Mediana Top 50 Liga MX' =
+			IF(
+			    HASONEVALUE(fact_panel3_radar_11[eje_radar]),
+			    VAR EjeSel = SELECTEDVALUE(fact_panel3_radar_11[eje_radar])
+			    RETURN
+			    CALCULATE(
+			        AVERAGE(fact_panel3_radar_11[percentil_0_100]),
+			        ALL(fact_panel3_radar_11),
+			        fact_panel3_radar_11[eje_radar] = EjeSel,
+			        fact_panel3_radar_11[player_id] = "0"
+			    ),
+			    CALCULATE(
+			        AVERAGE(fact_panel3_radar_11[percentil_0_100]),
+			        ALL(fact_panel3_radar_11),
+			        fact_panel3_radar_11[player_id] = "0"
+			    )
+			)
+		formatString: 0.0
+		displayFolder: 09. Panel 3 · Scouting H2H
+		lineageTag: 912da096-497a-41ee-9deb-2f9a9f0962d8
+
+	/// Subtítulo dinámico para el Radar H2H del Panel 3.
+	measure 'P3 Radar · Subtitulo H2H' =
+			VAR JugSel = SELECTEDVALUE(agg_panel3_shortlist_11[jugador])
+			VAR TieneCand = HASONEVALUE(agg_panel3_shortlist_11[jugador]) && JugSel <> "Fernando ""Oso"" González"
+			RETURN
+			IF(
+			    TieneCand,
+			    "Oso González vs. " & JugSel & " · Percentil 0–100 (Ref. Liga MX)",
+			    "Oso González vs. Mediana Top 50 · Elige un candidato"
+			)
+		displayFolder: 09. Panel 3 · Scouting H2H
+		lineageTag: e87fef42-0181-4cf6-a3e7-551801bc092a
+
+	/// Diferencia en puntos percentiles por eje entre el candidato (o promedio shortlist) y el Oso González.
+	measure 'P3 Delta Percentil (Candidato vs Oso)' =
+			VAR JugSel = SELECTEDVALUE(agg_panel3_shortlist_11[jugador])
+			VAR TieneCand = HASONEVALUE(agg_panel3_shortlist_11[jugador]) && JugSel <> "Fernando ""Oso"" González"
+			VAR Oso = [P3 Radar · Oso González]
+			VAR Cand = IF(
+			    TieneCand,
+			    [P3 Radar · Candidato Elegido],
+			    IF(
+			        HASONEVALUE(fact_panel3_radar_11[eje_radar]),
+			        VAR EjeSel = SELECTEDVALUE(fact_panel3_radar_11[eje_radar])
+			        RETURN
+			        CALCULATE(
+			            AVERAGE(fact_panel3_radar_11[percentil_0_100]),
+			            ALL(fact_panel3_radar_11),
+			            fact_panel3_radar_11[eje_radar] = EjeSel,
+			            fact_panel3_radar_11[player_id] <> "0",
+			            fact_panel3_radar_11[player_id] <> "430764"
+			        ),
+			        CALCULATE(
+			            AVERAGE(fact_panel3_radar_11[percentil_0_100]),
+			            ALL(fact_panel3_radar_11),
+			            fact_panel3_radar_11[player_id] <> "0",
+			            fact_panel3_radar_11[player_id] <> "430764"
+			        )
+			    )
+			)
+			RETURN
+			IF(NOT(ISBLANK(Cand)) && NOT(ISBLANK(Oso)), Cand - Oso, BLANK())
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 09. Panel 3 · Scouting H2H
+		lineageTag: cd58355c-987b-424a-b59a-3fbbe2342c07
+
+	/// Color condicional fx: Azul Marino (#00205B) cuando el candidato supera al Oso; Rojo (#C8102E) cuando domina el Oso.
+	measure 'P3 Color Barra Divergente' = IF([P3 Delta Percentil (Candidato vs Oso)] >= 0, "#00205B", "#C8102E")
+		displayFolder: 09. Panel 3 · Scouting H2H
+		lineageTag: 1f046bc4-1171-47c9-af19-519b2717b817
+
+	/// Eje Y del cuadrante del Panel 3 sobre fact_panel3_radar_11[jugador] (mantiene visibles todos los puntos al filtrar el selector).
+	measure 'P3 Cuadrante · Trabajo Físico' =
+			VAR JugPunto = SELECTEDVALUE(fact_panel3_radar_11[jugador])
+			RETURN
+			IF(
+			    JugPunto = "Mediana Top 50 Liga MX" || ISBLANK(JugPunto),
+			    BLANK(),
+			    CALCULATE(
+			        MAX(agg_panel3_shortlist_11[score_trabajo_fisico]),
+			        REMOVEFILTERS(agg_panel3_shortlist_11),
+			        agg_panel3_shortlist_11[jugador] = JugPunto
+			    )
+			)
+		formatString: 0.0
+		displayFolder: 09. Panel 3 · Scouting H2H
+		lineageTag: 2c1f8917-7dbd-4b2c-9f2c-82c7c40f4b0c
+
+	/// Eje X del cuadrante del Panel 3 sobre fact_panel3_radar_11[jugador] (mantiene visibles todos los puntos al filtrar el selector).
+	measure 'P3 Cuadrante · Equilibrio Pase' =
+			VAR JugPunto = SELECTEDVALUE(fact_panel3_radar_11[jugador])
+			RETURN
+			IF(
+			    JugPunto = "Mediana Top 50 Liga MX" || ISBLANK(JugPunto),
+			    BLANK(),
+			    CALCULATE(
+			        MAX(agg_panel3_shortlist_11[score_equilibrio_pase]),
+			        REMOVEFILTERS(agg_panel3_shortlist_11),
+			        agg_panel3_shortlist_11[jugador] = JugPunto
+			    )
+			)
+		formatString: 0.0
+		displayFolder: 09. Panel 3 · Scouting H2H
+		lineageTag: f1842883-f06b-4f44-b2f9-d7ff90a8fbfa
+
+	/// Resalta al Oso en Rojo (#C8102E), al Candidato Elegido en Dorado (#D97706) cuando hay selección, Sub-23 en Azul (#00205B) y resto en Gris (#94A3B8).
+	measure 'P3 Color Punto Cuadrante' =
+			VAR JugPunto = SELECTEDVALUE(fact_panel3_radar_11[jugador])
+			VAR JugSel = SELECTEDVALUE(agg_panel3_shortlist_11[jugador])
+			VAR TieneCand = HASONEVALUE(agg_panel3_shortlist_11[jugador]) && JugSel <> "Fernando ""Oso"" González"
+			VAR EsSub23 = CALCULATE(MAX(agg_panel3_shortlist_11[es_sub23]), REMOVEFILTERS(agg_panel3_shortlist_11), agg_panel3_shortlist_11[jugador] = JugPunto)
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    JugPunto = "Fernando ""Oso"" González", "#C8102E",
+			    TieneCand && JugPunto = JugSel, "#D97706",
+			    EsSub23 = 1, "#00205B",
+			    "#94A3B8"
+			)
+		displayFolder: 09. Panel 3 · Scouting H2H
+		lineageTag: a1c58613-e0b3-4d75-99c9-60291022420f
+
+	/// Dimensiona más grandes al Oso y al Candidato Elegido (cuando hay selección) frente al resto del grupo en el cuadrante.
+	measure 'P3 Tamaño Punto Cuadrante' =
+			VAR JugPunto = SELECTEDVALUE(fact_panel3_radar_11[jugador])
+			VAR JugSel = SELECTEDVALUE(agg_panel3_shortlist_11[jugador])
+			VAR TieneCand = HASONEVALUE(agg_panel3_shortlist_11[jugador]) && JugSel <> "Fernando ""Oso"" González"
+			RETURN
+			IF(JugPunto = "Fernando ""Oso"" González" || (TieneCand && JugPunto = JugSel), 22, 9)
+		formatString: 0
+		displayFolder: 09. Panel 3 · Scouting H2H
+		lineageTag: 769266de-36a6-4570-885d-40a1271ee3f2
+
+	column Value
+		isHidden
+		lineageTag: 9d26fd6b-1f9c-4d2a-8c43-2159c5a25eb1
+		isNameInferred
+		sourceColumn: [Value]
+
+	partition Partition_Medidas_DAX = calculated
+		mode: import
+		source = {1}
+

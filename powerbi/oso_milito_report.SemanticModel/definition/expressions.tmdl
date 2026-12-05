@@ -1,0 +1,2 @@
+expression DataFolderPath = "C:\ruta\local\a\01-osogonzalez\data\processed" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 9f0a4b21-1c3e-4d5a-8e7b-21a09c8d7e6f

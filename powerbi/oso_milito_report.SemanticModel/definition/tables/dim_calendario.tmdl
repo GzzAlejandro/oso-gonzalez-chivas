@@ -1,0 +1,60 @@
+table dim_calendario
+	lineageTag: 86541c46-cb17-4202-bd16-3b7152e7a379
+	dataCategory: Time
+
+	column fecha
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 7d9f2b23-e017-4f0a-b484-09cade04622c
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column anio
+		dataType: int64
+		lineageTag: 9ec5d921-17e0-4c4f-b4e6-14ca3e7a6dd6
+		summarizeBy: none
+		sourceColumn: anio
+
+	column mes
+		dataType: int64
+		lineageTag: b7576a16-d362-47cc-8cff-a639f4beadb8
+		summarizeBy: none
+		sourceColumn: mes
+
+	column nombre_mes
+		dataType: string
+		lineageTag: 234e6c83-f870-4ce9-bf66-d79761a3d9ab
+		summarizeBy: none
+		sourceColumn: nombre_mes
+
+	column trimestre
+		dataType: string
+		lineageTag: 4cba02b4-04c8-4823-a040-9c4ea5c80b7b
+		summarizeBy: none
+		sourceColumn: trimestre
+
+	column dia_semana
+		dataType: string
+		lineageTag: 31374d4c-c927-4eef-adf8-a8f034c2429b
+		summarizeBy: none
+		sourceColumn: dia_semana
+
+	column temporada_futbol
+		dataType: string
+		lineageTag: b36d4fa8-14bf-4588-95d8-b0c17c93e68e
+		summarizeBy: none
+		sourceColumn: temporada_futbol
+
+	partition Partition_dim_calendario = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(Text.TrimEnd(DataFolderPath, "\") & "\" & "dim_calendario.csv"), [Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"fecha", type date}, {"anio", Int64.Type}, {"mes", Int64.Type}, {"nombre_mes", type text}, {"trimestre", type text}, {"dia_semana", type text}, {"temporada_futbol", type text}})
+				in
+				    Tipos
+

@@ -1,0 +1,176 @@
+table agg_scouting_similitud_oso
+	lineageTag: 192b786c-3f3c-4ea0-9c7f-44069b7d24d3
+
+	column player_id
+		dataType: int64
+		lineageTag: e0521e63-5bb4-455a-8cd5-c2568d6bf305
+		summarizeBy: none
+		sourceColumn: player_id
+
+	column jugador
+		dataType: string
+		lineageTag: 2f60e290-02f7-4b19-bbad-ad85b0dbd8ec
+		summarizeBy: none
+		sourceColumn: jugador
+
+	column ultimo_equipo
+		dataType: string
+		lineageTag: d4095e9f-02c2-4fab-aeb4-e6cd5f1f3a84
+		summarizeBy: none
+		sourceColumn: ultimo_equipo
+
+	column nacionalidad
+		dataType: string
+		lineageTag: a5cf946e-47ac-4da9-bfeb-04636a582254
+		summarizeBy: none
+		sourceColumn: nacionalidad
+
+	column edad
+		dataType: int64
+		lineageTag: 737f8573-61df-4db0-b860-22b93f0cb0b9
+		summarizeBy: none
+		sourceColumn: edad
+
+	column es_elegible_chivas
+		dataType: int64
+		lineageTag: 41071d06-b02f-4e8c-8e7e-6a5d75d941ac
+		summarizeBy: none
+		sourceColumn: es_elegible_chivas
+
+	column es_sub23
+		dataType: int64
+		lineageTag: ceb78e7c-8533-4ccb-bddb-20ee389aec57
+		summarizeBy: none
+		sourceColumn: es_sub23
+
+	column categoria_scouting
+		dataType: string
+		lineageTag: 53d04536-7093-4c25-a881-c7099e123169
+		summarizeBy: none
+		sourceColumn: categoria_scouting
+
+	column posicion_perfil
+		dataType: string
+		lineageTag: a095bf6e-538b-467b-8055-c40043aa797e
+		summarizeBy: none
+		sourceColumn: posicion_perfil
+
+	column arquetipo_tactico
+		dataType: string
+		lineageTag: dd855538-b57d-4bc5-8de8-d7dc94ef272e
+		summarizeBy: none
+		sourceColumn: arquetipo_tactico
+
+	column minutos_totales
+		dataType: int64
+		lineageTag: 779109ad-dc55-47e5-b16d-1686c63a4bc9
+		summarizeBy: none
+		sourceColumn: minutos_totales
+
+	column ranking_ancla
+		dataType: int64
+		lineageTag: 0a8f5c81-7443-4d23-b854-edf185e10986
+		summarizeBy: none
+		sourceColumn: ranking_ancla
+
+	column indice_ancla_global
+		dataType: double
+		lineageTag: 63d69ec6-e8f1-47de-852d-bd0d149a9897
+		summarizeBy: none
+		sourceColumn: indice_ancla_global
+
+	column score_trabajo_fisico
+		dataType: double
+		lineageTag: 5aea378e-5072-4d44-8b49-6c53f15f845f
+		summarizeBy: none
+		sourceColumn: score_trabajo_fisico
+
+	column score_equilibrio_pase
+		dataType: double
+		lineageTag: 48076941-7d54-407c-9624-e2a60e678831
+		summarizeBy: none
+		sourceColumn: score_equilibrio_pase
+
+	column entradas_per90
+		dataType: double
+		lineageTag: 0429b564-2a54-4fee-8f1c-c631975a2b39
+		summarizeBy: none
+		sourceColumn: entradas_per90
+
+	column intercepciones_per90
+		dataType: double
+		lineageTag: e22efa8a-bc64-4b81-a283-d9d8e3ff7cc2
+		summarizeBy: none
+		sourceColumn: intercepciones_per90
+
+	column tkl_plus_int_per90
+		dataType: double
+		lineageTag: 618ea1f7-8670-4230-a922-492e78b992af
+		summarizeBy: none
+		sourceColumn: tkl_plus_int_per90
+
+	column acciones_defensivas_per90
+		dataType: double
+		lineageTag: a250618e-8ec1-498f-824e-910dd7d5a87c
+		summarizeBy: none
+		sourceColumn: acciones_defensivas_per90
+
+	column pases_cmp_pct
+		dataType: double
+		lineageTag: 45986c91-1ec3-4204-9e0c-d1d693a3af73
+		summarizeBy: none
+		sourceColumn: pases_cmp_pct
+
+	column balones_largos_pct
+		dataType: double
+		lineageTag: 0a485907-605a-48bf-902a-d09395b1be48
+		summarizeBy: none
+		sourceColumn: balones_largos_pct
+
+	column distancia_euclidiana
+		dataType: double
+		lineageTag: a819fde0-c2c3-4230-a5ee-3ef8340753fa
+		summarizeBy: none
+		sourceColumn: distancia_euclidiana
+
+	column similitud_con_oso_pct
+		dataType: double
+		lineageTag: 23dcb1ca-2276-4a26-8bf6-04f42d85b599
+		summarizeBy: none
+		sourceColumn: similitud_con_oso_pct
+
+	column es_oso_gonzalez
+		dataType: int64
+		lineageTag: 4f2ad538-08e6-4786-ab68-e0da6ba21a44
+		summarizeBy: none
+		sourceColumn: es_oso_gonzalez
+
+	column foto_jugador_url
+		dataType: string
+		lineageTag: 26d838ac-1edc-43ed-81e7-00682d0a5a4a
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: foto_jugador_url
+
+	column similitud_rank
+		dataType: int64
+		lineageTag: 62e0901f-98b9-4719-bbe6-14fc60474c00
+		summarizeBy: none
+		sourceColumn: similitud_rank
+
+	column similitud_rank_mexicanos
+		dataType: double
+		lineageTag: 9995b99d-b7a4-4b02-bb0c-0e933b9c36c6
+		summarizeBy: none
+		sourceColumn: similitud_rank_mexicanos
+
+	partition Partition_agg_scouting_similitud_oso = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(Text.TrimEnd(DataFolderPath, "\") & "\" & "agg_scouting_similitud_oso.csv"), [Delimiter=",", Columns=27, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"player_id", Int64.Type}, {"jugador", type text}, {"ultimo_equipo", type text}, {"nacionalidad", type text}, {"edad", Int64.Type}, {"es_elegible_chivas", Int64.Type}, {"es_sub23", Int64.Type}, {"categoria_scouting", type text}, {"posicion_perfil", type text}, {"arquetipo_tactico", type text}, {"minutos_totales", Int64.Type}, {"ranking_ancla", Int64.Type}, {"indice_ancla_global", type number}, {"score_trabajo_fisico", type number}, {"score_equilibrio_pase", type number}, {"entradas_per90", type number}, {"intercepciones_per90", type number}, {"tkl_plus_int_per90", type number}, {"acciones_defensivas_per90", type number}, {"pases_cmp_pct", type number}, {"balones_largos_pct", type number}, {"distancia_euclidiana", type number}, {"similitud_con_oso_pct", type number}, {"es_oso_gonzalez", Int64.Type}, {"foto_jugador_url", type text}, {"similitud_rank", Int64.Type}, {"similitud_rank_mexicanos", type number}})
+				in
+				    Tipos
+

@@ -1,0 +1,165 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY24SU10",
+      "reportVersionAtImport": {
+        "visual": "1.8.93",
+        "report": "2.0.93",
+        "page": "1.3.93"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Chivas_de_Guadalajara_-_Scouti5933957617267932.json",
+      "reportVersionAtImport": {
+        "visual": "2.15.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "bb4a86434aa5f7cb0795",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "agg_panel3_shortlist_11"
+              }
+            },
+            "Property": "es_oso"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "a",
+              "Entity": "agg_panel3_shortlist_11",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "a"
+                          }
+                        },
+                        "Property": "es_oso"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "0L"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User",
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "requireSingleSelect": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "objects": {
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "publicCustomVisuals": [
+    "synopticPanelByOKVIZC365478550CD4DC0A2ED985DC3E23EED",
+    "RadarChart1446119667547",
+    "radarChart5F59D098BB90499F8C33EBEBCEE4FEBF"
+  ],
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY24SU10",
+          "path": "BaseThemes/CY24SU10.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "cancha_chivas_clara39132325266724555.png",
+          "path": "cancha_chivas_clara39132325266724555.png",
+          "type": "Image"
+        },
+        {
+          "name": "cancha_zona14_rival9937781764318961.png",
+          "path": "cancha_zona14_rival9937781764318961.png",
+          "type": "Image"
+        },
+        {
+          "name": "Chivas_de_Guadalajara_-_Scouti5933957617267932.json",
+          "path": "Chivas_de_Guadalajara_-_Scouti5933957617267932.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "Gemini_Generated_Image_3bmilf318578036077998683.png",
+          "path": "Gemini_Generated_Image_3bmilf318578036077998683.png",
+          "type": "Image"
+        },
+        {
+          "name": "Gemini_Generated_Image_om6mkro9852922952398351.png",
+          "path": "Gemini_Generated_Image_om6mkro9852922952398351.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "useEnhancedTooltips": false
+  },
+  "linguisticSchemaSyncVersion": 2
+}

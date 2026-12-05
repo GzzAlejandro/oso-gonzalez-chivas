@@ -1,0 +1,321 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "4303802b48775b6c3498",
+  "position": {
+    "x": 768,
+    "y": 240.00000000000003,
+    "z": 10000,
+    "height": 224,
+    "width": 504,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "agg_ligamx_duplas_mediocentros"
+                    }
+                  },
+                  "Property": "club"
+                }
+              },
+              "queryRef": "agg_ligamx_duplas_mediocentros.club",
+              "nativeQueryRef": "club",
+              "active": true
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas_DAX"
+                    }
+                  },
+                  "Property": "Dupla LMX · Integrantes"
+                }
+              },
+              "queryRef": "_Medidas_DAX.Dupla LMX · Integrantes",
+              "nativeQueryRef": "Doble Pivote",
+              "displayName": "Doble Pivote"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas_DAX"
+                    }
+                  },
+                  "Property": "Dupla LMX · Ranking Ancla"
+                }
+              },
+              "queryRef": "_Medidas_DAX.Dupla LMX · Ranking Ancla",
+              "nativeQueryRef": "Dupla LMX · Ranking Ancla"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas_DAX"
+                    }
+                  },
+                  "Property": "Dupla LMX · Índice Ancla"
+                }
+              },
+              "queryRef": "_Medidas_DAX.Dupla LMX · Índice Ancla",
+              "nativeQueryRef": "Dupla LMX · Índice Ancla"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas_DAX"
+                    }
+                  },
+                  "Property": "% Precisión de Pase (Logs)"
+                }
+              },
+              "queryRef": "_Medidas_DAX.% Precisión de Pase (Logs)",
+              "nativeQueryRef": "% Precisión de Pase (Logs)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas_DAX"
+                    }
+                  },
+                  "Property": "Dupla LMX · Minutos Combinados"
+                }
+              },
+              "queryRef": "_Medidas_DAX.Dupla LMX · Minutos Combinados",
+              "nativeQueryRef": "Dupla LMX · Minutos Combinados"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas_DAX"
+                    }
+                  },
+                  "Property": "Dupla LMX · Pases Precisos / 90"
+                }
+              },
+              "queryRef": "_Medidas_DAX.Dupla LMX · Pases Precisos / 90",
+              "nativeQueryRef": "Dupla LMX · Pases Precisos / 90",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas_DAX"
+                    }
+                  },
+                  "Property": "Dupla LMX · Tkl + Int / 90"
+                }
+              },
+              "queryRef": "_Medidas_DAX.Dupla LMX · Tkl + Int / 90",
+              "nativeQueryRef": "Dupla LMX · Tkl + Int / 90"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Medidas_DAX"
+                        }
+                      },
+                      "Property": "Color Dupla Liga MX"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "colorByCategory": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "enableBackground": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "bubbles": [
+        {
+          "properties": {
+            "bubbleSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "referenceLine": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "displayName": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Línea de promedio 1'"
+                }
+              }
+            },
+            "value": {
+              "expr": {
+                "Aggregation": {
+                  "Expression": {
+                    "SelectRef": {
+                      "ExpressionName": "_Medidas_DAX.Dupla LMX · Pases Precisos / 90"
+                    }
+                  },
+                  "Function": 1
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas_DAX.Dupla LMX · Pases Precisos / 90",
+            "id": "1"
+          }
+        },
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "displayName": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Línea de promedio 2'"
+                }
+              }
+            },
+            "value": {
+              "expr": {
+                "Aggregation": {
+                  "Expression": {
+                    "SelectRef": {
+                      "ExpressionName": "_Medidas_DAX.Dupla LMX · Tkl + Int / 90"
+                    }
+                  },
+                  "Function": 1
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas_DAX.Dupla LMX · Tkl + Int / 90",
+            "id": "2"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "visualTooltip": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

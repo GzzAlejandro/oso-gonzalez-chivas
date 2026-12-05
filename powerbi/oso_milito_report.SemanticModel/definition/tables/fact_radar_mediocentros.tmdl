@@ -1,0 +1,195 @@
+/// Tabla de 8 ejes simétricos para el Gráfico de Radar comparativo en Liga MX.
+table fact_radar_mediocentros
+	lineageTag: 33706ee0-042f-4631-88f0-dcc484922a97
+
+	column alcance
+		lineageTag: fa1815a4-f966-4e14-8366-752ee38d373e
+		isNameInferred
+		sourceColumn: [alcance]
+
+	column player_id
+		lineageTag: 7d51bc93-d7cb-4747-bd9a-0f9e754e57f4
+		isNameInferred
+		sourceColumn: [player_id]
+
+	column jugador
+		lineageTag: ac1da493-0176-44e1-8a2f-85b3029e33c6
+		isNameInferred
+		sourceColumn: [jugador]
+
+	column ultimo_equipo
+		lineageTag: 7acf110b-38ac-4c8b-b798-bdd37888aeda
+		isNameInferred
+		sourceColumn: [ultimo_equipo]
+
+	column arquetipo_tactico
+		lineageTag: fbe3b844-7a67-4c3b-96c5-f0c89d5f1ed2
+		isNameInferred
+		sourceColumn: [arquetipo_tactico]
+
+	column es_oso_gonzalez
+		lineageTag: 6e0cb334-6026-45a4-91a3-fd3fc30c6b5b
+		isNameInferred
+		sourceColumn: [es_oso_gonzalez]
+
+	column orden_eje
+		lineageTag: 46ed8c66-7553-41a5-846d-24261b339735
+		isNameInferred
+		sourceColumn: [orden_eje]
+
+	column eje_radar
+		lineageTag: feef2a50-fd0f-479a-b7e8-e278ea6baed1
+		isNameInferred
+		sourceColumn: [eje_radar]
+		sortByColumn: orden_eje
+
+	column valor_real
+		lineageTag: cb1c3e8f-9d3a-415e-8fdc-4975b6253b46
+		isNameInferred
+		sourceColumn: [valor_real]
+
+	column percentil_0_100
+		lineageTag: 4f112dd9-5397-4bf2-909b-cbbe9252be25
+		isNameInferred
+		sourceColumn: [percentil_0_100]
+
+	partition Partition_Radar = calculated
+		mode: import
+		source =
+				VAR Ejes =
+				    DATATABLE(
+				        "orden_eje", INTEGER,
+				        "eje_radar", STRING,
+				        {
+				            { 1, "Entradas / 90" },
+				            { 2, "Intercepciones / 90" },
+				            { 3, "Acc. Defensivas / 90" },
+				            { 4, "Recuperaciones / 90" },
+				            { 5, "Pases Precisos / 90" },
+				            { 6, "% Precisión Pase" },
+				            { 7, "% Pase Largo" },
+				            { 8, "Ocasiones Creadas / 90" }
+				        }
+				    )
+				VAR TablaJugadores =
+				    SELECTCOLUMNS(
+				        CROSSJOIN(agg_ligamx_top_mediocentros, Ejes),
+				        "alcance", agg_ligamx_top_mediocentros[alcance],
+				        "player_id", INT(agg_ligamx_top_mediocentros[player_id]),
+				        "jugador", agg_ligamx_top_mediocentros[jugador],
+				        "ultimo_equipo", agg_ligamx_top_mediocentros[ultimo_equipo],
+				        "arquetipo_tactico", agg_ligamx_top_mediocentros[arquetipo_tactico],
+				        "es_oso_gonzalez", INT(agg_ligamx_top_mediocentros[es_oso_gonzalez]),
+				        "orden_eje", INT([orden_eje]),
+				        "eje_radar", "" & [eje_radar],
+				        "valor_real", 0.0 + SWITCH(
+				            [orden_eje],
+				            1, agg_ligamx_top_mediocentros[entradas_per90],
+				            2, agg_ligamx_top_mediocentros[intercepciones_per90],
+				            3, agg_ligamx_top_mediocentros[acciones_defensivas_per90],
+				            4, agg_ligamx_top_mediocentros[recuperaciones_per90],
+				            5, agg_ligamx_top_mediocentros[pases_precisos_per90],
+				            6, agg_ligamx_top_mediocentros[pases_cmp_pct],
+				            7, agg_ligamx_top_mediocentros[balones_largos_pct],
+				            8, agg_ligamx_top_mediocentros[ocasiones_creadas_per90]
+				        ),
+				        "percentil_0_100", 0.0 + SWITCH(
+				            [orden_eje],
+				            1, agg_ligamx_top_mediocentros[entradas_per90_pct_rank],
+				            2, agg_ligamx_top_mediocentros[intercepciones_per90_pct_rank],
+				            3, agg_ligamx_top_mediocentros[acciones_defensivas_per90_pct_rank],
+				            4, agg_ligamx_top_mediocentros[recuperaciones_per90_pct_rank],
+				            5, agg_ligamx_top_mediocentros[pases_precisos_per90_pct_rank],
+				            6, agg_ligamx_top_mediocentros[pases_cmp_pct_pct_rank],
+				            7, agg_ligamx_top_mediocentros[balones_largos_pct_pct_rank],
+				            8, agg_ligamx_top_mediocentros[ocasiones_creadas_per90_pct_rank]
+				        )
+				    )
+				VAR Alcances = DISTINCT(agg_ligamx_top_mediocentros[alcance])
+				VAR TablaMediana =
+				    SELECTCOLUMNS(
+				        CROSSJOIN(Alcances, Ejes),
+				        "alcance", "" & agg_ligamx_top_mediocentros[alcance],
+				        "player_id", INT(0),
+				        "jugador", "Mediana Top 50 Liga MX",
+				        "ultimo_equipo", "Liga MX Top 50",
+				        "arquetipo_tactico", "Referencia Top 50",
+				        "es_oso_gonzalez", INT(0),
+				        "orden_eje", INT([orden_eje]),
+				        "eje_radar", "" & [eje_radar],
+				        "valor_real",
+				            VAR Alc = agg_ligamx_top_mediocentros[alcance]
+				            VAR Ord = [orden_eje]
+				            VAR SubTop = FILTER(ALL(agg_ligamx_top_mediocentros), agg_ligamx_top_mediocentros[alcance] = Alc && agg_ligamx_top_mediocentros[en_top_50_ancla] = 1)
+				            RETURN 0.0 + SWITCH(
+				                Ord,
+				                1, MEDIANX(SubTop, agg_ligamx_top_mediocentros[entradas_per90]),
+				                2, MEDIANX(SubTop, agg_ligamx_top_mediocentros[intercepciones_per90]),
+				                3, MEDIANX(SubTop, agg_ligamx_top_mediocentros[acciones_defensivas_per90]),
+				                4, MEDIANX(SubTop, agg_ligamx_top_mediocentros[recuperaciones_per90]),
+				                5, MEDIANX(SubTop, agg_ligamx_top_mediocentros[pases_precisos_per90]),
+				                6, MEDIANX(SubTop, agg_ligamx_top_mediocentros[pases_cmp_pct]),
+				                7, MEDIANX(SubTop, agg_ligamx_top_mediocentros[balones_largos_pct]),
+				                8, MEDIANX(SubTop, agg_ligamx_top_mediocentros[ocasiones_creadas_per90])
+				            ),
+				        "percentil_0_100",
+				            VAR Alc = agg_ligamx_top_mediocentros[alcance]
+				            VAR Ord = [orden_eje]
+				            VAR SubTop = FILTER(ALL(agg_ligamx_top_mediocentros), agg_ligamx_top_mediocentros[alcance] = Alc && agg_ligamx_top_mediocentros[en_top_50_ancla] = 1)
+				            RETURN 0.0 + SWITCH(
+				                Ord,
+				                1, MEDIANX(SubTop, agg_ligamx_top_mediocentros[entradas_per90_pct_rank]),
+				                2, MEDIANX(SubTop, agg_ligamx_top_mediocentros[intercepciones_per90_pct_rank]),
+				                3, MEDIANX(SubTop, agg_ligamx_top_mediocentros[acciones_defensivas_per90_pct_rank]),
+				                4, MEDIANX(SubTop, agg_ligamx_top_mediocentros[recuperaciones_per90_pct_rank]),
+				                5, MEDIANX(SubTop, agg_ligamx_top_mediocentros[pases_precisos_per90_pct_rank]),
+				                6, MEDIANX(SubTop, agg_ligamx_top_mediocentros[pases_cmp_pct_pct_rank]),
+				                7, MEDIANX(SubTop, agg_ligamx_top_mediocentros[balones_largos_pct_pct_rank]),
+				                8, MEDIANX(SubTop, agg_ligamx_top_mediocentros[ocasiones_creadas_per90_pct_rank])
+				            )
+				    )
+				VAR TablaElite =
+				    SELECTCOLUMNS(
+				        CROSSJOIN(Alcances, Ejes),
+				        "alcance", "" & agg_ligamx_top_mediocentros[alcance],
+				        "player_id", INT(-1),
+				        "jugador", "Élite Top 5 Liga MX",
+				        "ultimo_equipo", "Liga MX Top 5",
+				        "arquetipo_tactico", "Referencia Top 5",
+				        "es_oso_gonzalez", INT(0),
+				        "orden_eje", INT([orden_eje]),
+				        "eje_radar", "" & [eje_radar],
+				        "valor_real",
+				            VAR Alc = agg_ligamx_top_mediocentros[alcance]
+				            VAR Ord = [orden_eje]
+				            VAR SubTop5 = FILTER(ALL(agg_ligamx_top_mediocentros), agg_ligamx_top_mediocentros[alcance] = Alc && agg_ligamx_top_mediocentros[ranking_ancla] <= 5)
+				            RETURN 0.0 + SWITCH(
+				                Ord,
+				                1, AVERAGEX(SubTop5, agg_ligamx_top_mediocentros[entradas_per90]),
+				                2, AVERAGEX(SubTop5, agg_ligamx_top_mediocentros[intercepciones_per90]),
+				                3, AVERAGEX(SubTop5, agg_ligamx_top_mediocentros[acciones_defensivas_per90]),
+				                4, AVERAGEX(SubTop5, agg_ligamx_top_mediocentros[recuperaciones_per90]),
+				                5, AVERAGEX(SubTop5, agg_ligamx_top_mediocentros[pases_precisos_per90]),
+				                6, AVERAGEX(SubTop5, agg_ligamx_top_mediocentros[pases_cmp_pct]),
+				                7, AVERAGEX(SubTop5, agg_ligamx_top_mediocentros[balones_largos_pct]),
+				                8, AVERAGEX(SubTop5, agg_ligamx_top_mediocentros[ocasiones_creadas_per90])
+				            ),
+				        "percentil_0_100",
+				            VAR Alc = agg_ligamx_top_mediocentros[alcance]
+				            VAR Ord = [orden_eje]
+				            VAR SubTop5 = FILTER(ALL(agg_ligamx_top_mediocentros), agg_ligamx_top_mediocentros[alcance] = Alc && agg_ligamx_top_mediocentros[ranking_ancla] <= 5)
+				            RETURN 0.0 + SWITCH(
+				                Ord,
+				                1, AVERAGEX(SubTop5, agg_ligamx_top_mediocentros[entradas_per90_pct_rank]),
+				                2, AVERAGEX(SubTop5, agg_ligamx_top_mediocentros[intercepciones_per90_pct_rank]),
+				                3, AVERAGEX(SubTop5, agg_ligamx_top_mediocentros[acciones_defensivas_per90_pct_rank]),
+				                4, AVERAGEX(SubTop5, agg_ligamx_top_mediocentros[recuperaciones_per90_pct_rank]),
+				                5, AVERAGEX(SubTop5, agg_ligamx_top_mediocentros[pases_precisos_per90_pct_rank]),
+				                6, AVERAGEX(SubTop5, agg_ligamx_top_mediocentros[pases_cmp_pct_pct_rank]),
+				                7, AVERAGEX(SubTop5, agg_ligamx_top_mediocentros[balones_largos_pct_pct_rank]),
+				                8, AVERAGEX(SubTop5, agg_ligamx_top_mediocentros[ocasiones_creadas_per90_pct_rank])
+				            )
+				    )
+				RETURN
+				UNION(TablaJugadores, TablaMediana, TablaElite)
+

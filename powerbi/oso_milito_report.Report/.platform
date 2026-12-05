@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "oso_milito_report"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "89d30f44-ef3a-44bb-90c8-d08ae4223ffd"
+  }
+}

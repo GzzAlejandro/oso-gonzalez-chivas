@@ -1,0 +1,283 @@
+table fact_oso_match_logs
+	lineageTag: dd91b037-f34d-4583-a539-0ca3bdef26c6
+
+	column match_id
+		dataType: string
+		lineageTag: 65b2cd52-6e16-406a-ab2f-036799bbde02
+		summarizeBy: none
+		sourceColumn: match_id
+
+	column fecha
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 2ce0db44-bc75-441b-81b6-56567f839746
+		summarizeBy: none
+		sourceColumn: fecha
+
+		variation Variation
+			isDefault
+			relationship: 65b87882-a459-4278-be30-f86d2184f504
+			defaultHierarchy: LocalDateTable_abed1578-cd20-4695-8d09-108974d89e32.'Jerarquía de fechas'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column torneo_id
+		dataType: string
+		lineageTag: 7537370b-af3a-479e-81fd-72e87a7dae3f
+		summarizeBy: none
+		sourceColumn: torneo_id
+
+	column era_dt
+		dataType: string
+		lineageTag: 057adc69-d07a-4363-9fb6-f49f76000a3e
+		summarizeBy: none
+		sourceColumn: era_dt
+
+	column minutos
+		dataType: int64
+		lineageTag: 48bbb888-ed17-4187-8af2-f18393ec7aea
+		summarizeBy: sum
+		sourceColumn: minutos
+
+		annotation SummarizationSetBy = Automatic
+
+	column titular
+		dataType: int64
+		lineageTag: badd2136-0d4e-468e-b3f8-4a69bde04d5f
+		summarizeBy: sum
+		sourceColumn: titular
+
+		annotation SummarizationSetBy = Automatic
+
+	column posicion_tactica
+		dataType: string
+		lineageTag: 673148cf-e239-47c5-b881-b383208e5925
+		summarizeBy: none
+		sourceColumn: posicion_tactica
+
+	column rating
+		dataType: double
+		lineageTag: c71e2877-055d-474a-afb6-5d403037e577
+		summarizeBy: sum
+		sourceColumn: rating
+
+		annotation SummarizationSetBy = Automatic
+
+	column toques
+		dataType: double
+		lineageTag: 69eb3924-2e23-4a94-90ff-e5ad73ed073b
+		summarizeBy: sum
+		sourceColumn: toques
+
+		annotation SummarizationSetBy = Automatic
+
+	column pases_cmp
+		dataType: double
+		lineageTag: 6e8269af-0d4a-4859-839a-65249c1f7844
+		summarizeBy: sum
+		sourceColumn: pases_cmp
+
+		annotation SummarizationSetBy = Automatic
+
+	column pases_att
+		dataType: double
+		lineageTag: fca39d7d-c7d9-489a-94e1-d6584ce04cbe
+		summarizeBy: sum
+		sourceColumn: pases_att
+
+		annotation SummarizationSetBy = Automatic
+
+	column pases_cmp_pct
+		dataType: double
+		lineageTag: 346c2856-fc4e-4238-907e-922717228983
+		summarizeBy: sum
+		sourceColumn: pases_cmp_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column pases_ultimo_tercio
+		dataType: double
+		lineageTag: 963a4dd3-8971-4bef-9c5b-b64f9c11a6d8
+		summarizeBy: sum
+		sourceColumn: pases_ultimo_tercio
+
+		annotation SummarizationSetBy = Automatic
+
+	column ocasiones_creadas
+		dataType: double
+		lineageTag: 5ba31544-4db0-4d47-974e-93f061a610e4
+		summarizeBy: sum
+		sourceColumn: ocasiones_creadas
+
+		annotation SummarizationSetBy = Automatic
+
+	column balones_largos_cmp
+		dataType: double
+		lineageTag: 3a710d47-6abb-4c18-8ab6-34c08167826d
+		summarizeBy: sum
+		sourceColumn: balones_largos_cmp
+
+		annotation SummarizationSetBy = Automatic
+
+	column balones_largos_att
+		dataType: double
+		lineageTag: 171f6e15-6f8f-4aa6-a434-fbb729fc723b
+		summarizeBy: sum
+		sourceColumn: balones_largos_att
+
+		annotation SummarizationSetBy = Automatic
+
+	column balones_largos_pct
+		dataType: double
+		lineageTag: 0fc0291a-5679-4e97-8e16-2ae5335500e9
+		summarizeBy: sum
+		sourceColumn: balones_largos_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column tkl_total
+		dataType: double
+		lineageTag: a0cc4c82-5ff4-4ee4-b5e0-c18c322b1f7d
+		summarizeBy: sum
+		sourceColumn: tkl_total
+
+		annotation SummarizationSetBy = Automatic
+
+	column intercepciones
+		dataType: double
+		lineageTag: dbabc16a-290d-4e87-b85c-f69201c0270d
+		summarizeBy: sum
+		sourceColumn: intercepciones
+
+		annotation SummarizationSetBy = Automatic
+
+	column tkl_plus_int
+		dataType: double
+		lineageTag: 769b3ba4-a1fe-4276-8efd-b2dcb4a5c6d0
+		summarizeBy: sum
+		sourceColumn: tkl_plus_int
+
+		annotation SummarizationSetBy = Automatic
+
+	column acciones_defensivas
+		dataType: double
+		lineageTag: 055578fd-869c-4a24-b73e-fac4338d913f
+		summarizeBy: sum
+		sourceColumn: acciones_defensivas
+
+		annotation SummarizationSetBy = Automatic
+
+	column recuperaciones
+		dataType: double
+		lineageTag: a0d8e63a-7c84-4035-806e-d27c2035dae5
+		summarizeBy: sum
+		sourceColumn: recuperaciones
+
+		annotation SummarizationSetBy = Automatic
+
+	column bloqueos
+		dataType: double
+		lineageTag: 3a861dea-c721-4cba-9d7c-9654fdfdeb2e
+		summarizeBy: sum
+		sourceColumn: bloqueos
+
+		annotation SummarizationSetBy = Automatic
+
+	column despejes
+		dataType: double
+		lineageTag: bc0bc459-344b-4cb6-a14a-8f3062149f8e
+		summarizeBy: sum
+		sourceColumn: despejes
+
+		annotation SummarizationSetBy = Automatic
+
+	column duelos_terrestres_ganados
+		dataType: double
+		lineageTag: 564ce050-b943-4f92-bc83-186e3634af92
+		summarizeBy: sum
+		sourceColumn: duelos_terrestres_ganados
+
+		annotation SummarizationSetBy = Automatic
+
+	column duelos_terrestres_totales
+		dataType: double
+		lineageTag: 696f89fc-c5d0-4412-96fb-711168e10e6b
+		summarizeBy: sum
+		sourceColumn: duelos_terrestres_totales
+
+		annotation SummarizationSetBy = Automatic
+
+	column duelos_terrestres_pct
+		dataType: double
+		lineageTag: c2882c43-47dc-4c8c-ad84-3e30dd804e25
+		summarizeBy: sum
+		sourceColumn: duelos_terrestres_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column duelos_aereos_ganados
+		dataType: double
+		lineageTag: 4228ed1b-c477-46cd-8696-3b6c2369a90e
+		summarizeBy: sum
+		sourceColumn: duelos_aereos_ganados
+
+		annotation SummarizationSetBy = Automatic
+
+	column duelos_aereos_totales
+		dataType: double
+		lineageTag: 22475ed7-3e37-4010-912e-7bf5a28961d0
+		summarizeBy: sum
+		sourceColumn: duelos_aereos_totales
+
+		annotation SummarizationSetBy = Automatic
+
+	column duelos_aereos_pct
+		dataType: double
+		lineageTag: 16d4a7af-e67a-4c92-bc9c-0d6a7d1eaa9a
+		summarizeBy: sum
+		sourceColumn: duelos_aereos_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column faltas_cometidas
+		dataType: int64
+		lineageTag: e61405d4-b496-43ad-996e-0e11469ab722
+		summarizeBy: sum
+		sourceColumn: faltas_cometidas
+
+		annotation SummarizationSetBy = Automatic
+
+	column faltas_recibidas
+		dataType: int64
+		lineageTag: 09b103ae-4d55-4320-85da-034de568d391
+		summarizeBy: sum
+		sourceColumn: faltas_recibidas
+
+		annotation SummarizationSetBy = Automatic
+
+	column amarillas
+		dataType: int64
+		lineageTag: 9a71f3f0-d031-4e14-b103-e6d177f6549f
+		summarizeBy: sum
+		sourceColumn: amarillas
+
+		annotation SummarizationSetBy = Automatic
+
+	column rojas
+		dataType: int64
+		lineageTag: 11493354-184a-4019-9c86-595f72b867df
+		summarizeBy: sum
+		sourceColumn: rojas
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Partition_fact_oso_match_logs = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(Text.TrimEnd(DataFolderPath, "\") & "\" & "fact_oso_match_logs.csv"), [Delimiter=",", Columns=34, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"match_id", type text}, {"fecha", type date}, {"torneo_id", type text}, {"era_dt", type text}, {"minutos", Int64.Type}, {"titular", Int64.Type}, {"posicion_tactica", type text}, {"rating", type number}, {"toques", type number}, {"pases_cmp", type number}, {"pases_att", type number}, {"pases_cmp_pct", type number}, {"pases_ultimo_tercio", type number}, {"ocasiones_creadas", type number}, {"balones_largos_cmp", type number}, {"balones_largos_att", type number}, {"balones_largos_pct", type number}, {"tkl_total", type number}, {"intercepciones", type number}, {"tkl_plus_int", type number}, {"acciones_defensivas", type number}, {"recuperaciones", type number}, {"bloqueos", type number}, {"despejes", type number}, {"duelos_terrestres_ganados", type number}, {"duelos_terrestres_totales", type number}, {"duelos_terrestres_pct", type number}, {"duelos_aereos_ganados", type number}, {"duelos_aereos_totales", type number}, {"duelos_aereos_pct", type number}, {"faltas_cometidas", Int64.Type}, {"faltas_recibidas", Int64.Type}, {"amarillas", Int64.Type}, {"rojas", Int64.Type}})
+				in
+				    Tipos
+
