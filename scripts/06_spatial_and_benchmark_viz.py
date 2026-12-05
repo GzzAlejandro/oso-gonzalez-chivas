@@ -447,13 +447,7 @@ def main() -> None:
 
     print("\n=== 3. BLINDAJE DEFENSIVO Y PROTECCIÓN DE ZONA 14 (POR 90 MIN REALES EN CANCHA) ===")
     print(t3.to_string(index=False))
-
-    f1 = generar_svg_mapas_calor(df_coords)
-    f2 = generar_svg_blindaje_zona14(df_tiros, t3)
-    f3 = generar_svg_cuadrante_top50(df_agg)
-    print("\nMapas y gráficas vectoriales SVG generadas:")
-    for f in (f1, f2, f3):
-        print(f"  - {f}")
+    print("\nTablas espaciales actualizadas en data/processed/. Las 5 láminas editoriales se generan con scripts/14_generate_club_dossier_charts.py.")
 
 
 if __name__ == "__main__":

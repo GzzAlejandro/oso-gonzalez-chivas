@@ -1,137 +1,209 @@
 <div align="center">
-  <img src="docs/assets/readme_banner.svg" alt="Club Deportivo Guadalajara · El Ancla de Milito (Fernando Oso González)" width="100%" />
-
-  <br /><br />
-
-  <img src="https://img.shields.io/badge/Club%20Deportivo%20Guadalajara-Dossier%20Independiente-C8102E?style=flat-square" alt="Club Deportivo Guadalajara · Dossier Independiente" />
-  <img src="https://img.shields.io/badge/Liga%20MX-92%20partidos-00205B?style=flat-square" alt="Liga MX 92 partidos" />
-  <img src="https://img.shields.io/badge/Python-3.11%2B-00205B?style=flat-square&logo=python&logoColor=white" alt="Python 3.11+" />
-  <img src="https://img.shields.io/badge/Power%20BI-TMDL%20%2B%20DAX-D4AF37?style=flat-square&logo=powerbi&logoColor=00143D" alt="Power BI TMDL" />
-  <img src="https://img.shields.io/badge/Licencia-MIT-1E293B?style=flat-square" alt="Licencia MIT" />
+  <img src="docs/assets/readme_banner.svg" alt="Club Deportivo Guadalajara · Dossier Técnico #28: El Ancla de Milito (Fernando Oso González)" width="100%" />
 
   <p>
-    <a href="#qué-dicen-los-datos">Qué dicen los datos</a> ·
-    <a href="#evidencia-visual-en-el-campo">Evidencia visual</a> ·
-    <a href="#scouting-de-relevos-11-perfiles-mexicanos">Relevos MX</a> ·
-    <a href="#cómo-armé-el-flujo-de-trabajo">Flujo y Power BI</a> ·
-    <a href="#qué-se-queda-en-github-y-qué-en-mi-equipo">Qué se publica</a> ·
-    <a href="#cómo-correrlo-desde-cero">Cómo correrlo</a>
+    <a href="#resumen-ejecutivo-para-dirección-deportiva">Resumen ejecutivo</a> ·
+    <a href="#análisis-táctico-y-estadístico-en-python">Láminas tácticas (Python)</a> ·
+    <a href="#tablero-ejecutivo-en-power-bi">Tablero Power BI</a> ·
+    <a href="#shortlist-de-sucesión-11-perfiles-mexicanos">Shortlist 11 relevos</a> ·
+    <a href="#identidad-visual-y-arquitectura-de-datos">Branding y arquitectura</a> ·
+    <a href="#cómo-reproducirlo-desde-cero">Reproducibilidad</a>
   </p>
 </div>
 
-Cuando Gabriel Milito llegó al banquillo de Chivas, el equipo pasó de sumar `1.31` puntos por partido a `1.81`. El salto se nota rápido en los goles a favor (de `1.23` a `1.70` por juego), pero el soporte que deja adelantar líneas sin partir al equipo casi no sale en los resúmenes: pasa por los pies de **Fernando "Oso" González**.
+---
 
-Armé este proyecto para medir exactamente qué cambia en el Guadalajara cuando el Oso juega y cuando falta. El recorte cubre **92 partidos oficiales de Liga MX** entre el Apertura 2024 y la jornada 17 del Apertura 2026 (corte al `2026-11-22`, sin incluir la Liguilla del Ap26).
+## Resumen ejecutivo para Dirección Deportiva
 
-La fotografía que dejan los datos tiene dos caras claras. Con el Oso en la cancha, Chivas recibe **16.6% menos disparos desde la Zona 14** (el carril central frente al área grande) y su doble pivote con **Omar Govea** lidera toda la Liga MX en pases precisos cada 90 minutos (`106.5`, con `88.9%` de acierto). Al mismo tiempo, las métricas no esconden sus límites: el Oso arriesga poco en el envío largo (`47.0%` de efectividad, percentil `7.8`) y casi no regatea (`0.14` cada 90 minutos, percentil `12.3`). Por eso Govea asume la salida limpia y por eso también, pensando en sus 32 años, cerré el análisis con un laboratorio de scouting sobre **11 mediocentros mexicanos** entre Liga MX, Expansión MX y cantera rojiblanca.
+Con la llegada de Gabriel Milito al banquillo del Guadalajara, el rendimiento del equipo en Liga MX pasó de `1.31` puntos por partido (`35` PJ previos) a `1.81` (`57` PJ), impulsado por una mayor producción ofensiva (`1.23` a `1.70` GF/p). Detrás de ese adelantamiento de líneas opera un mecanismo silencioso de equilibrio: la cobertura central de **Fernando "Oso" González (#28)** y su sociedad en doble pivote con **Omar Govea**.
 
-<img src="docs/assets/divider_chivas.svg" alt="" width="100%" />
+Este dossier audita **92 partidos oficiales de Liga MX** entre el Apertura 2024 y la jornada 17 del Apertura 2026 (corte al `2026-11-22`, excluyendo Liguilla Ap26) para responder tres decisiones técnicas de primer equipo: **qué cambia sin el Oso en el bloque defensivo**, **cómo se complementa con Govea frente al resto de la liga** y **qué mediocentros mexicanos ofrecen relevo real a mediano plazo** considerando sus 32 años.
 
-## Qué dicen los datos
-
-Las cifras salen de los cinco torneos registrados en [`dim_competencias.csv`](data/processed/dim_competencias.csv): `LMX_AP24` (`18` PJ), `LMX_CL25` (`17` PJ), `LMX_AP25` (`19` PJ), `LMX_CL26` (`21` PJ) y `LMX_AP26` (`17` PJ).
-
-| Qué medí | Resultado en los datos (`data/processed/`) |
+| Dimensión evaluada | Evidencia verificada en datos (`data/processed/`) |
 | :--- | :--- |
-| Cambio de ciclo (Pre-Milito vs. Era Milito) | En `35` PJ previos, Chivas promedió `1.31` PPP, `1.23` GF/p, `1.09` GC/p y `34.3%` de porterías en cero (`1.01` xGA/p en 34 PJ con xG). En `57` PJ con Milito subió a `1.81` PPP, `1.70` GF/p, `1.12` GC/p y `36.8%` en cero (`1.06` xGA/p). |
-| Efecto On/Off en la Era Milito | Con el Oso titular (`42` PJ), el equipo registró `1.76` PPP y `1.05` xGA/p (`1.12` GC/p). Cuando faltó (`10` PJ), bajó a `1.40` PPP y subió a `1.20` xGA/p (`1.30` GC/p). Entrando de cambio (`5` PJ): `3.00` PPP y `0.79` xGA/p. |
-| Roles en el doble pivote (Oso + Omar Govea) | Coincidieron como titulares en `30` PJ de la Era Milito con `1.87` PPP. En pruebas Mann-Whitney U con ajuste FDR, el Oso duplica el desgaste defensivo (`5.89` vs `3.57` Acc.Def/90, `p_FDR < 0.001`, `g = 0.99`; `3.91` vs `2.47` Tkl+Int/90, `p_FDR = 0.0025`), mientras Govea manda en precisión de pase (`89.96%` vs `85.48%`, `p_FDR = 0.0025`). |
-| Duplas de mediocentros en Liga MX | Entre los `19` clubes evaluados en la Era Milito (`6,923` minutos combinados en [`agg_ligamx_duplas_mediocentros.csv`](data/processed/agg_ligamx_duplas_mediocentros.csv)), Chivas (`Oso + Govea`) es **#1 en pases precisos/90 (`106.5`)** y **#3 en Índice Ancla (`62.5`)**. |
-| Blindaje de Zona 14 (Ap24 a Ap26) | En los `5,697` minutos con el Oso en campo, Chivas concedió `3.76` tiros/90 en Zona 14. Sin él (`2,493` min), el volumen subió a `4.51` tiros/90, una caída de **`-16.6%`** ([`eda_blindaje_zona14_on_off.csv`](data/processed/eda_blindaje_zona14_on_off.csv)). |
-| Ficha individual del Oso (Era Milito) | En `47` PJ (`3,648` min) alcanza un **Índice Ancla de `66.4`** (`#14` de la liga en la Era Milito; `#11` global con `68.4`). Sus puntos más altos son Pases Precisos/90 (`51.26`, P89.6), Entradas/90 (`2.32`, P86.4) e Intercepciones/90 (`1.38`, P85.7). |
+| **Cambio de ciclo (Pre-Milito vs. Era Milito)** | En `35` PJ previos: `1.31` PPP, `1.23` GF/p, `1.09` GC/p y `34.3%` de porterías en cero (`1.01` xGA/p en 34 PJ con xG). En `57` PJ de la Era Milito: `1.81` PPP, `1.70` GF/p, `1.12` GC/p y `36.8%` en cero (`1.06` xGA/p). |
+| **Efecto On/Off en la Era Milito** | Como titular (`42` PJ): `1.76` PPP y `1.05` xGA/p (`1.12` GC/p). Cuando estuvo ausente (`10` PJ): bajó a `1.40` PPP y subió a `1.20` xGA/p (`1.30` GC/p). Ingresando de relevo (`5` PJ): `3.00` PPP y `0.79` xGA/p. |
+| **División de trabajo en el doble pivote** | Oso y Omar Govea iniciaron juntos `30` PJ de Liga MX con `1.87` PPP. En pruebas Mann-Whitney U con ajuste FDR, el Oso duplica el desgaste sin balón (`5.89` vs `3.57` Acc.Def/90, `p_FDR < 0.001`, `g = 0.99`; `3.91` vs `2.47` Tkl+Int/90, `p_FDR = 0.0025`), mientras Govea manda en seguridad de entrega (`89.96%` vs `85.48%`, `p_FDR = 0.0025`). |
+| **Benchmarking de duplas en Liga MX** | Entre los `19` clubes evaluados en la Era Milito (`6,923` min combinados en [`agg_ligamx_duplas_mediocentros.csv`](data/processed/agg_ligamx_duplas_mediocentros.csv)), Chivas (`Oso + Govea`) es **#1 en pases precisos/90 (`106.5`)** y **#3 en Índice Ancla (`62.5`)**. |
+| **Blindaje de Zona 14 (Ap24 a Ap26)** | En `5,697` min con el Oso en campo, Chivas concedió `3.76` tiros/90 en Zona 14; sin él (`2,493` min), el volumen subió a `4.51` tiros/90, una reducción de **`-16.6%`** ([`eda_blindaje_zona14_on_off.csv`](data/processed/eda_blindaje_zona14_on_off.csv)). |
+| **Diagnóstico individual (#28 en Era Milito)** | En `47` PJ (`3,648` min) registra un **Índice Ancla de `66.4`** (`#14` de 77 mediocentros de Liga MX; `#11` global con `68.4`). Máximas fortalezas: Pases Precisos/90 (`51.26`, P89.6), Entradas/90 (`2.32`, P86.4) e Intercepciones/90 (`1.38`, P85.7). Brechas: `% Pase Largo` (`47.0%`, P7.8) y regates (`0.14/90`, P12.3). |
 
-<img src="docs/assets/divider_chivas.svg" alt="" width="100%" />
+---
 
-## Evidencia visual en el campo
+## Análisis táctico y estadístico en Python
 
-Estas tres gráficas vectoriales se generan directo desde [`06_spatial_and_benchmark_viz.py`](scripts/06_spatial_and_benchmark_viz.py) con coordenadas reales de partidos.
+Las cinco láminas editoriales se generan directamente desde [`scripts/14_generate_club_dossier_charts.py`](scripts/14_generate_club_dossier_charts.py) con **`mplsoccer`**, **`matplotlib`**, **`adjustText`** y **`highlight_text`** a `300 DPI`, siguiendo la paleta calibrada de Chivas en [`docs/BRAND_GUIDELINES.md`](docs/BRAND_GUIDELINES.md).
 
-### 1. Quién pisa cada zona en el mediocampo de Chivas
+### 1. Ocupación espacial del mediocampo (`105 × 68 m`)
 
-<img src="docs/figures/01_mapa_calor_mediocentros_chivas.svg" alt="Mapa táctico de ocupación en cancha 105x68m: Oso González, Omar Govea y Brian Gutiérrez" width="100%" />
+<img src="docs/figures/01_ocupacion_tactica_mediocampo.png" alt="Mapa táctico KDE de ocupación en cancha para Oso González, Omar Govea y Brian Gutiérrez" width="100%" />
 
-Fíjate en la altura promedio de las elipses: el Oso se planta en `x = 48.3 m` como último seguro antes de los centrales, Omar Govea (`x = 52.2 m`, `46.8%` en zona ancla) flota cerca para recibir la primera descarga y Brian Gutiérrez (`x = 62.5 m`) ya rompe hacia tres cuartos de cancha.
+El Oso fija su centroide en **`x̄ = 48.3 m`** (`43.4%` de sus `2,445` toques dentro de la Zona Ancla), funcionando como último seguro por delante de los centrales. **Omar Govea** (`x̄ = 52.2 m`, `46.8%` en Zona Ancla) orbita apenas cuatro metros por delante para recibir y distribuir con tiempo, liberando a **Brian Gutiérrez** (`x̄ = 62.5 m`, `40.1%` en último tercio) para pisar entre líneas sin desproteger la transición defensiva.
 
-### 2. Qué pasa en la frontal del área con y sin el Oso (Era Milito)
+### 2. Blindaje de Zona 14 en la Era Milito (`ON vs. OFF`)
 
-<img src="docs/figures/02_mapa_blindaje_zona14_on_off.svg" alt="Mapa de tiros concedidos en Zona 14 con Oso ON vs OFF durante la Era Milito" width="100%" />
+<img src="docs/figures/02_blindaje_zona14_on_off.png" alt="Comparativa de disparos concedidos en Zona 14 con Oso en cancha vs sin Oso durante la Era Milito" width="100%" />
 
-En el recorte específico de los `57` partidos de Milito, cuando el Oso sale del campo los tiros rivales desde la Zona 14 pasan de `3.65` a `4.07` cada 90 minutos y la peligrosidad promedio por disparo (`xG/tiro`) sube de `0.098` a `0.106`. La diferencia parece chica en un partido suelto, pero acumulada a lo largo de un torneo explica por qué el equipo sufre más transiciones cuando falta su cinco nominal.
+En los `57` partidos de Milito, la presencia del Oso reduce tanto el volumen frontal en Zona 14 (`3.65` vs `4.07` tiros/90, **`-10.3%`** en su ciclo y **`-16.6%`** en el acumulado Ap24–Ap26) como la calidad de cada remate concedido (`0.098` vs `0.106` xG/tiro) y los goles esperados por 90 minutos (`1.05` vs `1.14` xGA/90).
 
-### 3. Dónde compite dentro del Top 77 de Liga MX
+### 3. Perfil percentil y dictamen técnico (`PyPizza`)
 
-<img src="docs/figures/03_cuadrante_ancla_top50_ligamx.svg" alt="Cuadrante de benchmarking de mediocentros Liga MX en Era Milito: trabajo físico vs equilibrio con balón" width="100%" />
+<img src="docs/figures/03_perfil_percentil_oso_pypizza.png" alt="Gráfico PyPizza de percentiles de Fernando Oso González frente a 77 mediocentros de Liga MX" width="100%" />
 
-Al cruzar trabajo destructivo (eje horizontal) contra seguridad con balón (eje vertical), el Oso (`#14`) aparece pegado al cuadrante superior derecho. Arriba de él destacan dos perfiles mexicanos jóvenes que reaparecen en el scouting de relevos: **César Garza** (`#2`) y **Fidel Ambríz** (`#18`, muy balanceado en pase).
+El perfil de percentiles confirma por qué no conviene pedirle lanzamientos largos de 40 metros (`47.0%`, `P7.8`) ni conducción de ruptura: su valor competitivo reside en ganar la primera pelota dividida (`P86` en entradas e intercepciones) y entregar limpio al socio inmediato (`51.26` pases precisos/90, `P89.6`).
 
-<img src="docs/assets/divider_chivas.svg" alt="" width="100%" />
+### 4. Benchmarking individual (`N = 77`) y duplas de la liga (`19` clubes)
 
-## Scouting de relevos: 11 perfiles mexicanos
+<img src="docs/figures/04_benchmark_ligamx_anclas_y_duplas.png" alt="Cuadrante de mediocentros Liga MX y ecosistema de dobles pivotes en 19 clubes" width="100%" />
 
-En vez de armar una lista genérica, dividí la búsqueda del Panel 3 en tres rutas reales de mercado para Chivas: cuatro Sub-23 ya probados en Primera División, cuatro jugadores mexicanos en edad pico y tres prospectos seguidos en cantera (`CD Tapatío`) o Liga de Expansión MX. Los datos viven en [`agg_panel3_shortlist_11.csv`](data/processed/agg_panel3_shortlist_11.csv) y [`fact_panel3_radar_11.csv`](data/processed/fact_panel3_radar_11.csv).
+En el cuadrante individual, **Fernando González (`#14`)** sostiene el cuadrante de **Anclas Élite** por encima del umbral 50 en trabajo destructivo y seguridad de pase; arriba de él aparecen dos objetivos estratégicos Sub-23 mexicanos (**César Garza `#2`** y **Marcel Ruíz `#12`**). En el gráfico derecho, la sociedad **Oso + Govea** lidera a toda la Primera División en pases precisos por 90 minutos (`106.5`, `#1 LMX`).
 
-| Jugador | Club | Edad | Grupo | Índice Ancla | Tkl+Int/90 | % Pase | Lectura rápida |
+### 5. Matriz de sucesión sobre 11 perfiles mexicanos
+
+<img src="docs/figures/05_matriz_sucesion_11_relevos.png" alt="Matriz de sucesión y ranking Índice Ancla de 11 candidatos mexicanos frente al Oso González" width="100%" />
+
+Al cruzar **Índice Ancla** contra **Similitud Coseno**, surgen dos decisiones claras para Secretaría Técnica: **César Garza** (`79.6` Índice Ancla, `21` años, Monterrey) representa el salto generacional de mayor techo defensivo de la liga, mientras **Fidel Ambríz** (`55.1%` similitud, `2,535'`) y **Salvador Mariscal** (`3.97` Tkl+Int/90) replican con mayor fidelidad el molde posicional del Oso. En casa, **Samir Inda** (`19` años, perfil zurdo) destaca como proyecto formativo en `CD Tapatío / Chivas`.
+
+---
+
+## Tablero ejecutivo en Power BI
+
+El proyecto incluye un reporte completo en formato **`.pbip` (TMDL + DAX)** con 3 vistas conectadas al mismo modelo estrella (`docs/dax_measures.md`):
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Panel 1 · Ficha Individual Scout (#28)</strong><br />
+      <img src="docs/screenshots/panel_01_scout_oso_gonzalez.jpg" alt="Power BI Panel 1: Scout Oso González" width="100%" />
+      <p><sub>Tarjeta biográfica, 8 KPIs por 90 minutos, distribución térmica en 15 zonas tácticas de cancha y radar comparativo de 8 ejes contra la mediana del Top 50 de Liga MX.</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <strong>Panel 2 · Impacto Colectivo &amp; Doble Pivote</strong><br />
+      <img src="docs/screenshots/panel_02_doble_pivote_zona14.jpg" alt="Power BI Panel 2: Impacto Colectivo y Doble Pivote" width="100%" />
+      <p><sub>Segmentador Pre-Milito vs. Era Milito, rendimiento por pareja en mediocampo (Oso + Govea <code>1.87 PPP</code> en Era Milito / <code>1.97 PPP</code> global en el corte), mapa posicional de 14,380 toques, shotmap de Zona 14 y ranking de 19 duplas.</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" valign="top">
+      <strong>Panel 3 · Laboratorio H2H y Scouting de 11 Relevos Mexicanos</strong><br />
+      <img src="docs/screenshots/panel_03_benchmarking_relevos.jpg" alt="Power BI Panel 3: Benchmarking Liga MX y Relevos" width="100%" />
+      <p><sub>Comparador dinámico frente a frente contra los 11 candidatos mexicanos: foto HD circular (o medallón Chivas en vista general), 4 KPIs delta, radar superpuesto de 8 ejes, barras divergentes por métrica, cuadrante de sucesión y dictamen automatizado de scouting.</sub></p>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Shortlist de sucesión: 11 perfiles mexicanos
+
+La evaluación en [`agg_panel3_shortlist_11.csv`](data/processed/agg_panel3_shortlist_11.csv) y [`fact_panel3_radar_11.csv`](data/processed/fact_panel3_radar_11.csv) ordena el mercado mexicano en tres rutas accionables:
+
+| Jugador | Club | Edad | Ruta de mercado | Índice Ancla | Tkl+Int/90 | % Pase | Lectura rápida para Secretaría Técnica |
 | :--- | :--- | :---: | :--- | :---: | :---: | :---: | :--- |
 | **Fernando "Oso" González** | Chivas | 32 | Base | `66.4` | `3.70` | `87.3%` | Referencia titular (`#14` LMX) |
 | **César Garza** | Monterrey | 21 | Sub-23 LMX | `79.6` | `4.76` | `89.0%` | Techo defensivo `#1` Sub-21 (`#2` LMX) |
-| **Salvador Mariscal** | Santos Laguna | 23 | Sub-23 LMX | `65.0` | `3.97` | `87.5%` | Ancla puro casi calcado en choque (`57.6%` largo) |
+| **Salvador Mariscal** | Santos Laguna | 23 | Sub-23 LMX | `65.0` | `3.97` | `87.5%` | Ancla puro calcado en choque (`57.6%` largo) |
 | **Fidel Ambríz** | Monterrey | 23 | Sub-23 LMX | `64.6` | `3.13` | `89.2%` | Clon Sub-23 más probado (`2,535'`, `55.1%` similitud) |
 | **Víctor Ríos** | Atlas | 22 | Sub-23 LMX | `53.8` | `3.75` | `84.2%` | Recuperador físico rodado (`2,030'`) |
 | **Marcel Ruíz** | Toluca | 26 | Edad Pico LMX | `70.2` | `3.68` | `86.2%` | Salto de calidad en plenitud (`67.8%` pase largo) |
-| **Luis Gabriel Rey** | Puebla | 24 | Edad Pico LMX | `59.2` | `3.16` | `84.3%` | Opción mixta DM/CB conocida (`7.18` Acc.Def/90) |
+| **Luis Gabriel Rey** | Puebla | 24 | Edad Pico LMX | `59.2` | `3.16` | `84.3%` | Opción interna DM/CB conocida (`7.18` Acc.Def/90) |
 | **Érik Lira** | Cruz Azul | 26 | Edad Pico LMX | `58.5` | `2.33` | `89.2%` | Organizador de alto volumen (`4,084'`), menos choque |
 | **Jeremy Márquez** | Cruz Azul | 26 | Edad Pico LMX | `56.8` | `3.29` | `86.4%` | Presión intermedia muy similar (`48.8%` similitud) |
 | **Germán Padilla** | Dorados | 19 | Cantera / ExpMX | `63.0` | `4.15` | `83.0%` | Ancla `#1` Sub-20 en Expansión (`7.20` Acc.Def/90) |
 | **Samir Inda** | Tapatío / Chivas | 19 | Cantera / ExpMX | `55.5` | `2.75` | `88.0%` | Zurdo de casa (`7.12` FotMob, `8.00` recup/90) |
 | **Saúl Zamora** | CD Tapatío | 23 | Cantera / ExpMX | `54.2` | `2.14` | `88.0%` | Pivote más rodado de la filial (`1,008'`, `64.9%` largo) |
 
-Nota sobre transparencia de datos: para Germán Padilla (Expansión MX) sus estadísticas públicas no reportan `Recuperaciones/90` ni `Ocasiones creadas/90`, así que esos dos ejes quedaron omitidos en su radar (`6` ejes visibles en lugar de `8`) en vez de rellenarlos con estimaciones. El protocolo de recolección y normalización está en [`docs/SCOUTING_SCRAPER_PROTOCOL.md`](docs/SCOUTING_SCRAPER_PROTOCOL.md).
+> **Transparencia metodológica:** Para **Germán Padilla** (Expansión MX), las fuentes públicas no reportan `Recuperaciones/90` ni `Ocasiones creadas/90`. Se omitieron esos dos ejes en su radar (`6` de `8`) en lugar de imputarlos sintéticamente. El detalle completo de recolección y normalización vive en [`docs/SCOUTING_SCRAPER_PROTOCOL.md`](docs/SCOUTING_SCRAPER_PROTOCOL.md).
 
-<img src="docs/assets/divider_chivas.svg" alt="" width="100%" />
+---
 
-## Cómo armé el flujo de trabajo
+## Identidad visual y arquitectura de datos
+
+El sistema completo (gráficas Python, portada del repositorio y tema Power BI) comparte la guía [`docs/BRAND_GUIDELINES.md`](docs/BRAND_GUIDELINES.md): superficie editorial clara (`#FAF9F6` / `#FFFFFF`), Rojo Chivas (`#C8102E`) para acciones ancla e identidad del club, Azul Marino institucional (`#00205B`) para comparativas y encabezados, y Oro Escudo envejecido (`#B8860B`) para goles y marcadores clave.
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#00205B', 'primaryTextColor': '#FFFFFF', 'primaryBorderColor': '#C8102E', 'lineColor': '#D4AF37', 'secondaryColor': '#C8102E', 'tertiaryColor': '#F8FAFC'}}}%%
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#FAF9F6', 'primaryTextColor': '#00205B', 'primaryBorderColor': '#00205B', 'lineColor': '#C8102E', 'secondaryColor': '#F2F4F0', 'tertiaryColor': '#FFFFFF'}}}%%
 flowchart LR
-    A["FotMob + ESPN<br/>(92 PJ Liga MX + ExpMX)"] --> B["Scripts Python 01–13<br/>Extracción, QA y /90"]
+    A["FotMob + ESPN<br/>(92 PJ Liga MX + ExpMX)"] --> B["ETL y Pruebas Estadísticas<br/>Scripts Python 01–07, 11–13"]
     B --> C["SQLite local<br/>(no versionada)"]
     B --> D["20 CSVs procesados<br/>data/processed/"]
-    B --> E["Gráficas y canchas SVG<br/>docs/figures & assets"]
-    D --> F["Modelo Power BI TMDL<br/>+ scripts PS1"]
-    F --> G["Panel 1 · Scout Oso<br/>(Terminado)"]
-    F --> H["Panel 2 · Doble Pivote<br/>(Terminado)"]
-    F --> I["Panel 3 · Scouting 11<br/>(Terminado)"]
+    D --> E["Suite Visual Python 300 DPI<br/>Script 14 (mplsoccer)"]
+    D --> F["Modelo Power BI TMDL<br/>+ scripts .ps1"]
+    E --> G["5 Láminas Editoriales<br/>docs/figures/"]
+    F --> H["3 Paneles Ejecutivos<br/>docs/screenshots/"]
 ```
 
-El modelo semántico corre sobre archivos TMDL y [`docs/dax_measures.md`](docs/dax_measures.md) documenta las medidas repartidas en los tres paneles:
+### Política de publicación en GitHub vs. entorno local
 
-| Panel | Página | Estado actual | Qué incluye |
-| :--- | :--- | :--- | :--- |
-| Panel 1 | `01 · Scout Oso González` | Terminado (`11` visuales) | Ficha individual con silueta táctica, comparativa contra la mediana del Top 50 de Liga MX, radar de 8 ejes y desglose de fortalezas y brechas. |
-| Panel 2 | `02 · Impacto Colectivo & Doble Pivote` | Terminado (`13` visuales) | Cruce Pre-Milito vs. Era Milito, rendimiento por pareja, mapa de tiros en Zona 14 sobre cancha propia (`105x68 m`), nube de `14,380` toques y ranking de duplas de los 19 clubes. |
-| Panel 3 | `03 · Benchmarking Liga MX & Relevos` | Terminado | Ficha H2H dinámica con medallón/retratos HD, 4 KPIs comparativos, radar de 8 ejes, barras divergentes, cuadrante de sucesión y shortlist de 11 relevos con [`sync_panel3_live.ps1`](scripts/sync_panel3_live.ps1). |
-
-<img src="docs/assets/divider_chivas.svg" alt="" width="100%" />
-
-## Qué se queda en GitHub y qué en mi equipo
-
-Como este repositorio es público, separé en el [`.gitignore`](.gitignore) lo que es ingeniería reutilizable de los retratos personales y archivos pesados de mi computadora:
-
-| Tipo de archivo | En GitHub | Solo en local | Por qué |
+| Tipo de artefacto | En GitHub | Solo local | Justificación |
 | :--- | :---: | :---: | :--- |
-| Scripts Python `01`–`13`, servidor MCP y sincronizadores `.ps1` | Sí | Sí | Todo el pipeline de datos y modelado (`16` scripts en total). |
-| Tablas limpias (`data/processed/*.csv`) | Sí | Sí | `20` archivos CSV listos para auditar o reutilizar sin volver a scrapear (sin retratos Base64). |
-| Identidad visual del club, canchas SVG/PNG, TopoJSON y 3 figuras | Sí | Sí | Banner, separadores, pie editorial, escudo `chivas_7807.png` para el dossier independiente y gráficos geométricos propios en paleta Chivas. |
-| Retratos de jugadores y multimedia de Power BI | **No** | **Sí** | Excluidos para no publicar fotos personales ni duplicados: `docs/assets/candidatos/`, `oso_430764.png` y cualquier `.png`/`.jpg`/`.jpeg` en `RegisteredResources/`. |
-| Proyecto `.pbip` (`Report/` + `SemanticModel/` TMDL) | **Sí** | **Sí** | Incluye los 3 paneles en TMDL con parámetro `DataFolderPath` en `expressions.tmdl` y sin retratos Base64 embebidos. |
-| Datos crudos y base SQLite | **No** | **Sí** | `data/raw/*`, `data/*.db*`, `powerbi/csv_para_powerbi/` y `localSettings.json` quedan ignorados para mantener ligero el repo. |
+| Scripts Python `01`–`14`, servidor MCP y sincronizadores `.ps1` | **Sí** | Sí | Pipeline reproducible de extracción, análisis, gráficas `mplsoccer` y modelado (`17` scripts). |
+| Tablas limpias (`data/processed/*.csv`) | **Sí** | Sí | `20` archivos CSV listos para auditar sin re-scrapear (columnas Base64 vacías). |
+| Manual de marca, portada/pie editorial, capturas y 5 láminas PNG | **Sí** | Sí | `docs/BRAND_GUIDELINES.md`, escudo `chivas_7807.png`, canchas calibradas, `docs/figures/` y `docs/screenshots/`. |
+| Retratos crudos de jugadores y multimedia pesada de Power BI | **No** | **Sí** | Excluidos en `.gitignore` (`docs/assets/candidatos/`, `oso_430764.png`, `RegisteredResources/*.png|jpg`). |
+| Proyecto `.pbip` (`Report/` + `SemanticModel/` TMDL) | **Sí** | Sí | Versionado con parámetro `DataFolderPath` en `expressions.tmdl` y sin retratos Base64 embebidos. |
+| Scrapes crudos y base SQLite | **No** | **Sí** | `data/raw/*`, `data/*.db*`, `localSettings.json` ignorados para mantener el repositorio limpio y ligero. |
 
-<img src="docs/assets/divider_chivas.svg" alt="" width="100%" />
+<details>
+<summary>Ver estructura completa del repositorio</summary>
 
-## Cómo correrlo desde cero
+```text
+01-osogonzalez/
+├── .gitignore
+├── LICENSE
+├── README.md
+├── requirements.txt
+├── data/
+│   ├── raw/.gitkeep
+│   └── processed/                          # 20 CSVs del Star Schema, EDA y Panel 3
+├── docs/
+│   ├── BRAND_GUIDELINES.md                 # Manual de identidad visual Rojiblanca (CDG #28)
+│   ├── SCOUTING_SCRAPER_PROTOCOL.md        # Protocolo de scouting y normalización /90
+│   ├── dax_measures.md                     # Catálogo DAX y referencia del modelo
+│   ├── assets/
+│   │   ├── chivas_7807.png                 # Escudo oficial para dossier independiente
+│   │   ├── readme_banner.svg               # Portada editorial blanco-rojiblanca
+│   │   ├── readme_footer.svg               # Sello editorial de cierre
+│   │   ├── cancha_*.png / .svg             # Fondos de cancha calibrados 105x68 m
+│   │   ├── cancha_synoptic_*.svg           # Grillas Synoptic Panel (15/18/54 zonas)
+│   │   └── cancha_shapemap_*.json          # TopoJSON para Shape Map
+│   ├── figures/                            # 5 láminas PNG a 300 DPI (mplsoccer)
+│   └── screenshots/                        # Capturas aprobadas de los 3 paneles Power BI
+├── powerbi/
+│   ├── .gitignore
+│   ├── chivas_paleta_pura.json             # Paleta de colores oficiales
+│   ├── chivas_powerbi_theme.json
+│   ├── chivas_powerbi_theme_claro.json
+│   ├── oso_milito_report.pbip              # Proyecto Power BI de los 3 paneles
+│   ├── oso_milito_report.Report/           # Páginas y tema (multimedia local ignorada)
+│   └── oso_milito_report.SemanticModel/    # Modelo TMDL, parámetro DataFolderPath y DAX
+└── scripts/
+    ├── 01_extract_chivas.py                # Partidos de Chivas (FotMob + respaldo ESPN)
+    ├── 02_extract_ligamx.py                # Mediocentros DM/CM por torneo Liga MX
+    ├── 03_etl_star_schema.py               # Limpieza, QA, SQLite y Star Schema
+    ├── 04_eda_hipotesis_ancla.py           # Pruebas Mann-Whitney U, Hedges' g y FDR
+    ├── 05_extract_spatial_fotmob.py        # Coordenadas de heatmaps y tiros (Zona 14)
+    ├── 06_spatial_and_benchmark_viz.py     # Métricas espaciales de ocupación y Zona 14
+    ├── 07_build_scout_and_similitud.py     # Scout Card, similitud y cantera Chivas
+    ├── 08_generate_pbip_project.py         # Generador base del proyecto .pbip / TMDL
+    ├── 09_generate_pitch_backgrounds.py    # Fondos de cancha calibrados 105x68 m
+    ├── 10_generate_synoptic_pitches.py     # Grillas 15/18/54 zonas y TopoJSON
+    ├── 11_build_radar_table.py             # Tabla larga de 8 ejes para radar
+    ├── 12_build_ligamx_duplas.py           # Comparativa de duplas de 19 clubes Liga MX
+    ├── 13_build_panel3_shortlist.py        # Shortlist de 11 relevos y radar H2H (Panel 3)
+    ├── 14_generate_club_dossier_charts.py  # Láminas editoriales 300 DPI con mplsoccer
+    ├── powerbi_mcp_server.py               # Servidor MCP local (Tabular/ADOMD)
+    ├── sync_panel2_live.ps1                # Sincronización PowerShell del Panel 2
+    └── sync_panel3_live.ps1                # Sincronización PowerShell del Panel 3
+```
 
-1. Clona el repositorio y crea un entorno virtual con Python `3.11` o superior:
+</details>
+
+---
+
+## Cómo reproducirlo desde cero
+
+1. Clona el repositorio y prepara un entorno con Python `3.11+`:
 
 ```bash
 python -m venv .venv
@@ -139,7 +211,7 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-2. Si quieres recalcular las tablas desde los scripts fuente:
+2. Regenera los datos procesados y las cinco láminas editoriales en Python:
 
 ```bash
 python scripts/01_extract_chivas.py
@@ -154,72 +226,20 @@ python scripts/10_generate_synoptic_pitches.py
 python scripts/11_build_radar_table.py
 python scripts/12_build_ligamx_duplas.py
 python scripts/13_build_panel3_shortlist.py
+python scripts/14_generate_club_dossier_charts.py
 ```
 
-3. Para abrir el reporte en Power BI Desktop (`powerbi/oso_milito_report.pbip`), entra a **Transformar datos → Editar parámetros** y apunta `DataFolderPath` a tu carpeta local `data/processed/`. Si trabajas en Windows con Power BI Desktop abierto y quieres sincronizar retratos locales o actualizar medidas, puedes correr [`sync_panel2_live.ps1`](scripts/sync_panel2_live.ps1) y [`sync_panel3_live.ps1`](scripts/sync_panel3_live.ps1) sobre la instancia local de Analysis Services.
+3. Para abrir el tablero en Power BI Desktop (`powerbi/oso_milito_report.pbip`), entra a **Transformar datos -> Editar parámetros** y apunta `DataFolderPath` a tu ruta local `data/processed/`. En Windows, con Power BI Desktop abierto, [`sync_panel2_live.ps1`](scripts/sync_panel2_live.ps1) y [`sync_panel3_live.ps1`](scripts/sync_panel3_live.ps1) permiten sincronizar retratos locales o actualizar medidas en vivo sobre Analysis Services.
 
-<details>
-<summary>Ver estructura completa de archivos publicados en el repositorio</summary>
+---
 
-```text
-01-osogonzalez/
-├── .gitignore
-├── LICENSE
-├── README.md
-├── requirements.txt
-├── data/
-│   ├── raw/.gitkeep
-│   └── processed/                          # 20 CSVs del Star Schema, EDA y Panel 3
-├── docs/
-│   ├── SCOUTING_SCRAPER_PROTOCOL.md        # Protocolo de scouting y normalización /90
-│   ├── dax_measures.md                     # Catálogo DAX y referencia del modelo
-│   ├── assets/
-│   │   ├── chivas_7807.png                 # Escudo del club (referencia del dossier)
-│   │   ├── readme_banner.svg               # Banner institucional con KPIs y escudo
-│   │   ├── divider_chivas.svg              # Separador rojiblanco y dorado
-│   │   ├── readme_footer.svg               # Sello editorial de cierre
-│   │   ├── cancha_*.png / .svg             # Fondos de cancha calibrados 105x68 m
-│   │   ├── cancha_synoptic_*.svg           # Grillas Synoptic Panel (15/18/54 zonas)
-│   │   └── cancha_shapemap_*.json          # TopoJSON para Shape Map
-│   └── figures/                            # 3 gráficas SVG generadas por script 06
-├── powerbi/
-│   ├── .gitignore
-│   ├── chivas_paleta_pura.json             # Paleta de 4 colores oficiales
-│   ├── chivas_powerbi_theme.json
-│   ├── chivas_powerbi_theme_claro.json
-│   ├── oso_milito_report.pbip              # Proyecto Power BI de los 3 paneles
-│   ├── oso_milito_report.Report/           # Páginas y tema (multimedia local ignorada)
-│   └── oso_milito_report.SemanticModel/    # Modelo TMDL, parámetro DataFolderPath y DAX
-└── scripts/
-    ├── 01_extract_chivas.py                # Partidos de Chivas (FotMob + respaldo ESPN)
-    ├── 02_extract_ligamx.py                # Mediocentros DM/CM por torneo Liga MX
-    ├── 03_etl_star_schema.py               # Limpieza, QA, SQLite y Star Schema
-    ├── 04_eda_hipotesis_ancla.py           # Pruebas Mann-Whitney U, Hedges' g y FDR
-    ├── 05_extract_spatial_fotmob.py        # Coordenadas de heatmaps y tiros (Zona 14)
-    ├── 06_spatial_and_benchmark_viz.py     # Análisis espacial y SVGs en docs/figures/
-    ├── 07_build_scout_and_similitud.py     # Scout Card, similitud y cantera Chivas
-    ├── 08_generate_pbip_project.py         # Generador base del proyecto .pbip / TMDL
-    ├── 09_generate_pitch_backgrounds.py    # Fondos de cancha calibrados 105x68 m
-    ├── 10_generate_synoptic_pitches.py     # Grillas 15/18/54 zonas y TopoJSON
-    ├── 11_build_radar_table.py             # Tabla larga de 8 ejes para radar
-    ├── 12_build_ligamx_duplas.py           # Comparativa de duplas de 19 clubes Liga MX
-    ├── 13_build_panel3_shortlist.py        # Shortlist de 11 relevos y radar H2H (Panel 3)
-    ├── powerbi_mcp_server.py               # Servidor MCP local (Tabular/ADOMD)
-    ├── sync_panel2_live.ps1                # Sincronización PowerShell del Panel 2
-    └── sync_panel3_live.ps1                # Sincronización PowerShell del Panel 3
-```
+## Fuentes, independencia y licencia
 
-</details>
+Los registros de partidos, mapas de toques, eventos de disparo y métricas por 90 minutos proceden de datos públicos de **FotMob** y **ESPN** (incluido `espn_723396` como respaldo del Play-In AP24). El repositorio versionado mantiene `0` credenciales, tokens o rutas locales expuestas.
 
-<img src="docs/assets/divider_chivas.svg" alt="" width="100%" />
-
-## Fuentes, seguridad y licencia
-
-Los registros de partidos, eventos espaciales y métricas por 90 minutos provienen de endpoints públicos de **FotMob** y **ESPN** (incluyendo `espn_723396` como respaldo del Play-In AP24). El repositorio tiene `0` credenciales, tokens o rutas locales expuestas en los archivos versionados.
-
-Este es un proyecto personal sin fines de lucro pensado para portafolio profesional; no tiene afiliación ni respaldo de la Liga MX, el Club Deportivo Guadalajara, FotMob o ESPN. El código Python, los scripts PowerShell, las plantillas SVG/TopoJSON propias y el catálogo DAX se distribuyen bajo licencia [MIT](LICENSE).
+Este dossier es un proyecto personal de portafolio en analítica deportiva sin afiliación ni patrocinio del Club Deportivo Guadalajara, la Liga MX, FotMob o ESPN. El código Python, los scripts PowerShell, las plantillas propias y el catálogo DAX se publican bajo licencia [MIT](LICENSE).
 
 <div align="center">
   <br />
-  <img src="docs/assets/readme_footer.svg" alt="El Ancla de Milito · Informe Independiente" width="100%" />
+  <img src="docs/assets/readme_footer.svg" alt="El Ancla de Milito · CDG Inteligencia Deportiva (Dossier #28)" width="100%" />
 </div>

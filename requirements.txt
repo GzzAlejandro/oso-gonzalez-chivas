@@ -1,4 +1,4 @@
-# Dependencias de terceros verificadas en scripts/01_*.py .. 12_*.py y powerbi_mcp_server.py
+# Dependencias verificadas del pipeline de datos, estadistica y visualizacion (Python 3.11+)
 cloudscraper>=1.2.71
 urllib3>=2.0.0
 numpy>=1.26.0
@@ -7,3 +7,10 @@ scipy>=1.11.0
 statsmodels>=0.14.0
 Pillow>=10.0.0
 psutil>=5.9.0
+
+# Suite de visualizacion deportiva profesional (scripts/14_generate_club_dossier_charts.py)
+matplotlib>=3.8.0
+mplsoccer>=1.2.4
+highlight-text>=0.2
+adjustText>=1.0.0
+seaborn>=0.13.0
