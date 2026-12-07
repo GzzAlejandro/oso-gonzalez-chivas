@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <title>El Ancla de Milito · Dossier Ejecutivo CDG #28</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="styles/tokens.css?v=11">
+  <link rel="stylesheet" href="styles/layout.css?v=11">
+  <link rel="stylesheet" href="styles/panel1.css?v=11">
+  <link rel="stylesheet" href="styles/panel2.css?v=11">
+  <link rel="stylesheet" href="styles/panel3.css?v=11">
+  <script defer src="data/assets_manifest.js?v=11"></script>
+  <script defer src="data/dossier_oso_payload.js?v=11"></script>
+  <script defer src="js/panel1.js?v=11"></script>
+  <script defer src="js/panel2.js?v=11"></script>
+  <script defer src="js/panel3.js?v=11"></script>
+  <script defer src="js/app.js?v=11"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar" aria-label="Ficha táctica del jugador"></aside>
+
+    <div class="main-column">
+      <header class="top-banner">
+        <img class="banner-watermark" src="assets/clubs/chivas_crest_hd.png" alt="" aria-hidden="true">
+
+        <div class="banner-brand">
+          <img id="chivas-crest" class="banner-crest" src="assets/clubs/chivas_crest_hd.png" alt="Escudo Club Deportivo Guadalajara">
+          <div class="banner-divider" aria-hidden="true"></div>
+          <div class="banner-titles">
+            <span class="banner-eyebrow">CLUB DEPORTIVO GUADALAJARA · INTELIGENCIA DEPORTIVA</span>
+            <h1 id="banner-title">LA EVOLUCIÓN DEL OSO GONZÁLEZ EN CHIVAS</h1>
+            <p id="banner-subtitle">Análisis Pre-Milito vs. Era Milito (Liga MX · 92 Partidos · Ap24–Ap26)</p>
+          </div>
+        </div>
+
+        <div class="banner-controls">
+          <div id="era-controls" class="era-group" role="group" aria-label="Filtro por era técnica"></div>
+          <select id="torneo-select" class="torneo-select" aria-label="Filtrar por torneo Liga MX"></select>
+        </div>
+      </header>
+
+      <nav id="panel-tabs" class="panel-tabs" role="tablist" aria-label="Paneles del dossier">
+        <button class="panel-tab is-active" type="button" role="tab" id="tab-p1" aria-selected="true" data-panel="1">
+          01 · Scout Oso González
+        </button>
+        <button class="panel-tab" type="button" role="tab" id="tab-p2" aria-selected="false" data-panel="2">
+          02 · Impacto Colectivo &amp; Doble Pivote
+        </button>
+        <button class="panel-tab" type="button" role="tab" id="tab-p3" aria-selected="false" data-panel="3">
+          03 · Benchmarking Liga MX &amp; Relevos
+        </button>
+      </nav>
+
+      <main id="panel-root" class="panel-content" aria-live="polite"></main>
+
+      <footer class="club-footer">
+        <div class="club-footer-brand">
+          <img src="assets/clubs/chivas_crest_hd.png" alt="Escudo Club Deportivo Guadalajara">
+          <span>Club Deportivo Guadalajara · Área de Inteligencia Deportiva</span>
+        </div>
+        <div class="club-footer-author">
+          <span class="club-footer-author-label">Autoría y Análisis</span>
+          <strong>Oscar Alejandro Gonzalez Carrillo</strong>
+        </div>
+        <span class="club-footer-meta">Dossier #28 · El Ancla de Milito · Corte Liga MX Ap24–Ap26 (92 PJ)</span>
+        <p class="club-footer-disclaimer">
+          Proyecto personal de portafolio en analítica deportiva sin fines de lucro · No afiliado oficialmente al Club Deportivo Guadalajara ni a la Liga MX · Fotografías y escudos con fines ilustrativos, derechos reservados a sus respectivos titulares.
+        </p>
+      </footer>
+    </div>
+  </div>
+
+  <div id="chart-tooltip" class="chart-tooltip" role="tooltip" aria-hidden="true"></div>
+</body>
+</html>

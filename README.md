@@ -2,10 +2,11 @@
   <img src="docs/assets/readme_banner.png" alt="Club Deportivo Guadalajara · Dossier Técnico #28: El Ancla de Milito (Fernando Oso González)" width="100%" />
 
   <p>
+    <a href="https://gzzalejandro.github.io/oso-gonzalez-chivas/"><strong>🌐 Ver Dossier Web Interactivo</strong></a> ·
     <a href="#resumen-ejecutivo-para-dirección-deportiva">Resumen ejecutivo</a> ·
+    <a href="#aplicación-web-interactiva-github-pages">App web interactiva</a> ·
     <a href="#análisis-táctico-y-estadístico-en-python">Láminas tácticas (Python)</a> ·
     <a href="#tablero-ejecutivo-en-power-bi">Tablero Power BI</a> ·
-    <a href="#shortlist-de-sucesión-11-perfiles-mexicanos">Shortlist 11 relevos</a> ·
     <a href="#identidad-visual-y-arquitectura-de-datos">Branding y arquitectura</a> ·
     <a href="#cómo-reproducirlo-desde-cero">Reproducibilidad</a>
   </p>
@@ -141,11 +142,22 @@ Cada directorio incluye un `README.md` sencillo con el detalle de sus archivos:
 | :--- | :--- |
 | [`data/`](data/) y [`data/processed/`](data/processed/) | `20` CSVs auditados (`92` PJ Liga MX, `14,380` toques, `2,348` tiros, `77` MC y `11` relevos). |
 | [`docs/`](docs/) | Manual de marca Rojiblanco, diccionario de `119` medidas DAX y protocolo de scouting. |
-| [`docs/figures/`](docs/figures/) | Las `5` láminas editoriales PNG a `300 DPI` generadas en Python (`mplsoccer`). |
-| [`docs/screenshots/`](docs/screenshots/) | Capturas reales de los `3` paneles terminados en Power BI Desktop. |
-| [`docs/assets/`](docs/assets/) | Portada y sello PNG, escudo de referencia, fondos de cancha `105×68 m` y TopoJSON. |
+| [`docs/figures/`](docs/figures/) y [`docs/screenshots/`](docs/screenshots/) | `5` láminas editoriales PNG a `300 DPI` (`mplsoccer`) y capturas Power BI Desktop. |
 | [`powerbi/`](powerbi/) | Proyecto `.pbip` en TMDL (`DataFolderPath` parametrizado) y temas JSON de Chivas. |
-| [`scripts/`](scripts/) | `17` scripts ordenados desde la extracción hasta `14_generate_club_dossier_charts.py`. |
+| [`scripts/`](scripts/) | Pipeline ETL, análisis estadístico, generadores `.pbip` y compiladores web (`15` y `16`). |
+| [`web/`](web/) | Aplicación web estática HTML/CSS/JS Zero-CDN desplegada en GitHub Pages (`?v=11`). |
+
+---
+
+## Aplicación web interactiva (GitHub Pages)
+
+El proyecto incluye una aplicación web estática Zero-CDN publicada en **[gzzalejandro.github.io/oso-gonzalez-chivas](https://gzzalejandro.github.io/oso-gonzalez-chivas/)** (`web/`, desplegada mediante [`.github/workflows/pages.yml`](.github/workflows/pages.yml)) con paridad 1:1 frente al modelo DAX y analítica interactiva adicional:
+
+- **Panel 01 · Scout Oso González:** selector por era (`Era Milito`, `Pre-Milito`, `Global`) y torneo, slider temporal de partidos con ficha individual de partido, mapa de calor táctico (`15` zonas + puntos reales) y radar de `8` ejes + pastel percentil.
+- **Panel 02 · Impacto Colectivo & Doble Pivote:** balance partido a partido, comparación de parejas (`Oso + Omar Govea` frente a `19` duplas Liga MX), mapa posicional de toques, shotmap de Zona 14 (`612` tiros Era Milito) y bloque exclusivo de sinergia `#28 + #6`.
+- **Panel 03 · Benchmarking Liga MX & Plan de Sucesión:** filtro encadenado por ruta de mercado, comparativa simultánea de hasta `4` relevos frente al `#28 Oso` (Radar H2H, Evolución Ap24–Ap26, Ventaja Percentil / Pases-Tiros-xG, Cuadrante sobre `77` mediocentros) y mapa de calor de `11` percentiles.
+
+Para regenerar el payload determinista (`web/data/dossier_oso_payload.json` y `.js`) o las rutas locales de escudos/activos ejecuta `python scripts/15_build_web_payload.py` y `python scripts/16_build_web_assets.py`.
 
 ### Política de publicación en GitHub vs. entorno local
 
@@ -252,11 +264,11 @@ python scripts/14_generate_club_dossier_charts.py
 
 ---
 
-## Fuentes, independencia y licencia
+## Fuentes, independencia, autoría y licencia
 
 Los registros de partidos, mapas de toques, eventos de disparo y métricas por 90 minutos proceden de datos públicos de **FotMob** y **ESPN** (incluido `espn_723396` como respaldo del Play-In AP24). El repositorio versionado mantiene `0` credenciales, tokens o rutas locales expuestas.
 
-Este dossier es un proyecto personal de portafolio en analítica deportiva sin afiliación ni patrocinio del Club Deportivo Guadalajara, la Liga MX, FotMob o ESPN. El código Python, los scripts PowerShell, las plantillas propias y el catálogo DAX se publican bajo licencia [MIT](LICENSE).
+**Autoría y Análisis:** **Oscar Alejandro Gonzalez Carrillo**. Este dossier es un proyecto personal de portafolio en analítica deportiva **sin fines de lucro**, sin afiliación ni patrocinio del Club Deportivo Guadalajara, la Liga MX, FotMob o ESPN; las fotografías y escudos en `web/assets/` se emplean únicamente con fines ilustrativos y sus derechos pertenecen a sus respectivos titulares. El código Python, los scripts PowerShell, la aplicación web (`web/`), las plantillas propias y el catálogo DAX se publican bajo licencia [MIT](LICENSE).
 
 <div align="center">
   <br />

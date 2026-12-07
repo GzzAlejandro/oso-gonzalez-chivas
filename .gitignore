@@ -47,6 +47,8 @@ powerbi/csv_para_powerbi/
 # visual del dossier independiente, junto con los temas .json y diagramas propios.
 docs/assets/candidatos/
 docs/assets/oso_430764.png
+web/stages/
+web/_shared/
 powerbi/oso_milito_report.Report/StaticResources/RegisteredResources/*.png
 powerbi/oso_milito_report.Report/StaticResources/RegisteredResources/*.jpg
 powerbi/oso_milito_report.Report/StaticResources/RegisteredResources/*.jpeg

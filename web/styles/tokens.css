@@ -1,0 +1,81 @@
+:root {
+  /* Paleta Editorial Club Deportivo Guadalajara */
+  --canvas: #FAF9F6;
+  --surface: #FFFFFF;
+  --surface-subtle: #F4F5F7;
+
+  --chivas-red: #C8102E;
+  --chivas-red-deep: #9E0B22;
+  --chivas-navy: #00205B;
+  --chivas-navy-soft: #1E3A5F;
+  --chivas-gold: #B8860B;
+  --chivas-gold-bright: #E5B842;
+
+  --pitch-green: #2E6F40;
+  --pitch-tint: #F3F7F4;
+
+  --ink: #1A1D24;
+  --ink-muted: #5F6672;
+  --border: #E4E7EC;
+  --border-card: #B7C6DF;
+
+  /* Rating Pills estilo FotMob */
+  --rating-elite: #1E7E45;
+  --rating-solid: #00205B;
+  --rating-mid: #B8860B;
+  --rating-low: #C8102E;
+
+  /* Tipografía y radios */
+  --font-sans: "Segoe UI", "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  /* Disciplina de interacción (emil-design-eng) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --dur-fast: 160ms;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+button,
+select {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--chivas-gold-bright);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
